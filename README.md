@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.2.1
+# Sei Implant Review Ver 1.2.2
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
@@ -158,3 +158,30 @@
 - セメント固定式とスクリュー固定式の比較 (2012) https://pubmed.ncbi.nlm.nih.gov/23062142/
 - インプラント周囲炎治療後の再発・進行予防のための支持療法 (2023) https://pubmed.ncbi.nlm.nih.gov/37339881/
 - 周囲粘膜炎に対する非外科的な機械的・物理的治療 (2023) https://pubmed.ncbi.nlm.nih.gov/36802083/
+
+## Ver 1.2.2（2026-12-07）
+- 必読論文20件追加（計60件、12分野）。既存40件、公式資料、検索・翻訳・引用数機能を維持。学習モードは未追加。
+- PubMedの書誌・公開抄録検索表示を確認。一部は抄録本文を確認。全文精読・正式な質評価・撤回訂正の網羅確認は未実施。個別推奨との関係は確認できたものだけ記載。
+- EFP S3ガイドライン：https://doi.org/10.1111/jcpe.13823 ／ ITI第7回会議序文：https://doi.org/10.1111/clr.14143
+
+### 追加20件の照合先（PubMed）
+- 高齢者のインプラント治療成績 (2017) https://pubmed.ncbi.nlm.nih.gov/27273468/
+- 歯周病既往とインプラント失敗・周囲炎 (2024) https://pubmed.ncbi.nlm.nih.gov/38720611/
+- 動的ナビゲーションによる埋入精度 (2021) https://pubmed.ncbi.nlm.nih.gov/33635397/
+- 高い埋入トルクと失敗・合併症 (2021) https://pubmed.ncbi.nlm.nih.gov/33764648/
+- 低い埋入トルクと即時荷重の生存率 (2023) https://pubmed.ncbi.nlm.nih.gov/36217696/
+- 部分欠損における埋入・荷重時期の分類 (2018) https://pubmed.ncbi.nlm.nih.gov/30328194/
+- 部位別の単独インプラント埋入・荷重時期 (2021) https://pubmed.ncbi.nlm.nih.gov/34411212/
+- 水平的骨造成の術式比較 (2024) https://pubmed.ncbi.nlm.nih.gov/39161939/
+- 抜歯窩保存と早期埋入の比較 (2024) https://pubmed.ncbi.nlm.nih.gov/38850092/
+- 経歯槽頂法と側方アプローチの比較 (2023) https://pubmed.ncbi.nlm.nih.gov/37548090/
+- 上顎洞底挙上2術式の6年追跡 (2023) https://pubmed.ncbi.nlm.nih.gov/37303113/
+- 軟組織増大処置とインプラント周囲の健康 (2018) https://pubmed.ncbi.nlm.nih.gov/29498129/
+- アバットメント材料とインプラント周囲組織 (2023) https://pubmed.ncbi.nlm.nih.gov/37750527/
+- 固定性全顎補綴とオーバーデンチャーの患者報告アウトカム (2023) https://pubmed.ncbi.nlm.nih.gov/37750530/
+- メインテナンスと周囲疾患の予防 (2016) https://pubmed.ncbi.nlm.nih.gov/26701350/
+- 全顎固定性補綴の取り外しと支持療法 (2024) https://pubmed.ncbi.nlm.nih.gov/38501398/
+- 周囲炎外科治療後の支持療法と5年成績 (2018) https://pubmed.ncbi.nlm.nih.gov/27335316/
+- インプラント手術後の疼痛管理 (2021) https://pubmed.ncbi.nlm.nih.gov/33839939/
+- 周囲炎の非外科的治療における補助療法 (2023) https://pubmed.ncbi.nlm.nih.gov/37143407/
+- 周囲炎に対する骨再建療法 (2023) https://pubmed.ncbi.nlm.nih.gov/36635029/
