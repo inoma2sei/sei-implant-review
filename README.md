@@ -1,5 +1,5 @@
-# Sei Implant Review Ver 1.0.1
-無料の静的Webアプリ。Europe PMC REST APIでPubMed収載インプラント関連論文を検索します。APIキー不要。
+# Sei Implant Review Ver 1.0.2
+無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
 1. GitHubで新しいPublicリポジトリ `sei-implant-review` を作成。
@@ -14,7 +14,12 @@
 - 自動翻訳、国内学会の直接監視、定期通知、オフライン対応は未実装。ネット接続必須。患者情報を検索に入力しない。
 - API: https://europepmc.org/RestfulWebService
 
-## Ver 1.0.1 更新内容
+## Ver 1.0.1 更新内容（旧版）
 - 通常のJSON通信に失敗した場合、Europe PMCのcallback方式（JSONP）を隔離iframe内で試行。外部プロキシ不使用。
 - 通信タイムアウト・エラーの詳細・API直接確認リンクを追加。1回の取得を25件に変更。
 - 実APIへの通信は公開環境での確認が必要。代替通信もAPI側の対応状況に依存。
+
+## Ver 1.0.2
+- PubMed ESearch / EFetch を優先し、Europe PMC直接JSONへフォールバック。JSONPを廃止。
+- PubMedは1回25件、最大9999件の範囲で追加取得。APIの利用制限あり。
+- 外部API通信は公開環境で要確認。検索結果の網羅性や品質は保証しない。
