@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.2.3
+# Sei Implant Review Ver 1.2.4
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
@@ -211,3 +211,34 @@
 - 骨造成術式ごとの合併症 (2026) https://pubmed.ncbi.nlm.nih.gov/41077306/
 - 単独インプラントの補綴因子と周囲炎 (2023) https://pubmed.ncbi.nlm.nih.gov/37642348/
 - 天然歯の歯内療法による保存とインプラント補綴の比較 (2026) https://pubmed.ncbi.nlm.nih.gov/43002373/
+
+
+## Ver 1.2.4（2026-12-07）
+- 必読論文集に20本追加し100本。既存80件を維持。12分野・既存検索・公式資料集・学習優先度を維持。
+- 既存80件のPMID・登録済みDOI重複、必須項目、分野、優先度、年、選定理由・注意・確認範囲の記載を点検。全80件の書誌を外部APIで再照合することは通信制限で未実施。
+- 既存の重要5件（PMID 42677885、41500761、43002373、36807599、36635029）のPubMed書誌・公開抄録の検索表示を再確認。全件の独立した質評価・全文精読・訂正撤回確認は未実施。
+- 新規20件はPubMedの公開書誌・抄録検索表示を確認。一部は抄録本文を確認。DOIは確認できたもののみ記載。化学的除染レビューとEFP S3ガイドラインの支持文献関係を確認。
+- 年は確認した刊行年を採用（オンライン先行年と冊子年が異なることがある）。学習上の選定であり正式な専門家監修・GRADE評価ではない。
+- API通信・翻訳・保存処理には変更なし。公開ブラウザでの実通信は未検証。
+
+### 追加文献（20件）
+- 10年以上の生存率・成功率の評価 (2015) https://pubmed.ncbi.nlm.nih.gov/25467739/
+- 20年以上の前向き研究における生存率・辺縁骨吸収 (2026) https://pubmed.ncbi.nlm.nih.gov/42173763/
+- 約1万本のインプラントの最長22年追跡 (2021) https://pubmed.ncbi.nlm.nih.gov/33768695/
+- 即時埋入と待時埋入の生存率比較 (2023) https://pubmed.ncbi.nlm.nih.gov/37754338/
+- 感染部位と非感染部位への即時埋入 (2019) https://pubmed.ncbi.nlm.nih.gov/31232386/
+- 単独インプラントの即時・早期・通常荷重の比較 (2026) https://pubmed.ncbi.nlm.nih.gov/42386429/
+- 経歯槽頂的上顎洞底挙上の臨床成績 (2024) https://pubmed.ncbi.nlm.nih.gov/39098575/
+- 上顎洞底挙上における骨補填の有無 (2025) https://pubmed.ncbi.nlm.nih.gov/39859086/
+- 経歯槽頂法のメタ解析の方法論と解釈 (2026) https://pubmed.ncbi.nlm.nih.gov/42645457/
+- 周囲炎外科治療後の再発・進行リスク (2020) https://pubmed.ncbi.nlm.nih.gov/32870513/
+- インプラント長期管理のセルフケアと専門的ケア (2024) https://pubmed.ncbi.nlm.nih.gov/39476119/
+- 周囲疾患治療後の支持療法と再発 (2026) https://pubmed.ncbi.nlm.nih.gov/39436729/
+- 固定性インプラント補綴後10年の維持管理負担 (2025) https://pubmed.ncbi.nlm.nih.gov/39396916/
+- 周囲炎の非再建外科治療：アクセスフラップと骨切除 (2025) https://pubmed.ncbi.nlm.nih.gov/40476897/
+- 表面除染法とバイオフィルム除去・再骨結合 (2025) https://pubmed.ncbi.nlm.nih.gov/40476898/
+- 周囲炎外科治療時の化学的表面除染 (2023) https://pubmed.ncbi.nlm.nih.gov/36792071/
+- 第7回ITI：部分・全部欠損患者の治療による利益 (2023) https://pubmed.ncbi.nlm.nih.gov/37750516/
+- ジルコニア系とメタルセラミックのインプラント支持単冠 (2018) https://pubmed.ncbi.nlm.nih.gov/30328190/
+- 下顎オーバーデンチャーのアタッチメントとインプラント本数 (2022) https://pubmed.ncbi.nlm.nih.gov/34588403/
+- 早期インプラント失敗の原因分類 (2026) https://pubmed.ncbi.nlm.nih.gov/42414757/
