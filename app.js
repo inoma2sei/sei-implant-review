@@ -702,7 +702,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dat
     }
   }
   function changeMode(library){
-    get('paper-view').hidden=library;get('library-view').hidden=!library;
+    get('paper-view').hidden=library;get('library-view').hidden=!library;get('essential-view').hidden=true;get('mode-essential').classList.remove('active');get('mode-essential').setAttribute('aria-pressed','false');
     for(const [id,on] of [['mode-papers',!library],['mode-library',library]]){const b=get(id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}
     if(library)renderLibrary();
   }
@@ -710,4 +710,327 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dat
   get('library-search').oninput=renderLibrary;
   for(const id of ['library-region','library-kind','library-topic'])get(id).onchange=renderLibrary;
   get('library-clear').onclick=()=>{get('library-search').value='';for(const id of ['library-region','library-kind','library-topic'])get(id).value='all';renderLibrary();};
+})();
+
+
+// Ver 1.2: independent curated reading library
+(function(){
+  const catalog=[
+  {
+    "pmid": "30904559",
+    "year": 2019,
+    "category": "基礎・長期予後",
+    "priority": 1,
+    "design": "SR・メタ解析",
+    "title": "インプラントの10年生存率",
+    "original": "Long-term (10-year) dental implant survival: A systematic review and sensitivity meta-analysis.",
+    "reason": "長期予後を患者に説明するための基礎。",
+    "learn": "10年生存率の定義と感度分析。",
+    "caution": "生存と成功は別の指標。新しいレビューも併読する。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "10.1016/j.jdent.2019.03.008",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "42867085",
+    "year": 2026,
+    "category": "基礎・長期予後",
+    "priority": 2,
+    "design": "SR・メタ解析",
+    "title": "10年以上の生存・成功・生物学的健康",
+    "original": "Ten years and beyond: Long-term dental implant survival, success, and biological health-A systematic review and meta-analysis.",
+    "reason": "長期予後の新しい研究を確認する。",
+    "learn": "生存率と成功の定義、骨吸収・周囲疾患の評価。",
+    "caution": "研究間の定義の違いを確認する。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "10.1111/prd.70098",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "39393606",
+    "year": 2024,
+    "category": "適応・禁忌",
+    "priority": 1,
+    "design": "SR・メタ解析",
+    "title": "喫煙と早期インプラント失敗",
+    "original": "Smoking in relation to early dental implant failure: A systematic review and meta-analysis.",
+    "reason": "術前リスク評価の基本となる喫煙を学ぶ。",
+    "learn": "喫煙者と非喫煙者の早期失敗リスクの比較。",
+    "caution": "観察研究のため交絡に注意し、絶対禁忌とは解釈しない。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "42177496",
+    "year": 2026,
+    "category": "適応・禁忌",
+    "priority": 2,
+    "design": "SR",
+    "title": "糖尿病患者のインプラント治療成績",
+    "original": "Dental implant outcomes in patients with diabetes mellitus: a systematic review.",
+    "reason": "全身疾患と血糖管理の重要性を理解する。",
+    "learn": "生存率・周囲組織の健康・血糖管理に関する評価。",
+    "caution": "動物研究も含む。HbA1cのみで一律の適応基準を決めない。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "10.1186/s12903-026-07782-0",
+    "scope": "PubMed書誌・公開抄録の該当記述（全文未査読）"
+  },
+  {
+    "pmid": "40489307",
+    "year": 2025,
+    "category": "適応・禁忌",
+    "priority": 2,
+    "design": "SR・メタ解析",
+    "title": "周囲疾患の頻度と全身・行動・患者関連リスク",
+    "original": "Prevalence, incidence, systemic, behavioral, and patient-related risk factors and indicators for peri-implant diseases: An AO/AAP systematic review and meta-analysis.",
+    "reason": "術前から長期管理までのリスク評価を広げる。",
+    "learn": "有病率・発生率・患者関連因子を区別する。",
+    "caution": "関連性は因果関係と同じではない。",
+    "relation": "AO/AAP関連レビュー（題名で確認）。個別推奨との対応は未確認",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "41500761",
+    "year": 2026,
+    "category": "診断・治療計画",
+    "priority": 1,
+    "design": "臨床推奨",
+    "title": "ADA・AAOMRの歯科画像診断・CBCT推奨",
+    "original": "American Dental Association and American Academy of Oral and Maxillofacial Radiology patient selection for dental radiography and cone-beam computed tomography: Clinical recommendations.",
+    "reason": "最新の米国画像診断推奨を参照する入口。",
+    "learn": "撮影適応、術前計画と術後評価の区別。",
+    "caution": "米国の推奨であり、国内の指針と個々の被曝リスクも確認する。",
+    "relation": "ADA・AAOMR共同推奨そのもの",
+    "doi": "10.1016/j.adaj.2025.10.013",
+    "scope": "PubMed書誌・公開原文の関連記述（全文精読は未実施）",
+    "relatedUrl": "https://www.ada.org/resources/ada-library/oral-health-topics/x-rays-radiographs"
+  },
+  {
+    "pmid": "30328191",
+    "year": 2018,
+    "category": "診断・治療計画",
+    "priority": 2,
+    "design": "SR・メタ解析",
+    "title": "静的ガイド手術の精度",
+    "original": "The accuracy of static computer-aided implant surgery: A systematic review and meta-analysis.",
+    "reason": "ガイド手術でも誤差が生じることを理解する。",
+    "learn": "計画位置と実際の埋入位置とのずれを評価する方法。",
+    "caution": "精度は長期成功率と同義ではない。機器・方法の世代差にも注意。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "41574557",
+    "year": 2026,
+    "category": "インプラント埋入",
+    "priority": 1,
+    "design": "SR",
+    "title": "部分欠損患者の埋入・荷重プロトコルの最新エビデンス",
+    "original": "Current State of Evidence for Implant Placement and Loading in Partially Edentulous Patients: A Systematic Review.",
+    "reason": "埋入と荷重の時期を区別して学ぶ。",
+    "learn": "複数の埋入・荷重プロトコルと評価指標。",
+    "caution": "異なる症例背景の成績を単純に直接比較しない。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "37750529",
+    "year": 2023,
+    "category": "即時埋入・荷重",
+    "priority": 1,
+    "design": "コンセンサス",
+    "title": "第7回ITI：埋入と荷重のプロトコル",
+    "original": "Group 5 ITI Consensus Report: Implant placement and loading protocols.",
+    "reason": "即時埋入・即時荷重を学ぶ基本的な国際合意文書。",
+    "learn": "特に上顎前歯部の症例選択と適用条件。",
+    "caution": "好条件の症例についての記述を全症例に一般化しない。",
+    "relation": "第7回ITIコンセンサス報告そのもの",
+    "doi": "10.1111/clr.14137",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）",
+    "relatedUrl": "https://network.iti.org/academy/publications/proceedings-of-iti-consensus-conferences/proceedings-of-the-seventh-iti-consensus-conference-2023"
+  },
+  {
+    "pmid": "30667522",
+    "year": 2019,
+    "category": "骨造成・GBR",
+    "priority": 1,
+    "design": "SR・メタ解析",
+    "title": "垂直的歯槽堤増大術の有効性",
+    "original": "Effectiveness of vertical ridge augmentation interventions: A systematic review and meta-analysis.",
+    "reason": "骨造成の成果と合併症を同時に学ぶ。",
+    "learn": "骨増大量と合併症の評価。",
+    "caution": "術式、欠損形態、術者の経験などの違いに注意。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "37495541",
+    "year": 2023,
+    "category": "骨造成・GBR",
+    "priority": 3,
+    "design": "SR・ネットワークメタ解析",
+    "title": "垂直的骨欠損に対する術式比較",
+    "original": "Comparative evidence of different surgical techniques for the management of vertical alveolar ridge defects in terms of complications and efficacy: A systematic review and network meta-analysis.",
+    "reason": "複数の骨造成術式を比較する考え方を学ぶ。",
+    "learn": "有効性と合併症の比較・間接比較の方法。",
+    "caution": "順位だけで最適術式を決めない。直接比較の有無と不確実性を確認。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "38296249",
+    "year": 2024,
+    "category": "サイナスリフト",
+    "priority": 2,
+    "design": "RCT・10年追跡",
+    "title": "ショートインプラントと上顎洞底挙上併用の10年比較",
+    "original": "Randomized controlled multi-centre study comparing shorter dental implants (6 mm) to longer dental implants (11-15 mm) in combination with sinus floor elevation procedures: 10-year data.",
+    "reason": "骨造成を伴う治療と代替治療を長期成績で考える。",
+    "learn": "上顎臼歯部・残存骨高5–7 mmの患者を対象とした比較。",
+    "caution": "対象条件を外れる症例への適用は別途検討する。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "35763021",
+    "year": 2022,
+    "category": "軟組織管理",
+    "priority": 1,
+    "design": "コンセンサス",
+    "title": "インプラント周囲角化粘膜の意義",
+    "original": "Importance of keratinized mucosa around dental implants: Consensus report of group 1 of the DGI/SEPA/Osteology Workshop.",
+    "reason": "周囲軟組織の評価を学ぶ。",
+    "learn": "角化粘膜と清掃性・周囲組織の健康の関係。",
+    "caution": "一律の幅や移植適応に読み替えず、原文の適用条件を確認する。",
+    "relation": "DGI/SEPA/Osteologyワークショップ報告そのもの",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "23062124",
+    "year": 2012,
+    "category": "インプラント補綴",
+    "priority": 1,
+    "design": "SR・メタ解析",
+    "title": "インプラント支持単冠の生存率と合併症",
+    "original": "Systematic review of the survival rate and the incidence of biological, technical, and aesthetic complications of single crowns on implants reported in longitudinal studies with a mean follow-up of 5 years.",
+    "reason": "補綴物の長期管理を理解する代表的な文献。",
+    "learn": "生物学的・技術的・審美的合併症の区別。",
+    "caution": "古い材料・補綴方式を含む。現行材料への一般化に注意。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "42677885",
+    "year": 2026,
+    "category": "周術期管理",
+    "priority": 1,
+    "design": "Cochrane SR・メタ解析",
+    "title": "骨造成を伴わない埋入時の抗菌薬予防投与",
+    "original": "Interventions for replacing missing teeth: antibiotic prophylaxis for dental implant placement without bone augmentation procedures.",
+    "reason": "抗菌薬の利益と害を新しいレビューから検討する。",
+    "learn": "対象となる術式、早期失敗、感染、副作用、絶対効果。",
+    "caution": "骨造成併用例とは区別し、薬剤選択・投与法の確実性や国内指針を確認。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "39054434",
+    "year": 2024,
+    "category": "周術期管理",
+    "priority": 2,
+    "design": "SR・メタ解析",
+    "title": "ルーチンの抗菌薬予防投与と早期失敗",
+    "original": "Is routine antibiotic prophylaxis warranted in dental implant surgery to prevent early implant failure? - a systematic review.",
+    "reason": "2026年Cochraneレビューと比較して見解の違いを学ぶ。",
+    "learn": "健康な患者を対象としたRCTの評価。",
+    "caution": "2026年レビューも併読し、対象・検索期間・採用研究の差を確認する。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "36807599",
+    "year": 2023,
+    "category": "メインテナンス",
+    "priority": 1,
+    "design": "SR・メタ解析",
+    "title": "インプラント周囲疾患の一次予防",
+    "original": "Primordial and primary prevention of peri-implant diseases: A systematic review and meta-analysis.",
+    "reason": "EFP S3ガイドラインの根拠文献として位置づけを確認済み。",
+    "learn": "定期的な支持療法、血糖管理などのリスク管理。",
+    "caution": "術前の一次的予防介入を直接評価した研究がなく、観察研究も多い。",
+    "relation": "EFP S3 2023：R5.5・R5.6などの根拠文献として原文確認済み",
+    "doi": "10.1111/jcpe.13790",
+    "scope": "PubMed書誌・公開抄録の該当記述（全文未査読）",
+    "relatedUrl": "https://doi.org/10.1111/jcpe.13823"
+  },
+  {
+    "pmid": "29926955",
+    "year": 2018,
+    "category": "インプラント周囲炎",
+    "priority": 1,
+    "design": "コンセンサス",
+    "title": "インプラント周囲疾患の国際分類",
+    "original": "Peri-implant diseases and conditions: Consensus report of workgroup 4 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions.",
+    "reason": "周囲疾患の定義を理解するための基本文献。",
+    "learn": "健康・周囲粘膜炎・周囲炎の区別とベースライン計測。",
+    "caution": "診断分類であり、個々の治療術式を推奨する文献ではない。",
+    "relation": "AAP/EFP 2017 World Workshop報告そのもの",
+    "doi": "10.1002/JPER.17-0739",
+    "scope": "PubMed書誌・公開抄録の該当記述（全文未査読）"
+  },
+  {
+    "pmid": "40501397",
+    "year": 2025,
+    "category": "インプラント周囲炎",
+    "priority": 1,
+    "design": "コンセンサス",
+    "title": "AO/AAP インプラント周囲疾患の予防と管理",
+    "original": "AO/AAP consensus on prevention and management of peri-implant diseases and conditions: Summary report.",
+    "reason": "2024年会議の2025年報告から近年の国際的な見解を確認する。",
+    "learn": "リスク因子、補綴関連因子、予防と管理の枠組み。",
+    "caution": "EFP S3ガイドラインとは別団体・別手法の文書。",
+    "relation": "AO/AAPコンセンサス報告そのもの",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  },
+  {
+    "pmid": "39948703",
+    "year": 2025,
+    "category": "インプラント周囲炎",
+    "priority": 3,
+    "design": "SR・コンポーネントネットワークメタ解析",
+    "title": "周囲炎治療後のプロービング深さ減少",
+    "original": "Probing Depth Reduction Following Peri-Implantitis Treatment: A Systematic Review and Component Network Meta-Analysis.",
+    "reason": "外科・非外科治療の比較と根拠の限界を学ぶ。",
+    "learn": "プロービング深さを指標としたRCTの統合。",
+    "caution": "最適な治療を特定するには推定の頑健性が不足すると著者らは指摘。",
+    "relation": "個別ガイドラインへの引用は未確認",
+    "doi": "",
+    "scope": "PubMed書誌・公開抄録の検索表示（全文未確認）"
+  }
+];
+  const get=id=>document.getElementById(id);
+  const make=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
+  const norm=s=>String(s||'').normalize('NFKC').toLocaleLowerCase('ja-JP');
+  const labels={1:'最初に読む',2:'理解を深める',3:'発展的な知識'};
+  const categories=[...new Set(catalog.map(r=>r.category))];
+  for(const c of categories){const o=make('option',c);o.value=c;get('essential-topic').append(o);}
+  function filter(){const tokens=norm(get('essential-search').value).trim().split(/\s+/).filter(Boolean),topic=get('essential-topic').value,priority=get('essential-priority').value;return catalog.filter(r=>(topic==='all'||topic===r.category)&&(priority==='all'||Number(priority)===r.priority)&&tokens.every(t=>norm(Object.values(r).join(' ')).includes(t))).sort((a,b)=>a.priority-b.priority||categories.indexOf(a.category)-categories.indexOf(b.category)||b.year-a.year);}
+  function link(label,url){const a=make('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
+  function field(label,value,cls){const p=make('p',undefined,cls);p.append(make('strong',label+'：'),document.createTextNode(value));return p;}
+  function render(){const rows=filter(),root=get('essential-results');root.replaceChildren();get('essential-status').textContent=`${rows.length}件表示 / 登録 ${catalog.length}件（手動選定）`;if(!rows.length){root.append(make('p','該当する文献はありません。検索条件を変更してください。','muted'));return;}for(const r of rows){const a=make('article',undefined,'library-card essential-card');a.dataset.pmid=r.pmid;const top=make('div',undefined,'line');top.append(make('span',labels[r.priority],'tag '+(r.priority===1?'priority':'')),make('small',r.category),make('small',String(r.year)+'年'));a.append(top,make('h3',r.title),make('div',r.original,'lib-meta'),make('div','文献・研究デザイン：'+r.design+' / PMID: '+r.pmid,'lib-meta'),field('選定理由',r.reason),field('学べること',r.learn),field('読む際の注意',r.caution,'lib-revision'),field('ガイドラインとの関係',r.relation,'lib-meta'),field('確認範囲',r.scope,'lib-meta'));const links=make('div',undefined,'lib-links');links.append(link('PubMed・原文リンク','https://pubmed.ncbi.nlm.nih.gov/'+r.pmid+'/'));if(r.doi)links.append(link('DOI・出版社','https://doi.org/'+r.doi));if(r.relatedUrl)links.append(link('関連公式資料',r.relatedUrl));a.append(links);root.append(a);}}
+  get('mode-essential').onclick=()=>{get('paper-view').hidden=true;get('library-view').hidden=true;get('essential-view').hidden=false;for(const id of ['mode-papers','mode-library','mode-essential']){const on=id==='mode-essential',b=get(id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}render();};
+  get('essential-search').oninput=render;for(const id of ['essential-topic','essential-priority'])get(id).onchange=render;
+  get('essential-clear').onclick=()=>{get('essential-search').value='';get('essential-topic').value='all';get('essential-priority').value='all';render();};
 })();

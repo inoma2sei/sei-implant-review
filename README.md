@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.1
+# Sei Implant Review Ver 1.2
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
@@ -102,3 +102,32 @@
   - EAO コンセンサス会議報告一覧：https://eao.org/scientific-resources/consensus-conference/
   - 歯科診療ガイドラインライブラリ：https://www.jads.jp/guideline/
   - インプラント治療のためのチェックリスト：https://www.shika-implant.org/publication/check/
+
+## Ver 1.2（2026-12-07）
+- 独立した初心者向け必読論文集：20件、12分野。学習モードは未追加。
+- 選定理由、読む際の注意、研究デザイン、学習上の優先度、確認範囲、ガイドラインとの関係、PMID、確認済みDOI（ある場合のみ）を表示。DOI未確認の文献はPubMedから原文へ移動。
+- PubMedの書誌・公開抄録情報を中心に選定。全文精読、専門家による監修、正式な質評価・GRADE、訂正撤回の網羅確認は未実施。選定は非網羅的で、ガイドライン引用は確認済みと未確認を区別。
+- EFP S3 (https://doi.org/10.1111/jcpe.13823) の本文 R5.5・R5.6等でCarra et al.の引用を確認。
+- 既存の論文検索と公式ガイドラインは維持。必読論文集は手動登録のため自動更新なし。
+
+### 登録文献の照合先（PubMed）
+- インプラントの10年生存率 (2019) https://pubmed.ncbi.nlm.nih.gov/30904559/
+- 10年以上の生存・成功・生物学的健康 (2026) https://pubmed.ncbi.nlm.nih.gov/42867085/
+- 喫煙と早期インプラント失敗 (2024) https://pubmed.ncbi.nlm.nih.gov/39393606/
+- 糖尿病患者のインプラント治療成績 (2026) https://pubmed.ncbi.nlm.nih.gov/42177496/
+- 周囲疾患の頻度と全身・行動・患者関連リスク (2025) https://pubmed.ncbi.nlm.nih.gov/40489307/
+- ADA・AAOMRの歯科画像診断・CBCT推奨 (2026) https://pubmed.ncbi.nlm.nih.gov/41500761/
+- 静的ガイド手術の精度 (2018) https://pubmed.ncbi.nlm.nih.gov/30328191/
+- 部分欠損患者の埋入・荷重プロトコルの最新エビデンス (2026) https://pubmed.ncbi.nlm.nih.gov/41574557/
+- 第7回ITI：埋入と荷重のプロトコル (2023) https://pubmed.ncbi.nlm.nih.gov/37750529/
+- 垂直的歯槽堤増大術の有効性 (2019) https://pubmed.ncbi.nlm.nih.gov/30667522/
+- 垂直的骨欠損に対する術式比較 (2023) https://pubmed.ncbi.nlm.nih.gov/37495541/
+- ショートインプラントと上顎洞底挙上併用の10年比較 (2024) https://pubmed.ncbi.nlm.nih.gov/38296249/
+- インプラント周囲角化粘膜の意義 (2022) https://pubmed.ncbi.nlm.nih.gov/35763021/
+- インプラント支持単冠の生存率と合併症 (2012) https://pubmed.ncbi.nlm.nih.gov/23062124/
+- 骨造成を伴わない埋入時の抗菌薬予防投与 (2026) https://pubmed.ncbi.nlm.nih.gov/42677885/
+- ルーチンの抗菌薬予防投与と早期失敗 (2024) https://pubmed.ncbi.nlm.nih.gov/39054434/
+- インプラント周囲疾患の一次予防 (2023) https://pubmed.ncbi.nlm.nih.gov/36807599/
+- インプラント周囲疾患の国際分類 (2018) https://pubmed.ncbi.nlm.nih.gov/29926955/
+- AO/AAP インプラント周囲疾患の予防と管理 (2025) https://pubmed.ncbi.nlm.nih.gov/40501397/
+- 周囲炎治療後のプロービング深さ減少 (2025) https://pubmed.ncbi.nlm.nih.gov/39948703/
