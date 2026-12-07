@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.2
+# Sei Implant Review Ver 1.2.1
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
@@ -131,3 +131,30 @@
 - インプラント周囲疾患の国際分類 (2018) https://pubmed.ncbi.nlm.nih.gov/29926955/
 - AO/AAP インプラント周囲疾患の予防と管理 (2025) https://pubmed.ncbi.nlm.nih.gov/40501397/
 - 周囲炎治療後のプロービング深さ減少 (2025) https://pubmed.ncbi.nlm.nih.gov/39948703/
+
+## Ver 1.2.1（2026-12-07）
+- 必読論文20件追加（計40件、12分野）。既存20件・機能は維持。学習モードは未追加。
+- 新規文献はPubMed書誌・抄録検索表示を確認し、一部は抄録本文を確認。全文精読・正式な質評価・撤回訂正の網羅確認は未実施。未確認のDOIやガイドラインとの関係は断定しない。
+- 発行年は冊子掲載年を優先し、オンライン公開のみの資料は公開年を使用。
+
+### 追加20件の照合先（PubMed）
+- インプラントの長期成績と成功基準の古典 (1986) https://pubmed.ncbi.nlm.nih.gov/3527955/
+- 糖尿病とインプラントの治療成績：更新レビュー (2022) https://pubmed.ncbi.nlm.nih.gov/34978649/
+- 骨粗鬆症の骨吸収抑制薬とインプラント (2025) https://pubmed.ncbi.nlm.nih.gov/40335186/
+- フリーハンド・静的・動的・ロボット支援埋入の精度 (2025) https://pubmed.ncbi.nlm.nih.gov/40221370/
+- インプラント埋入と下歯槽神経損傷 (2025) https://pubmed.ncbi.nlm.nih.gov/40192114/
+- 埋入トルクと共振周波数分析の関係 (2018) https://pubmed.ncbi.nlm.nih.gov/29194944/
+- 抜歯窩と治癒済み部位での初期固定の比較 (2025) https://pubmed.ncbi.nlm.nih.gov/40047361/
+- 上顎審美領域単独歯の即時埋入・即時荷重の症例選択 (2023) https://pubmed.ncbi.nlm.nih.gov/37750515/
+- EAO：即時埋入で硬・軟組織の安定を得るための考え方 (2023) https://pubmed.ncbi.nlm.nih.gov/37921675/
+- コラーゲン膜と粒状骨補填材によるGBR (2018) https://pubmed.ncbi.nlm.nih.gov/28938035/
+- ショートインプラントと長いインプラントの臨床条件別比較 (2024) https://pubmed.ncbi.nlm.nih.gov/38764386/
+- 上顎洞底挙上の合併症と管理 (2022) https://pubmed.ncbi.nlm.nih.gov/35737681/
+- ショートインプラントと洞底挙上併用の5年比較 (2022) https://pubmed.ncbi.nlm.nih.gov/35806845/
+- ITI：骨の寸法と軟組織増大処置 (2023) https://pubmed.ncbi.nlm.nih.gov/37750519/
+- 即時埋入時の結合組織移植と無細胞真皮基質の比較 (2024) https://pubmed.ncbi.nlm.nih.gov/39517558/
+- ITI：インプラント補綴の技術的進歩 (2023) https://pubmed.ncbi.nlm.nih.gov/37750528/
+- インプラント支持固定性補綴の長期生存と合併症 (2012) https://pubmed.ncbi.nlm.nih.gov/23062125/
+- セメント固定式とスクリュー固定式の比較 (2012) https://pubmed.ncbi.nlm.nih.gov/23062142/
+- インプラント周囲炎治療後の再発・進行予防のための支持療法 (2023) https://pubmed.ncbi.nlm.nih.gov/37339881/
+- 周囲粘膜炎に対する非外科的な機械的・物理的治療 (2023) https://pubmed.ncbi.nlm.nih.gov/36802083/
