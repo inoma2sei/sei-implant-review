@@ -110,6 +110,7 @@ function sortPapers(arr,order){
     const newest=date(b).localeCompare(date(a));
     if(order==='rank')return classify(b).rank-classify(a).rank||newest;
     if(order==='date')return newest;
+    if(order===globalOrder)return (citationValue(b)??-1)-(citationValue(a)??-1)||newest;
     const value=order==='annual'?annualValue:citationValue, av=value(a),bv=value(b);
     if(av===null&&bv!==null)return 1;if(bv===null&&av!==null)return -1;
     return (av===null?0:bv-av)||newest;
@@ -119,7 +120,7 @@ function currentPapers(){return tab==='saved'?Object.values(saved):records}
 function citationText(p){
   const id=citationID(p),e=citationCache.get(id);
   if(!id)return '被引用数：不明（PMIDなし）';
-  if(citationPending.has(id))return '被引用数：取得中…';
+  if(citationPending.has(id)&&e?.state!=='ok')return '被引用数：取得中…';
   if(!e)return '被引用数：未取得';
   if(e.state==='missing')return '被引用数：不明（OpenAlexに一致なし）';
   if(e.state==='error')return '被引用数：取得失敗';
@@ -134,11 +135,11 @@ function updateCitationUI(){
     a.querySelector('.citation-info').textContent=citationText(p);nodes.set(key(p),a);
   }
   // Move existing cards; keep expanded abstracts and already translated titles.
-  if(order==='citations'||order==='annual')for(const p of sortPapers(arr,order)){const a=nodes.get(key(p));if(a)list.append(a)}
+  if(order==='citations'||order==='annual'||order===globalOrder)for(const p of sortPapers(arr,order)){const a=nodes.get(key(p));if(a)list.append(a)}
   const known=arr.filter(p=>citationValue(p)!==null).length;
   const pending=arr.some(p=>citationPending.has(citationID(p)));
   const errors=arr.some(p=>citationCache.get(citationID(p))?.state==='error');
-  $('citation-status').textContent='取得済み文献内の並び替え / 被引用数：OpenAlex '+known+'/'+arr.length+'件取得'+(pending?'（取得中…）':errors?'（一部取得失敗）':'');
+  $('citation-status').textContent=(isGlobalOrder()?'全検索対象の被引用数ランキング（OpenAlex・PMIDあり）':'取得済み文献内の並び替え')+' / 被引用数：OpenAlex '+known+'/'+arr.length+'件取得'+(pending?'（取得中…）':errors?'（一部取得失敗）':'')+(isGlobalOrder()&&lastRankingNotice?' / '+lastRankingNotice:'');
   $('retry-citations').hidden=!errors||pending;
 }
 function citationURL(ids){return 'https://api.openalex.org/works?'+new URLSearchParams({filter:'pmid:'+ids.join('|'),per_page:'100',select:'ids,cited_by_count'});}
@@ -152,7 +153,7 @@ function applyCitationResponse(ids,data){
     if(matched.has(id)&&matched.get(id)!==row.cited_by_count)matched.set(id,null);
     else matched.set(id,row.cited_by_count);
   }
-  for(const id of ids){const count=matched.get(id);citationCache.set(id,Number.isSafeInteger(count)?{state:'ok',count}:{state:'missing'});}
+  for(const id of ids){if(citationCache.get(id)?.state==='ok')continue;const count=matched.get(id);citationCache.set(id,Number.isSafeInteger(count)?{state:'ok',count}:{state:'missing'});}
 }
 function enrichCitations(arr,retry=false){
   const ids=[...new Set(arr.map(citationID).filter(Boolean))].filter(id=>!citationPending.has(id)&&(!citationCache.has(id)||(retry&&citationCache.get(id).state==='error')));
@@ -162,17 +163,22 @@ function enrichCitations(arr,retry=false){
     for(let i=0;i<ids.length;i+=25){
       const batch=ids.slice(i,i+25),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
       try{const r=await fetch(citationURL(batch),{signal:controller.signal,credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);applyCitationResponse(batch,await r.json());}
-      catch(e){batch.forEach(id=>citationCache.set(id,{state:'error'}));console.warn('OpenAlex citation lookup failed',e);}
+      catch(e){batch.forEach(id=>{if(citationCache.get(id)?.state!=='ok')citationCache.set(id,{state:'error'});});console.warn('OpenAlex citation lookup failed',e);}
       finally{clearTimeout(timer);batch.forEach(id=>citationPending.delete(id));updateCitationUI();}
     }
   });return citationQueue;
 }
-function makeCard(p){const a=el('article'),c=classify(p),head=el('div',undefined,'line');a.dataset.paperKey=key(p);head.append(el('span',c.label,'tag '+(c.rank===0?'warn':c.rank>=3?'priority':'')),el('small',date(p)||'掲載日不明'));if(p.isOpenAccess==='Y')head.append(el('span','OA','tag'));const original=(p.plainText?p.title:strip(p.title))||'';const ja=el('p',undefined,'ja-title');ja.hidden=true;translateTitle(original,ja);a.append(head,ja,el('h3',original||'タイトル未登録'),el('div',[p.journalTitle||p.journalInfo?.journal?.title,p.authorString].filter(Boolean).join(' / '),'muted'),el('p','判定理由：'+c.why,'muted'),el('p',citationText(p),'muted citation-info'));const buttons=el('div',undefined,'line');if(original&&!hasJP(original))buttons.append(link('日本語訳を開く',externalTranslate(original,'en','ja')));const pmid=p.pmid||(p.source==='MED'?p.id:null);if(pmid&&/^\d+$/.test(pmid))buttons.append(link('PubMed',`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`));if(p.doi&&/^10\.\d{4,9}\//.test(p.doi))buttons.append(link('DOI・原文','https://doi.org/'+encodeURI(p.doi)));if(p.pmcid&&/^PMC\d+$/.test(p.pmcid))buttons.append(link('PMC全文',`https://pmc.ncbi.nlm.nih.gov/articles/${p.pmcid}/`));const k=key(p),b=el('button',saved[k]?'保存済み ×':'＋ 保存');b.onclick=()=>{if(saved[k])delete saved[k];else saved[k]={...p,abstractText:undefined};if(!write())$('status').textContent='端末に保存できませんでした（この画面内のみ）';if(tab==='saved')render();else b.textContent=saved[k]?'保存済み ×':'＋ 保存'};buttons.append(b);a.append(buttons);if(p.abstractText){const d=el('details');d.append(el('summary','英語抄録を表示'),el('div',p.plainText?p.abstractText:strip(p.abstractText),'abstract'));a.append(d)}return a}
+function makeCard(p){const a=el('article'),c=classify(p),head=el('div',undefined,'line');a.dataset.paperKey=key(p);head.append(el('span',c.label,'tag '+(c.rank===0?'warn':c.rank>=3?'priority':'')),el('small',date(p)||'掲載日不明'));if(p.isOpenAccess==='Y')head.append(el('span','OA','tag'));const original=(p.plainText?p.title:strip(p.title))||'';const ja=el('p',undefined,'ja-title');ja.hidden=true;translateTitle(original,ja);a.append(head,ja,el('h3',original||'タイトル未登録'),el('div',[p.journalTitle||p.journalInfo?.journal?.title,p.authorString].filter(Boolean).join(' / '),'muted'),el('p','判定理由：'+c.why,'muted'),el('p',citationText(p),'muted citation-info'));if(p.rankingFallback)a.append(el('p','書誌情報：OpenAlex（PubMed詳細・抄録未取得）','muted'));const buttons=el('div',undefined,'line');if(original&&!hasJP(original))buttons.append(link('日本語訳を開く',externalTranslate(original,'en','ja')));const pmid=p.pmid||(p.source==='MED'?p.id:null);if(pmid&&/^\d+$/.test(pmid))buttons.append(link('PubMed',`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`));if(p.doi&&/^10\.\d{4,9}\//.test(p.doi))buttons.append(link('DOI・原文','https://doi.org/'+encodeURI(p.doi)));if(p.pmcid&&/^PMC\d+$/.test(p.pmcid))buttons.append(link('PMC全文',`https://pmc.ncbi.nlm.nih.gov/articles/${p.pmcid}/`));const k=key(p),b=el('button',saved[k]?'保存済み ×':'＋ 保存');b.onclick=()=>{if(saved[k])delete saved[k];else saved[k]={...p,abstractText:undefined};if(!write())$('status').textContent='端末に保存できませんでした（この画面内のみ）';if(tab==='saved')render();else b.textContent=saved[k]?'保存済み ×':'＋ 保存'};buttons.append(b);a.append(buttons);if(p.abstractText){const d=el('details');d.append(el('summary','英語抄録を表示'),el('div',p.plainText?p.abstractText:strip(p.abstractText),'abstract'));a.append(d)}return a}
 function render(){const list=$('results');list.replaceChildren();let arr=sortPapers(currentPapers(),$('sort-order').value);if(!arr.length)list.append(el('p',busy?'文献を取得中…':tab==='saved'?'保存した論文はまだありません。':'表示できる文献がありません。','muted'));else arr.forEach(p=>list.append(makeCard(p)));$('more').hidden=tab==='saved'||busy||!cursor||records.length>=total;updateCitationUI();}
 
 // Ver 1.0.2: PubMed E-utilities first; Europe PMC direct JSON fallback.
 const ncbi='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
 let provider='pubmed', lastPubmedQuery='', lastRequestTime=0;
+let lastOpenAlexParams=null, rankingActive=false, lastRankingNotice='';
+const globalOrder='global-citations';
+function isGlobalOrder(){return tab!=='saved'&&$('sort-order').value===globalOrder;}
+function syncRankingControls(){const savedTab=tab==='saved';$('sort-global-option').disabled=savedTab;$('min-citations').disabled=savedTab;$('min-citations').value=isGlobalOrder()?$('min-citations').value:'0';}
+
 function pubmedQuery(q){
   return q.replace(/\s+AND SRC:MED\b/g,'')
     .replace(/FIRST_PDATE:\[([\d-]+) TO ([\d-]+)\]/g,(_,a,b)=>`("${a.replace(/-/g,'/')}"[dp] : "${b.replace(/-/g,'/')}"[dp])`)
@@ -227,7 +233,54 @@ async function europePage(mark){
   const data=await fetchData(endpoint+'?'+params,'json');
   if(!Array.isArray(data?.resultList?.result)||!Number.isFinite(data.hitCount))throw Error('Europe PMC応答形式が不正');return data;
 }
+
+function openAlexRankingParams(plan,days,topicIndex,selectedTab,min,now=new Date()){
+  const removeFields=q=>q.replace(/TITLE_ABS:/g,'');
+  const expressions=[removeFields(base.replace(/\s+AND SRC:MED\b/,''))];
+  if(topics[topicIndex]?.[1])expressions.push(removeFields(topics[topicIndex][1]));
+  expressions.push(...keywordFilter(plan).map(removeFields));
+  const filters=['has_pmid:true'];
+  if(days>0){const from=new Date(now);from.setUTCDate(from.getUTCDate()-days);filters.push('from_publication_date:'+from.toISOString().slice(0,10),'to_publication_date:'+now.toISOString().slice(0,10));}
+  if(Number.isSafeInteger(min)&&min>0)filters.push('cited_by_count:>'+String(min-1));
+  const params=new URLSearchParams({'search.title_and_abstract':expressions.join(' AND '),filter:filters.join(','),sort:'cited_by_count:desc',per_page:'25',select:'id,ids,doi,title,publication_date,publication_year,authorships,primary_location,cited_by_count,is_retracted'});
+  // OpenAlex does not expose PubMed publication types equivalently. Use title signals only for candidate tabs.
+  if(selectedTab==='guides')params.set('search.title','(consensus OR guideline OR guidelines OR "position statement")');
+  if(selectedTab==='important')params.set('search.title','(consensus OR guideline OR guidelines OR "position statement" OR "systematic review" OR "meta-analysis" OR randomized OR randomised)');
+  return params;
+}
+function openAlexRowID(row){return String(row?.ids?.pmid||'').match(/(?:^|\/)(\d+)\/?$/)?.[1]||null;}
+function fallbackRankingPaper(row){
+ const id=openAlexRowID(row);
+ return {id,pmid:id,source:'MED',title:String(row.title||''),journalTitle:row.primary_location?.source?.display_name||'',authorString:(row.authorships||[]).map(a=>a.author?.display_name).filter(Boolean).join(', '),pubTypeList:{pubType:[]},firstPublicationDate:row.publication_date||'',pubYear:String(row.publication_year||''),doi:String(row.doi||'').replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,''),pmcid:'',abstractText:'',plainText:true,rankingFallback:true};
+}
+async function openAlexPage(page,g){
+ if(!lastOpenAlexParams)throw Error('ランキングの検索条件がありません');
+ const params=new URLSearchParams(lastOpenAlexParams);params.set('page',String(page));
+ const data=await fetchData('https://api.openalex.org/works?'+params,'json');
+ if(g!==generation)throw Error('検索が切り替わりました');
+ if(data?.meta?.timed_out)throw Error('OpenAlex検索がタイムアウトしました。条件を絞って再試行してください');
+ if(!Array.isArray(data?.results)||!Number.isSafeInteger(data?.meta?.count)||data.meta.count<0)throw Error('OpenAlexランキング応答が不正');
+ const rows=data.results.filter(row=>openAlexRowID(row)&&Number.isSafeInteger(row.cited_by_count)&&row.cited_by_count>=0);
+ const unique=new Map();for(const row of rows){const id=openAlexRowID(row);if(!unique.has(id))unique.set(id,row);}
+ let details=new Map(), fallback=false;
+ if(unique.size){
+  try{const xml=await ncbiRequest('efetch.fcgi',{id:[...unique.keys()].join(','),retmode:'xml'},'text',g);details=new Map(parsePubmed(xml).map(p=>[p.pmid,p]));}
+  catch(e){if(g!==generation)throw e;fallback=true;console.warn('PubMed ranking details failed',e);}
+ }
+ if(g!==generation)throw Error('検索が切り替わりました');
+ const result=[];let incomplete=0;
+ for(const [id,row] of unique){
+  const paper=details.get(id)||fallbackRankingPaper(row);if(paper.rankingFallback)incomplete++;
+  if(row.is_retracted===true)paper.pubTypeList={pubType:[...(paper.pubTypeList?.pubType||[]),'Retracted Publication']};
+  citationCache.set(id,{state:'ok',count:row.cited_by_count});result.push(paper);
+ }
+ const notes=[];if(fallback||incomplete)notes.push('一部書誌はOpenAlexのみ（抄録なし）');if(rows.length!==data.results.length||unique.size!==rows.length)notes.push('識別不能・重複を除外');if(tab==='guides'||tab==='important')notes.push('候補タブはタイトル条件で抽出');
+ if(page*25>=10000&&data.meta.count>10000)notes.push('無料の基本ページングは最大1万件');lastRankingNotice=notes.join(' / ');
+ return {resultList:{result},hitCount:data.meta.count,nextCursorMark:data.results.length&&page*25<Math.min(data.meta.count,10000)?String(page+1):null};
+}
+
 async function requestPage(reset,g){
+  if(rankingActive){$('status').textContent='OpenAlexから全体ランキング取得中…';const data=await openAlexPage(reset?1:Number(cursor),g);if(g===generation)provider='openalex';return {data,method:'openalex'};}
   const methods=reset?['pubmed','europe']: [provider];const errors=[];
   for(const method of methods){
     if(g!==generation)throw Error('検索が切り替わりました');
@@ -240,7 +293,7 @@ async function requestPage(reset,g){
   throw Error(errors.join(' / '));
 }
 
-async function load(reset=true){if(tab==='saved')return;const g=reset?++generation:generation;if(busy&&!reset)return;if(reset){records=[];cursor='*';total=0;clearKeywordNotice()}if(!cursor)return;busy=true;$('status').classList.remove('error');$('refresh').disabled=true;$('status').textContent='文献を取得中…';render();try{
+async function load(reset=true){if(tab==='saved')return;const g=reset?++generation:generation;if(busy&&!reset)return;if(reset){records=[];cursor='*';total=0;clearKeywordNotice();rankingActive=isGlobalOrder();lastRankingNotice='';lastOpenAlexParams=null;}if(!cursor)return;busy=true;$('status').classList.remove('error');$('refresh').disabled=true;$('status').textContent='文献を取得中…';render();try{
  if(reset){
   const original=$('search').value.trim();let plan;
   try{plan=await resolveKeywordPlan(original,msg=>{if(g===generation&&$('search').value.trim()===original)$('status').textContent=msg;});}
@@ -248,10 +301,11 @@ async function load(reset=true){if(tab==='saved')return;const g=reset?++generati
   if(g!==generation)return;
   if($('search').value.trim()!==original){cursor=null;$('status').textContent='検索語が変更されました。検索・更新を押してください。';return;}
   lastQuery=buildQuery(plan);lastPubmedQuery=pubmedQuery(lastQuery);
+  if(rankingActive)lastOpenAlexParams=openAlexRankingParams(plan,Number($('period').value),Number($('topic').value),tab,Number($('min-citations').value));
  }
- const {data,method}=await requestPage(reset,g);if(g!==generation)return;if(!Array.isArray(data.resultList?.result)||!Number.isFinite(data.hitCount))throw new Error('不正な応答');const seen=new Set(records.map(key));for(const p of data.resultList.result){if(!seen.has(key(p))){records.push(p);seen.add(key(p))}}total=data.hitCount;cursor=data.nextCursorMark&&data.nextCursorMark!==cursor?data.nextCursorMark:null;$('status').textContent=`${records.length}件取得 / 検索該当 ${total}件　更新 ${new Date().toLocaleString('ja-JP')}（${method==='pubmed'?'PubMed':'Europe PMC'}）`;}catch(e){if(g!==generation)return;$('status').textContent='取得失敗：'+(e?.message||String(e))+'。検索・更新で再試行できます。';const manual=new URLSearchParams({query:lastQuery,format:'json',resultType:'lite',pageSize:'5'});$('status').append(document.createTextNode(' '),link('Europe PMC直接確認',endpoint+'?'+manual.toString()),document.createTextNode(' / '),link('PubMedで同じ検索','https://pubmed.ncbi.nlm.nih.gov/?'+new URLSearchParams({term:lastPubmedQuery})));console.warn('Europe PMC search failed',e);$('status').classList.add('error');}finally{if(g===generation){busy=false;$('refresh').disabled=false;render();enrichCitations(currentPapers())}}}
+ const {data,method}=await requestPage(reset,g);if(g!==generation)return;if(!Array.isArray(data.resultList?.result)||!Number.isFinite(data.hitCount))throw new Error('不正な応答');const seen=new Set(records.map(key));for(const p of data.resultList.result){if(!seen.has(key(p))){records.push(p);seen.add(key(p))}}total=data.hitCount;cursor=data.nextCursorMark&&data.nextCursorMark!==cursor?data.nextCursorMark:null;$('status').textContent=`${records.length}件取得 / 検索該当 ${total}件　更新 ${new Date().toLocaleString('ja-JP')}（${method==='pubmed'?'PubMed':method==='openalex'?'OpenAlex・全体ランキング':'Europe PMC'}）`;}catch(e){if(g!==generation)return;$('status').textContent='取得失敗：'+(e?.message||String(e))+'。検索・更新で再試行できます。';if(rankingActive){$('status').append(document.createTextNode(' 全体ランキングを維持したまま再試行できます。無料利用上限・通信制限の場合は通常の並び替えへ切り替えてください。'));if(lastOpenAlexParams)$('status').append(document.createTextNode(' '),link('OpenAlex直接確認','https://api.openalex.org/works?'+lastOpenAlexParams));}else{const manual=new URLSearchParams({query:lastQuery,format:'json',resultType:'lite',pageSize:'5'});$('status').append(document.createTextNode(' '),link('Europe PMC直接確認',endpoint+'?'+manual.toString()),document.createTextNode(' / '),link('PubMedで同じ検索','https://pubmed.ncbi.nlm.nih.gov/?'+new URLSearchParams({term:lastPubmedQuery})));}console.warn('Literature search failed',e);$('status').classList.add('error');}finally{if(g===generation){busy=false;$('refresh').disabled=false;render();enrichCitations(currentPapers())}}}
 for(let i=0;i<topics.length;i++){const o=el('option',topics[i][0]);o.value=i;$('topic').append(o)}
 const tabDescriptions={important:'ガイドライン・システマティックレビュー・メタ解析・RCTなど、優先して読む文献の候補です。',guides:'診療ガイドライン・学会のコンセンサス・見解など、治療方針の参考となる文献の候補です。'};
 function updateTabDescription(){const d=$('tab-description');d.textContent=tabDescriptions[tab]||'';d.hidden=!d.textContent;}
-function switchTab(t){tab=t;$('sort-order').value=(t==='important'||t==='guides')?'rank':'date';clearKeywordNotice();updateTabDescription();document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab))});$('status').classList.remove('error');if(tab==='saved'){generation++;busy=false;$('refresh').disabled=false;$('status').textContent='端末内の保存文献（書誌情報のみ）';render();enrichCitations(currentPapers())}else load()}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('refresh').onclick=()=>{if(tab==='saved')switchTab('latest');else{$('status').classList.remove('error');load()}};$('more').onclick=()=>load(false);$('translate-titles').onclick=enableTitleTranslation;$('search').oninput=clearKeywordNotice;$('search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('refresh').click()};$('period').onchange=$('topic').onchange=()=>{if(tab!=='saved')load()};$('sort-order').onchange=()=>{const list=$('results'),nodes=new Map(Array.from(list.querySelectorAll('article[data-paper-key]'),a=>[a.dataset.paperKey,a]));for(const p of sortPapers(currentPapers(),$('sort-order').value)){const a=nodes.get(key(p));if(a)list.append(a)}updateCitationUI()};$('retry-citations').onclick=()=>enrichCitations(currentPapers(),true);switchTab('latest');
+function switchTab(t){const keepGlobal=isGlobalOrder()&&t!=='saved';tab=t;$('sort-order').value=keepGlobal?globalOrder:(t==='important'||t==='guides')?'rank':'date';syncRankingControls();clearKeywordNotice();updateTabDescription();document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab))});$('status').classList.remove('error');if(tab==='saved'){generation++;busy=false;$('refresh').disabled=false;$('status').textContent='端末内の保存文献（書誌情報のみ）';render();enrichCitations(currentPapers())}else load()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('refresh').onclick=()=>{if(tab==='saved')switchTab('latest');else{$('status').classList.remove('error');load()}};$('more').onclick=()=>load(false);$('translate-titles').onclick=enableTitleTranslation;$('search').oninput=clearKeywordNotice;$('search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('refresh').click()};$('period').onchange=$('topic').onchange=()=>{if(tab!=='saved')load()};$('sort-order').onchange=()=>{const wasRanking=rankingActive;syncRankingControls();if(tab!=='saved'&&(isGlobalOrder()||wasRanking)){load();return;}const list=$('results'),nodes=new Map(Array.from(list.querySelectorAll('article[data-paper-key]'),a=>[a.dataset.paperKey,a]));for(const p of sortPapers(currentPapers(),$('sort-order').value)){const a=nodes.get(key(p));if(a)list.append(a)}updateCitationUI()};$('min-citations').onchange=()=>{if(tab==='saved')return;$('sort-order').value=globalOrder;syncRankingControls();load();};$('retry-citations').onclick=()=>enrichCitations(currentPapers(),true);switchTab('latest');

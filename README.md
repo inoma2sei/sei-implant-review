@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.0.7
+# Sei Implant Review Ver 1.0.8
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
@@ -45,3 +45,10 @@
 - 年間被引用数は被引用数÷max(1, 現在年－掲載年)の概算。掲載年不明は年間値不明。0件と未収載・通信失敗を区別し、不明値は引用数の並び替えで末尾にする。
 - OpenAlexの登録範囲・更新時期・利用制限に依存。被引用数は研究の質や推奨を示さない。実際のAPI通信・CORSは公開環境で要確認。https://help.openalex.org/api/
 - 既存のPubMed優先検索、日本語検索・翻訳、保存キー、タブ説明を維持。
+
+## Ver 1.0.8
+- 並び替えに「被引用数順（全体）」を追加。OpenAlexのタイトル・抄録検索、PMIDありフィルター、被引用数降順のAPI検索で、取得前の検索母集団から上位を1回25件取得。基本ページングは最大1万件。PubMedの書誌・抄録をPMIDで取得し、失敗時はOpenAlex書誌のみと明記。
+- 最低被引用数は指定なし・10・50・100・250・500・1000件以上。選択すると全体ランキングへ切替。通常の並び替えへ戻すと閾値は解除され、従来のPubMed優先検索へ戻る。保存は従来のローカル並び替えのみ。
+- OpenAlex検索とPubMed検索は収載範囲・検索仕様が異なるため件数は一致しない。全体ランキングの重要・指針候補はタイトル語で近似する。年間被引用数順・重要度順等は取得済み範囲のみ。
+- APIキーを埋め込まない無料の基本検索。無料利用上限、通信失敗、API仕様変更があり得る。全体ランキング失敗時に通常検索へ黙って切り替えない。
+- 公式仕様: https://help.openalex.org/api/searching/ ・ https://help.openalex.org/api/filtering/ ・ https://help.openalex.org/api/sorting/ ・ https://help.openalex.org/api/authentication/
