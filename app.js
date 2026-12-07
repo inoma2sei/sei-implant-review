@@ -46,11 +46,25 @@ function keywordPlan(input){
  return {groups:groups.filter((g,i,a)=>a.findIndex(h=>h.join('|')===g.join('|'))===i),unknown};
 }
 function keywordFilter(plan){return plan.groups.map(g=>g.length===1?`TITLE_ABS:"${g[0]}"`:'('+g.map(v=>`TITLE_ABS:"${v}"`).join(' OR ')+')');}
-function updateKeywordPreview(){
- const plan=keywordPlan($('search').value),n=$('keyword-preview');
- n.hidden=!hasJP($('search').value);n.classList.toggle('error',!!plan.unknown.length||!plan.groups.length);
- n.textContent=plan.unknown.length||!plan.groups.length?'未登録の日本語があります。単語を見直すか「検索語を英訳」を使ってください。': '英語検索語：'+plan.groups.map(g=>g.join(' / ')).join(' ＋ ');
- return plan;
+// Ver 1.0.6: no separate translation button; only show guidance if needed.
+function clearKeywordNotice(){const n=$('keyword-preview');n.hidden=true;n.textContent='';n.classList.remove('error');}
+function keywordNotice(original,error){const n=$('keyword-preview');n.hidden=false;n.classList.add('error');n.textContent='日本語検索語を自動英訳できませんでした（'+(error?.message||String(error))+'）。別の日本語・英語で検索するか、';n.append(link('外部翻訳を開く（英訳をコピー）',externalTranslate(original,'ja','en')),document.createTextNode(' をご利用ください。'));}
+const queryTranslationCache=new Map();
+async function resolveKeywordPlan(original,report){
+ const plan=keywordPlan(original);
+ if(!plan.unknown.length&&(!hasJP(original)||plan.groups.length))return plan;
+ if(queryTranslationCache.has(original))return queryTranslationCache.get(original);
+ let translator;
+ try{
+  report('未登録の日本語検索語を自動英訳中…');
+  translator=await openTranslator('ja','en',report);
+  const translated=String(await translator.translate(original)).trim();
+  if(!translated||hasJP(translated))throw Error('英訳を取得できませんでした');
+  const result=keywordPlan(translated);
+  if(!result.groups.length||result.unknown.length)throw Error('英訳した検索語が不正です');
+  queryTranslationCache.set(original,result);if(queryTranslationCache.size>100)queryTranslationCache.delete(queryTranslationCache.keys().next().value);
+  return result;
+ }finally{translator?.destroy?.();}
 }
 let titleTranslator=null,translationEnabled=false,translationQueue=Promise.resolve();
 const titleCache=new Map(), pendingTitles=new Map();
@@ -78,15 +92,7 @@ async function enableTitleTranslation(){
  try{if(!titleTranslator)titleTranslator=await openTranslator('en','ja',s=>status.textContent=s);translationEnabled=true;status.textContent='日本語タイトル表示中（機械翻訳・原題併記）';b.textContent='日本語タイトル表示中';render()}
  catch(e){status.textContent=(e?.message||String(e))+'。各論文の「日本語訳を開く」をご利用ください。';b.disabled=false;}
 }
-async function translateSearch(){
- const input=$('search'),original=input.value.trim(),b=$('translate-query'),status=$('keyword-preview');if(!original||!hasJP(original))return;
- b.disabled=true;status.hidden=false;status.classList.remove('error');let translator;
- try{translator=await openTranslator('ja','en',s=>status.textContent=s);const t=String(await translator.translate(original)).trim();if(!t||hasJP(t))throw Error('英訳を取得できませんでした');if(input.value.trim()===original){input.value=t;status.hidden=false;status.textContent='英訳候補：'+t+'（確認後、検索・更新を押してください）';}}
- catch(e){status.textContent=(e?.message||String(e))+'。';status.append(document.createTextNode(' '),link('外部翻訳を開く（英訳をコピー）',externalTranslate(original,'ja','en')));}
- finally{b.disabled=false;translator?.destroy?.();}
-}
-
-function buildQuery(){const q=[base];const days=Number($('period').value);if(days){const d=new Date();d.setUTCDate(d.getUTCDate()-days);q.push(`FIRST_PDATE:[${d.toISOString().slice(0,10)} TO ${new Date().toISOString().slice(0,10)}]`)}const topic=topics[Number($('topic').value)]?.[1];if(topic)q.push(topic);q.push(...keywordFilter(keywordPlan($('search').value)));if(tab==='important')q.push(important);if(tab==='guides')q.push(guide);return q.join(' AND ')}
+function buildQuery(plan=keywordPlan($('search').value)){const q=[base];const days=Number($('period').value);if(days){const d=new Date();d.setUTCDate(d.getUTCDate()-days);q.push(`FIRST_PDATE:[${d.toISOString().slice(0,10)} TO ${new Date().toISOString().slice(0,10)}]`)}const topic=topics[Number($('topic').value)]?.[1];if(topic)q.push(topic);q.push(...keywordFilter(plan));if(tab==='important')q.push(important);if(tab==='guides')q.push(guide);return q.join(' AND ')}
 function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
 function strip(s){const doc=new DOMParser().parseFromString(String(s||''),'text/html');doc.querySelectorAll('script,style').forEach(n=>n.remove());return doc.body.textContent||''}
 function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
@@ -163,9 +169,18 @@ async function requestPage(reset,g){
   throw Error(errors.join(' / '));
 }
 
-async function load(reset=true){if(tab==='saved')return;const g=reset?++generation:generation;if(busy&&!reset)return;if(reset){const plan=updateKeywordPreview();if(plan.unknown.length||(hasJP($('search').value)&&!plan.groups.length)){busy=false;$('refresh').disabled=false;records=[];cursor=null;total=0;$('status').classList.add('error');$('status').textContent='日本語検索語を確認してください。';render();return;}records=[];cursor='*';total=0;lastQuery=buildQuery();lastPubmedQuery=pubmedQuery(lastQuery)}if(!cursor)return;busy=true;$('status').classList.remove('error');$('refresh').disabled=true;$('status').textContent='Europe PMCから取得中…';render();try{const {data,method}=await requestPage(reset,g);if(g!==generation)return;if(!Array.isArray(data.resultList?.result)||!Number.isFinite(data.hitCount))throw new Error('不正な応答');const seen=new Set(records.map(key));for(const p of data.resultList.result){if(!seen.has(key(p))){records.push(p);seen.add(key(p))}}total=data.hitCount;cursor=data.nextCursorMark&&data.nextCursorMark!==cursor?data.nextCursorMark:null;$('status').textContent=`${records.length}件取得 / 検索該当 ${total}件　更新 ${new Date().toLocaleString('ja-JP')}（${method==='pubmed'?'PubMed':'Europe PMC'}）`;}catch(e){if(g!==generation)return;$('status').textContent='取得失敗：'+(e?.message||String(e))+'。検索・更新で再試行できます。';const manual=new URLSearchParams({query:lastQuery,format:'json',resultType:'lite',pageSize:'5'});$('status').append(document.createTextNode(' '),link('Europe PMC直接確認',endpoint+'?'+manual.toString()),document.createTextNode(' / '),link('PubMedで同じ検索','https://pubmed.ncbi.nlm.nih.gov/?'+new URLSearchParams({term:lastPubmedQuery})));console.warn('Europe PMC search failed',e);$('status').classList.add('error');}finally{if(g===generation){busy=false;$('refresh').disabled=false;render()}}}
+async function load(reset=true){if(tab==='saved')return;const g=reset?++generation:generation;if(busy&&!reset)return;if(reset){records=[];cursor='*';total=0;clearKeywordNotice()}if(!cursor)return;busy=true;$('status').classList.remove('error');$('refresh').disabled=true;$('status').textContent='文献を取得中…';render();try{
+ if(reset){
+  const original=$('search').value.trim();let plan;
+  try{plan=await resolveKeywordPlan(original,msg=>{if(g===generation&&$('search').value.trim()===original)$('status').textContent=msg;});}
+  catch(e){if(g!==generation)return;cursor=null;if($('search').value.trim()===original){keywordNotice(original,e);$('status').textContent='検索語を確認してください。';$('status').classList.add('error');}else{$('status').textContent='検索語が変更されました。検索・更新を押してください。';}return;}
+  if(g!==generation)return;
+  if($('search').value.trim()!==original){cursor=null;$('status').textContent='検索語が変更されました。検索・更新を押してください。';return;}
+  lastQuery=buildQuery(plan);lastPubmedQuery=pubmedQuery(lastQuery);
+ }
+ const {data,method}=await requestPage(reset,g);if(g!==generation)return;if(!Array.isArray(data.resultList?.result)||!Number.isFinite(data.hitCount))throw new Error('不正な応答');const seen=new Set(records.map(key));for(const p of data.resultList.result){if(!seen.has(key(p))){records.push(p);seen.add(key(p))}}total=data.hitCount;cursor=data.nextCursorMark&&data.nextCursorMark!==cursor?data.nextCursorMark:null;$('status').textContent=`${records.length}件取得 / 検索該当 ${total}件　更新 ${new Date().toLocaleString('ja-JP')}（${method==='pubmed'?'PubMed':'Europe PMC'}）`;}catch(e){if(g!==generation)return;$('status').textContent='取得失敗：'+(e?.message||String(e))+'。検索・更新で再試行できます。';const manual=new URLSearchParams({query:lastQuery,format:'json',resultType:'lite',pageSize:'5'});$('status').append(document.createTextNode(' '),link('Europe PMC直接確認',endpoint+'?'+manual.toString()),document.createTextNode(' / '),link('PubMedで同じ検索','https://pubmed.ncbi.nlm.nih.gov/?'+new URLSearchParams({term:lastPubmedQuery})));console.warn('Europe PMC search failed',e);$('status').classList.add('error');}finally{if(g===generation){busy=false;$('refresh').disabled=false;render()}}}
 for(let i=0;i<topics.length;i++){const o=el('option',topics[i][0]);o.value=i;$('topic').append(o)}
 const tabDescriptions={important:'ガイドライン・システマティックレビュー・メタ解析・RCTなど、優先して読む文献の候補です。',guides:'診療ガイドライン・学会のコンセンサス・見解など、治療方針の参考となる文献の候補です。'};
 function updateTabDescription(){const d=$('tab-description');d.textContent=tabDescriptions[tab]||'';d.hidden=!d.textContent;}
-function switchTab(t){tab=t;updateTabDescription();document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab))});$('status').classList.remove('error');if(tab==='saved'){generation++;busy=false;$('refresh').disabled=false;$('status').textContent='端末内の保存文献（書誌情報のみ）';render()}else load()}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('refresh').onclick=()=>{if(tab==='saved')switchTab('latest');else{$('status').classList.remove('error');load()}};$('more').onclick=()=>load(false);$('translate-titles').onclick=enableTitleTranslation;$('translate-query').onclick=translateSearch;$('search').oninput=updateKeywordPreview;$('search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('refresh').click()};$('period').onchange=$('topic').onchange=()=>{if(tab!=='saved')load()};switchTab('latest');
+function switchTab(t){tab=t;clearKeywordNotice();updateTabDescription();document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab))});$('status').classList.remove('error');if(tab==='saved'){generation++;busy=false;$('refresh').disabled=false;$('status').textContent='端末内の保存文献（書誌情報のみ）';render()}else load()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('refresh').onclick=()=>{if(tab==='saved')switchTab('latest');else{$('status').classList.remove('error');load()}};$('more').onclick=()=>load(false);$('translate-titles').onclick=enableTitleTranslation;$('search').oninput=clearKeywordNotice;$('search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('refresh').click()};$('period').onchange=$('topic').onchange=()=>{if(tab!=='saved')load()};switchTab('latest');
