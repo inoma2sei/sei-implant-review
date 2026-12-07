@@ -225,7 +225,63 @@ function enrichCitations(arr,retry=false){
     }
   });return citationQueue;
 }
-function makeCard(p){const a=el('article'),c=classify(p),head=el('div',undefined,'line');a.dataset.paperKey=key(p);head.append(el('span',c.label,'tag '+(c.rank===0?'warn':c.rank>=3?'priority':'')),el('small',date(p)||'掲載日不明'));if(p.isOpenAccess==='Y')head.append(el('span','OA','tag'));const original=(p.plainText?p.title:strip(p.title))||'';const ja=el('p',undefined,'ja-title');ja.hidden=true;translateTitle(original,ja);a.append(head,ja,el('h3',original||'タイトル未登録'),el('div',[p.journalTitle||p.journalInfo?.journal?.title,p.authorString].filter(Boolean).join(' / '),'muted'),el('p','判定理由：'+c.why,'muted'),el('p',citationText(p),'muted citation-info'));const dt=designCardText(p);const dc=el('div',undefined,'design-info');dc.append(el('div',dt.label,'design-label'),el('div',dt.why,'muted'));a.insertBefore(dc,a.querySelector('.citation-info'));if(p.rankingFallback)a.append(el('p','書誌情報：OpenAlex（PubMed詳細・抄録未取得）','muted'));const buttons=el('div',undefined,'line');if(original&&!hasJP(original))buttons.append(link('日本語訳を開く',externalTranslate(original,'en','ja')));const pmid=p.pmid||(p.source==='MED'?p.id:null);if(pmid&&/^\d+$/.test(pmid))buttons.append(link('PubMed',`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`));if(p.doi&&/^10\.\d{4,9}\//.test(p.doi))buttons.append(link('DOI・原文','https://doi.org/'+encodeURI(p.doi)));if(p.pmcid&&/^PMC\d+$/.test(p.pmcid))buttons.append(link('PMC全文',`https://pmc.ncbi.nlm.nih.gov/articles/${p.pmcid}/`));const k=key(p),b=el('button',saved[k]?'保存済み ×':'＋ 保存');b.onclick=()=>{if(saved[k])delete saved[k];else saved[k]={...p,abstractText:undefined};if(!write())$('status').textContent='端末に保存できませんでした（この画面内のみ）';if(tab==='saved')render();else b.textContent=saved[k]?'保存済み ×':'＋ 保存'};buttons.append(b);a.append(buttons);if(p.abstractText){const d=el('details');d.append(el('summary','英語抄録を表示'),el('div',p.plainText?p.abstractText:strip(p.abstractText),'abstract'));a.append(d)}return a}
+// Ver 1.0.11: on-demand abstract translation; original remains available.
+const abstractCache=new Map();
+function abstractParts(text,limit=1800){
+ const parts=[];let rest=String(text||'').trim();
+ while(rest.length>limit){
+  let end=rest.lastIndexOf('\n',limit);
+  if(end<limit/2){const sentence=rest.slice(0,limit).match(/.*[.!?]\s/s);end=sentence?sentence[0].length:0;}
+  if(end<limit/2)end=rest.lastIndexOf(' ',limit);
+  if(end<limit/2)end=limit;
+  // Avoid separating a UTF-16 surrogate pair.
+  if(/[\uD800-\uDBFF]/.test(rest[end-1])&&/[\uDC00-\uDFFF]/.test(rest[end]))end=end===1?2:end-1;
+  parts.push(rest.slice(0,end).trim());rest=rest.slice(end).trim();
+ }
+ if(rest)parts.push(rest);return parts;
+}
+async function translateAbstractPart(translator,part){
+ if(typeof translator.measureInputUsage==='function'&&Number.isFinite(translator.inputQuota)){
+  const usage=await translator.measureInputUsage(part);
+  if(usage>translator.inputQuota){
+   if(part.length<2)throw Error('翻訳の入力上限を超えています');
+   const pieces=abstractParts(part,Math.max(1,Math.floor(part.length/2)));
+   if(pieces.length===1&&pieces[0]===part)throw Error('翻訳の入力上限を超えています');
+   const out=[];for(const piece of pieces)out.push(await translateAbstractPart(translator,piece));return out.join('\n');
+  }
+ }
+ const translated=String(await translator.translate(part)||'').trim();if(!translated)throw Error('空の翻訳結果');return translated;
+}
+function abstractDetails(p){
+ const original=String(p.plainText?p.abstractText:strip(p.abstractText)).trim();if(!original)return null;
+ const d=el('details');d.append(el('summary','抄録を表示（原文・日本語訳）'));
+ const tools=el('div',undefined,'line abstract-actions');
+ const b=el('button','日本語抄録を表示');b.type='button';tools.append(b);
+ const status=el('p','','muted abstract-status');status.setAttribute('role','status');
+ const translation=el('div',undefined,'abstract-translation');translation.hidden=true;translation.lang='ja';
+ const translatedText=el('div',undefined,'abstract');translation.append(el('strong','日本語抄録（機械翻訳）'),el('p','数値・否定表現・専門用語は原文で確認してください。','muted'),translatedText);
+ const outside=el('div',undefined,'abstract-external');outside.append(el('small','外部翻訳：リンクを押すと抄録が翻訳サイトに送信されます。'));
+ const chunks=abstractParts(original,1400),links=el('div',undefined,'line');
+ chunks.forEach((part,i)=>links.append(link(chunks.length===1?'外部で日本語訳を開く':`外部で日本語訳を開く ${i+1}/${chunks.length}`,externalTranslate(part,'en','ja'))));outside.append(links);
+ function show(t){translatedText.textContent=t;translation.hidden=false;status.textContent='';b.textContent='日本語抄録を閉じる';}
+ b.onclick=async()=>{
+  if(!translation.hidden){translation.hidden=true;b.textContent='日本語抄録を表示';return;}
+  if(abstractCache.has(original)){show(abstractCache.get(original));return;}
+  if(!globalThis.Translator?.availability||!globalThis.Translator?.create){status.textContent='このブラウザは端末内翻訳に非対応です。下の外部翻訳リンクをご利用ください。';return;}
+  b.disabled=true;let translator;
+  try{
+   status.textContent='翻訳を準備中…';translator=await openTranslator('en','ja',msg=>status.textContent=msg);
+   const parts=abstractParts(original),output=[];
+   for(let i=0;i<parts.length;i++){status.textContent=`日本語抄録を翻訳中 ${i+1}/${parts.length}…`;output.push(await translateAbstractPart(translator,parts[i]));}
+   const result=output.join('\n\n');abstractCache.set(original,result);if(abstractCache.size>60)abstractCache.delete(abstractCache.keys().next().value);show(result);
+  }catch(e){status.textContent='日本語抄録の翻訳に失敗しました（'+(e?.message||String(e))+'）。再試行するか、外部翻訳リンクをご利用ください。';}
+  finally{try{translator?.destroy?.()}catch{}b.disabled=false;}
+ };
+ d.append(tools,status,translation,outside,el('strong','抄録原文'),el('div',original,'abstract'));
+ return d;
+}
+
+function makeCard(p){const a=el('article'),c=classify(p),head=el('div',undefined,'line');a.dataset.paperKey=key(p);head.append(el('span',c.label,'tag '+(c.rank===0?'warn':c.rank>=3?'priority':'')),el('small',date(p)||'掲載日不明'));if(p.isOpenAccess==='Y')head.append(el('span','OA','tag'));const original=(p.plainText?p.title:strip(p.title))||'';const ja=el('p',undefined,'ja-title');ja.hidden=true;translateTitle(original,ja);a.append(head,ja,el('h3',original||'タイトル未登録'),el('div',[p.journalTitle||p.journalInfo?.journal?.title,p.authorString].filter(Boolean).join(' / '),'muted'),el('p','判定理由：'+c.why,'muted'),el('p',citationText(p),'muted citation-info'));const dt=designCardText(p);const dc=el('div',undefined,'design-info');dc.append(el('div',dt.label,'design-label'),el('div',dt.why,'muted'));a.insertBefore(dc,a.querySelector('.citation-info'));if(p.rankingFallback)a.append(el('p','書誌情報：OpenAlex（PubMed詳細・抄録未取得）','muted'));const buttons=el('div',undefined,'line');if(original&&!hasJP(original))buttons.append(link('日本語訳を開く',externalTranslate(original,'en','ja')));const pmid=p.pmid||(p.source==='MED'?p.id:null);if(pmid&&/^\d+$/.test(pmid))buttons.append(link('PubMed',`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`));if(p.doi&&/^10\.\d{4,9}\//.test(p.doi))buttons.append(link('DOI・原文','https://doi.org/'+encodeURI(p.doi)));if(p.pmcid&&/^PMC\d+$/.test(p.pmcid))buttons.append(link('PMC全文',`https://pmc.ncbi.nlm.nih.gov/articles/${p.pmcid}/`));const k=key(p),b=el('button',saved[k]?'保存済み ×':'＋ 保存');b.onclick=()=>{if(saved[k])delete saved[k];else saved[k]={...p,abstractText:undefined};if(!write())$('status').textContent='端末に保存できませんでした（この画面内のみ）';if(tab==='saved')render();else b.textContent=saved[k]?'保存済み ×':'＋ 保存'};buttons.append(b);a.append(buttons);if(p.abstractText){const d=abstractDetails(p);if(d)a.append(d)}return a}
 function render(){const list=$('results');list.replaceChildren();let arr=sortPapers(currentPapers(),$('sort-order').value);if(!arr.length)list.append(el('p',busy?'文献を取得中…':tab==='saved'?'保存した論文はまだありません。':'表示できる文献がありません。','muted'));else arr.forEach(p=>list.append(makeCard(p)));$('more').hidden=tab==='saved'||busy||!cursor||records.length>=total;updateCitationUI();}
 
 // Ver 1.0.2: PubMed E-utilities first; Europe PMC direct JSON fallback.
