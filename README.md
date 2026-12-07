@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.0.9
+# Sei Implant Review Ver 1.0.10
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
@@ -59,3 +59,24 @@
 - 各カードに文献・研究デザイン候補と判定根拠を併記。複数分類可。タイトル語だけの推定は明示し、レビュー・プロトコル内の他研究デザインの言及は一部除外。検索一致とカード分類が一致しない場合あり。研究の質は判定しない。
 - コホート等はタイトルに明記されない研究の取りこぼしがある。全文・抄録の研究方法を確認すること。既存の通信・保存・日本語翻訳・引用情報取得を維持。
 - PubMed検索仕様: https://pubmed.ncbi.nlm.nih.gov/help/
+
+## Ver 1.0.10
+- 掲載誌フィルターを追加。雑誌指定なし・主要12誌まとめて・各誌個別を選択。既存の検索条件とANDで併用。保存タブでは無効。
+- NLM Catalogの冊子版・電子版ISSNを採用。IJOIには前身のEJOIのISSNも含む。PubMedは[ta]、Europe PMCはISSN、OpenAlex全体ランキングはprimary_location.source.issnで検索時に絞る。APIの検索対象・書誌情報の差により漏れや件数差があり得る。
+- 主要誌は学習用の選定で品質・インパクトファクターによる順位ではない。従来のインプラント検索条件は維持。
+- 公式資料: https://www.ncbi.nlm.nih.gov/nlmcatalog/ ・ https://pubmed.ncbi.nlm.nih.gov/help/ ・ https://europepmc.org/RestfulWebService ・ https://help.openalex.org/api/filtering/
+
+| 掲載誌 | ISSN |
+|---|---|
+| Clinical Oral Implants Research | 0905-7161, 1600-0501 |
+| Clinical Implant Dentistry and Related Research | 1523-0899, 1708-8208 |
+| International Journal of Oral & Maxillofacial Implants | 0882-2786, 1942-4434 |
+| International Journal of Oral Implantology（旧EJOI含む） | 2631-6420, 2631-6439, 1756-2406, 1756-2414 |
+| Journal of Oral Implantology | 0160-6972, 1548-1336 |
+| International Journal of Implant Dentistry | 2198-4034 |
+| Journal of Clinical Periodontology | 0303-6979, 1600-051X |
+| Journal of Periodontology | 0022-3492, 1943-3670 |
+| Journal of Prosthetic Dentistry | 0022-3913, 1097-6841 |
+| International Journal of Oral and Maxillofacial Surgery | 0901-5027, 1399-0020 |
+| Journal of Dental Research | 0022-0345, 1544-0591 |
+| Clinical Oral Investigations | 1432-6981, 1436-3771 |
