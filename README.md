@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.2.2
+# Sei Implant Review Ver 1.2.3
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
@@ -185,3 +185,29 @@
 - インプラント手術後の疼痛管理 (2021) https://pubmed.ncbi.nlm.nih.gov/33839939/
 - 周囲炎の非外科的治療における補助療法 (2023) https://pubmed.ncbi.nlm.nih.gov/37143407/
 - 周囲炎に対する骨再建療法 (2023) https://pubmed.ncbi.nlm.nih.gov/36635029/
+
+## Ver 1.2.3（2026-12-07）
+- 必読論文20件追加（計80件）。旧60件は変更なし。基礎・診断・軟組織・周術期管理を重点補強。
+- PubMed書誌と公開抄録検索表示、一部の抄録本文・出版社情報を確認。全文精読・正式な質評価・訂正撤回の網羅確認は未実施。年は原則掲載年、オンライン先行のものは確認できた公開年。学習モードは未追加。
+
+### 追加20件の照合先（PubMed）
+- オッセオインテグレーションと無歯顎の15年研究 (1981) https://pubmed.ncbi.nlm.nih.gov/6809663/
+- インプラント周囲の初期創傷治癒 (2005) https://pubmed.ncbi.nlm.nih.gov/15973954/
+- インプラントの20年生存率 (2024) https://pubmed.ncbi.nlm.nih.gov/39305362/
+- 術前CBCTの線形計測精度 (2018) https://pubmed.ncbi.nlm.nih.gov/30328204/
+- 低線量CBCTの計測精度 (2024) https://pubmed.ncbi.nlm.nih.gov/38429951/
+- AIによるインプラント治療計画 (2025) https://pubmed.ncbi.nlm.nih.gov/38653687/
+- 軟組織厚と辺縁骨レベル (2023) https://pubmed.ncbi.nlm.nih.gov/36737243/
+- EAO：インプラント周囲軟組織管理 (2021) https://pubmed.ncbi.nlm.nih.gov/34145925/
+- 即時埋入時の軟組織増大と審美・患者評価 (2025) https://pubmed.ncbi.nlm.nih.gov/40793935/
+- 角化粘膜とインプラント周囲の健康 (2013) https://pubmed.ncbi.nlm.nih.gov/23451989/
+- 抗凝固薬・抗血小板薬と埋入手術時の出血 (2023) https://pubmed.ncbi.nlm.nih.gov/35763663/
+- 抗血栓療法中のインプラント埋入後出血 (2025) https://pubmed.ncbi.nlm.nih.gov/41503325/
+- DOAC服用患者のインプラント術後出血 (2025) https://pubmed.ncbi.nlm.nih.gov/41440334/
+- 頭頸部放射線治療後のインプラントと顎骨壊死 (2021) https://pubmed.ncbi.nlm.nih.gov/34401944/
+- 歯槽骨頂レベルと骨頂下埋入の比較 (2022) https://pubmed.ncbi.nlm.nih.gov/33358610/
+- プラットフォームスイッチングの3年以上の成績 (2021) https://pubmed.ncbi.nlm.nih.gov/34698714/
+- 垂直的GBRの治癒合併症と骨増大量 (2022) https://pubmed.ncbi.nlm.nih.gov/35048503/
+- 骨造成術式ごとの合併症 (2026) https://pubmed.ncbi.nlm.nih.gov/41077306/
+- 単独インプラントの補綴因子と周囲炎 (2023) https://pubmed.ncbi.nlm.nih.gov/37642348/
+- 天然歯の歯内療法による保存とインプラント補綴の比較 (2026) https://pubmed.ncbi.nlm.nih.gov/43002373/
