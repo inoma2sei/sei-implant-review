@@ -426,3 +426,288 @@ const tabDescriptions={important:'ガイドライン・システマティック�
 function updateTabDescription(){const d=$('tab-description');d.textContent=tabDescriptions[tab]||'';d.hidden=!d.textContent;}
 function switchTab(t){const keepGlobal=isGlobalOrder()&&t!=='saved';tab=t;$('sort-order').value=keepGlobal?globalOrder:(t==='important'||t==='guides')?'rank':'date';syncRankingControls();clearKeywordNotice();updateTabDescription();document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab))});$('status').classList.remove('error');if(tab==='saved'){generation++;busy=false;$('refresh').disabled=false;$('status').textContent='端末内の保存文献（書誌情報のみ）';render();enrichCitations(currentPapers())}else load()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('refresh').onclick=()=>{if(tab==='saved')switchTab('latest');else{$('status').classList.remove('error');load()}};$('more').onclick=()=>load(false);$('translate-titles').onclick=enableTitleTranslation;$('search').oninput=clearKeywordNotice;$('search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('refresh').click()};$('period').onchange=$('topic').onchange=()=>{if(tab!=='saved')load()};$('design').onchange=()=>{updateDesignDescription();if(tab!=='saved')load()};$('journal').onchange=()=>{updateJournalDescription();if(tab!=='saved')load()};$('sort-order').onchange=()=>{const wasRanking=rankingActive;syncRankingControls();if(tab!=='saved'&&(isGlobalOrder()||wasRanking)){load();return;}const list=$('results'),nodes=new Map(Array.from(list.querySelectorAll('article[data-paper-key]'),a=>[a.dataset.paperKey,a]));for(const p of sortPapers(currentPapers(),$('sort-order').value)){const a=nodes.get(key(p));if(a)list.append(a)}updateCitationUI()};$('min-citations').onchange=()=>{if(tab==='saved')return;$('sort-order').value=globalOrder;syncRankingControls();load();};$('retry-citations').onclick=()=>enrichCitations(currentPapers(),true);switchTab('latest');
+
+
+// Ver 1.1: curated official resource library; isolated from literature search state.
+(function initGuidelineLibrary(){
+  'use strict';
+  const catalog=[
+  {
+    "id": "jsoi2024",
+    "title": "口腔インプラント治療指針2024",
+    "org": "日本口腔インプラント学会（JSOI）",
+    "region": "jp",
+    "kind": "治療指針",
+    "year": "2024年6月15日",
+    "lang": "日本語",
+    "topics": [
+      "治療全般"
+    ],
+    "desc": "国内のインプラント治療の基本を確認するための資料。最初に読む候補。",
+    "access": "学会ページにダウンロード案内あり。書籍版は有料。",
+    "revision": "2026年3月に一部修正（P.54）。修正情報も確認してください。",
+    "links": [
+      [
+        "学会公式・ダウンロード",
+        "https://www.shika-implant.org/publication/guide/"
+      ],
+      [
+        "2026年3月19日 修正のお知らせ",
+        "https://www.shika-implant.org/info/4562/"
+      ]
+    ]
+  },
+  {
+    "id": "efp2023",
+    "title": "インプラント周囲疾患の予防と治療：EFP S3診療ガイドライン",
+    "original": "Prevention and treatment of peri-implant diseases—The EFP S3 level clinical practice guideline",
+    "org": "European Federation of Periodontology（EFP）",
+    "region": "intl",
+    "kind": "診療ガイドライン",
+    "year": "2023年6月",
+    "lang": "英語",
+    "topics": [
+      "周囲疾患・メインテナンス"
+    ],
+    "desc": "周囲疾患の予防、周囲粘膜炎・周囲炎への対応を調べる資料。公式サイトには図解もある。",
+    "access": "公式解説・原著へのリンクあり。",
+    "revision": "2023年版として登録。改訂状況は公式サイトで確認。",
+    "links": [
+      [
+        "EFP公式・図解",
+        "https://www.efp.org/education/continuing-education/clinical-guidelines/guideline-on-treatment-of-peri-implant-diseases/"
+      ],
+      [
+        "原著 DOI",
+        "https://doi.org/10.1111/jcpe.13823"
+      ],
+      [
+        "PubMed",
+        "https://pubmed.ncbi.nlm.nih.gov/37271498/"
+      ]
+    ]
+  },
+  {
+    "id": "iti2023",
+    "title": "第7回 ITI コンセンサス会議報告",
+    "original": "Proceedings of the Seventh ITI Consensus Conference (2023)",
+    "org": "International Team for Implantology（ITI）",
+    "region": "intl",
+    "kind": "コンセンサス",
+    "year": "2023年",
+    "lang": "英語",
+    "topics": [
+      "埋入・荷重",
+      "骨・軟組織",
+      "補綴",
+      "全身疾患・薬剤"
+    ],
+    "desc": "埋入・荷重時期、骨と軟組織、補綴技術、骨吸収抑制薬などを学ぶ入口。",
+    "access": "ITI公式ページから全文PDFの無料ダウンロード案内あり。",
+    "revision": "第7回の報告。後続のテーマ別報告は公式一覧で確認。",
+    "links": [
+      [
+        "第7回会議報告・全文案内",
+        "https://network.iti.org/academy/publications/proceedings-of-iti-consensus-conferences/proceedings-of-the-seventh-iti-consensus-conference-2023"
+      ]
+    ]
+  },
+  {
+    "id": "jsomaint",
+    "title": "インプラントのメインテナンスに関する学会見解",
+    "org": "日本口腔インプラント学会・日本歯周病学会",
+    "region": "jp",
+    "kind": "学会見解",
+    "year": "2018年の資料",
+    "lang": "日本語",
+    "topics": [
+      "周囲疾患・メインテナンス"
+    ],
+    "desc": "治療後のメインテナンスを考える際の国内学会の共同見解。",
+    "access": "学会公式ページにダウンロード案内あり。",
+    "revision": "後続・改訂資料の有無は学会で確認。",
+    "links": [
+      [
+        "JSOI公式",
+        "https://www.shika-implant.org/publication/opinion/"
+      ],
+      [
+        "日本歯周病学会 ポジションペーパー",
+        "https://www.perio.jp/publication/position.shtml"
+      ]
+    ]
+  },
+  {
+    "id": "jsp2018",
+    "title": "歯周病患者における口腔インプラント治療指針およびエビデンス2018",
+    "org": "日本歯周病学会（JSP）",
+    "region": "jp",
+    "kind": "治療指針",
+    "year": "2018年版",
+    "lang": "日本語",
+    "topics": [
+      "周囲疾患・メインテナンス",
+      "治療全般"
+    ],
+    "desc": "歯周病患者のインプラント治療を検討する際の国内資料。",
+    "access": "Mindsの公開ページで閲覧条件を確認。",
+    "revision": "2018年版。新しい資料との併読を推奨。",
+    "links": [
+      [
+        "Mindsガイドラインライブラリ",
+        "https://minds.jcqhc.or.jp/summary/c00497/"
+      ]
+    ]
+  },
+  {
+    "id": "gccg",
+    "title": "第1回 GCCG：上顎無歯顎のリハビリテーション",
+    "original": "Global Consensus for Clinical Guidelines – Edentulous Maxilla",
+    "org": "Global Consensus for Clinical Guidelines（GCCG）",
+    "region": "intl",
+    "kind": "コンセンサス",
+    "year": "2025年会議・2026年関連刊行",
+    "lang": "英語",
+    "topics": [
+      "補綴",
+      "埋入・荷重",
+      "治療全般"
+    ],
+    "desc": "上顎無歯顎の治療計画を扱う国際共同プロジェクト。研究レビュー、推奨事項、臨床ワークフローへの入口。",
+    "access": "公式サイトにオープンアクセスの論文集・臨床ガイダンスへの案内あり。",
+    "revision": "公式ツールはベータ版と表示されている。",
+    "links": [
+      [
+        "GCCG公式・論文集と推奨事項",
+        "https://gccg.online/"
+      ],
+      [
+        "EAO公式・関連刊行物",
+        "https://eao.org/scientific-resources/consensus-conference/"
+      ]
+    ]
+  },
+  {
+    "id": "iti-db",
+    "title": "ITI コンセンサス資料一覧",
+    "original": "Proceedings of ITI Consensus Conferences / Consensus Database",
+    "org": "International Team for Implantology（ITI）",
+    "region": "intl",
+    "kind": "資料集・索引",
+    "year": "2003年以降の報告（複数年）",
+    "lang": "英語",
+    "topics": [
+      "治療全般"
+    ],
+    "desc": "歴代の会議報告と個別のコンセンサス・臨床推奨事項を探す入口。",
+    "access": "報告集は無料ダウンロード案内あり。個別サービスの条件は公式で確認。",
+    "revision": "更新型の索引。各資料の年・改訂状況を確認。",
+    "links": [
+      [
+        "ITI公式報告一覧",
+        "https://network.iti.org/academy/publications/proceedings-of-iti-consensus-conferences"
+      ],
+      [
+        "Consensus Database",
+        "https://academy.iti.org/academy/consensus-database"
+      ]
+    ]
+  },
+  {
+    "id": "eao-db",
+    "title": "EAO コンセンサス会議報告一覧",
+    "original": "EAO Consensus Conferences proceedings",
+    "org": "European Association for Osseointegration（EAO）",
+    "region": "intl",
+    "kind": "資料集・索引",
+    "year": "2006年以降（複数年）",
+    "lang": "英語",
+    "topics": [
+      "治療全般"
+    ],
+    "desc": "EAOの歴代コンセンサス報告とGCCG関連資料を探す入口。",
+    "access": "公式一覧公開。リンク先の本文閲覧条件は各出版社で確認。",
+    "revision": "更新型の索引。各報告の発行年を確認。",
+    "links": [
+      [
+        "EAO公式コンセンサス一覧",
+        "https://eao.org/scientific-resources/consensus-conference/"
+      ]
+    ]
+  },
+  {
+    "id": "jads-db",
+    "title": "歯科診療ガイドラインライブラリ",
+    "org": "日本歯科医学会",
+    "region": "jp",
+    "kind": "資料集・索引",
+    "year": "更新型（複数年）",
+    "lang": "日本語",
+    "topics": [
+      "治療全般",
+      "全身疾患・薬剤",
+      "補綴"
+    ],
+    "desc": "インプラントに関連する歯周病、補綴、全身疾患などの国内診療支援資料を探す入口。",
+    "access": "一覧は公開。各資料の利用条件を確認。",
+    "revision": "個別資料の発行年と旧版表示を確認。",
+    "links": [
+      [
+        "日本歯科医学会 公式ライブラリ",
+        "https://www.jads.jp/guideline/"
+      ]
+    ]
+  },
+  {
+    "id": "jsoi-check",
+    "title": "インプラント治療のためのチェックリスト",
+    "org": "日本口腔インプラント学会（JSOI）",
+    "region": "jp",
+    "kind": "実務補助資料",
+    "year": "発行年は公式一覧で明示なし",
+    "lang": "日本語",
+    "topics": [
+      "治療全般",
+      "全身疾患・薬剤"
+    ],
+    "desc": "診療の確認項目を学ぶためのチェックリスト。ガイドラインとは区別して収載。",
+    "access": "学会公式ページにチェックリストと利用上の注意あり。",
+    "revision": "公式ページに改訂案内あり。利用時に確認。",
+    "links": [
+      [
+        "JSOI公式チェックリスト",
+        "https://www.shika-implant.org/publication/check/"
+      ]
+    ]
+  }
+];
+  const get=id=>document.getElementById(id);
+  const make=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n;};
+  const norm=s=>String(s||'').normalize('NFKC').toLocaleLowerCase('ja-JP');
+  function filterCatalog(){
+    const tokens=norm(get('library-search').value).trim().split(/\s+/).filter(Boolean);
+    const region=get('library-region').value,kind=get('library-kind').value,topic=get('library-topic').value;
+    return catalog.filter(r=>(region==='all'||region===r.region)&&(kind==='all'||kind===r.kind)&&(topic==='all'||r.topics.includes(topic))&&tokens.every(t=>norm([r.title,r.original,r.org,r.kind,r.year,r.lang,r.region==='jp'?'国内 日本':'海外 国際',r.desc,...r.topics].join(' ')).includes(t)));
+  }
+  function renderLibrary(){
+    const rows=filterCatalog(), root=get('library-results');root.replaceChildren();
+    get('library-status').textContent=`${rows.length}件表示 / 登録 ${catalog.length}件（公式資料・手動登録）`;
+    if(!rows.length){root.append(make('p','該当する資料はありません。検索語や絞り込み条件を変更してください。','muted'));return;}
+    for(const r of rows){
+      const a=make('article',undefined,'library-card');a.dataset.libraryId=r.id;
+      const top=make('div',undefined,'line');top.append(make('span',r.kind,'tag'),make('small',r.year),make('small',r.lang));a.append(top,make('h3',r.title));
+      if(r.original)a.append(make('div',r.original,'lib-meta'));
+      a.append(make('div',r.org,'lib-meta'),make('p',r.desc),make('div','テーマ：'+r.topics.join(' / '),'lib-meta'),make('p','閲覧：'+r.access,'lib-meta'),make('p','版・改訂：'+r.revision,'lib-revision'));
+      const links=make('div',undefined,'lib-links');for(const [label,url] of r.links){const l=make('a',label);l.href=url;l.target='_blank';l.rel='noopener noreferrer';links.append(l);}a.append(links);root.append(a);
+    }
+  }
+  function changeMode(library){
+    get('paper-view').hidden=library;get('library-view').hidden=!library;
+    for(const [id,on] of [['mode-papers',!library],['mode-library',library]]){const b=get(id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}
+    if(library)renderLibrary();
+  }
+  get('mode-papers').onclick=()=>changeMode(false);get('mode-library').onclick=()=>changeMode(true);
+  get('library-search').oninput=renderLibrary;
+  for(const id of ['library-region','library-kind','library-topic'])get(id).onchange=renderLibrary;
+  get('library-clear').onclick=()=>{get('library-search').value='';for(const id of ['library-region','library-kind','library-topic'])get(id).value='all';renderLibrary();};
+})();

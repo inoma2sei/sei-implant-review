@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.0.11
+# Sei Implant Review Ver 1.1
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
@@ -86,3 +86,19 @@
 - 長文は段落・文境界を優先して分割。翻訳結果はセッション内で最大60件再利用。非対応・失敗時は原文と外部翻訳リンクを利用可能。外部送信はリンクを押した場合のみ（長文は分割リンク）。
 - 保存は従来どおり書誌情報のみ。抄録未収載・未取得の場合は翻訳ボタンなし。日本語検索・タイトル翻訳・掲載誌・引用数など既存機能は維持。
 - 翻訳は要約やエビデンス評価ではない。専門用語、数値、否定表現、統計結果は必ず原文で確認。公開環境での実翻訳・外部翻訳先の動作は要確認。公式仕様: https://developer.chrome.com/docs/ai/translator-api?hl=ja
+
+## Ver 1.1：公式ガイドラインライブラリ（2026-12-07確認）
+- 論文検索と独立した画面。既存の検索状態・保存は維持。
+- 国内・海外、資料種別、テーマ、キーワードで10件の手動登録資料を絞り込み可能。
+- 書誌情報と公式リンクのみ。本文の転載、独自の推奨度判定、自動改訂監視は行わない。発行年不明・更新型資料はその旨を明記。閲覧条件・版は公式ページで確認。
+- 登録資料と確認元：
+  - 口腔インプラント治療指針2024：https://www.shika-implant.org/publication/guide/ / https://www.shika-implant.org/info/4562/
+  - インプラント周囲疾患の予防と治療：EFP S3診療ガイドライン：https://www.efp.org/education/continuing-education/clinical-guidelines/guideline-on-treatment-of-peri-implant-diseases/ / https://doi.org/10.1111/jcpe.13823 / https://pubmed.ncbi.nlm.nih.gov/37271498/
+  - 第7回 ITI コンセンサス会議報告：https://network.iti.org/academy/publications/proceedings-of-iti-consensus-conferences/proceedings-of-the-seventh-iti-consensus-conference-2023
+  - インプラントのメインテナンスに関する学会見解：https://www.shika-implant.org/publication/opinion/ / https://www.perio.jp/publication/position.shtml
+  - 歯周病患者における口腔インプラント治療指針およびエビデンス2018：https://minds.jcqhc.or.jp/summary/c00497/
+  - 第1回 GCCG：上顎無歯顎のリハビリテーション：https://gccg.online/ / https://eao.org/scientific-resources/consensus-conference/
+  - ITI コンセンサス資料一覧：https://network.iti.org/academy/publications/proceedings-of-iti-consensus-conferences / https://academy.iti.org/academy/consensus-database
+  - EAO コンセンサス会議報告一覧：https://eao.org/scientific-resources/consensus-conference/
+  - 歯科診療ガイドラインライブラリ：https://www.jads.jp/guideline/
+  - インプラント治療のためのチェックリスト：https://www.shika-implant.org/publication/check/
