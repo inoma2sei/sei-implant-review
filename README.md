@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.0.8
+# Sei Implant Review Ver 1.0.9
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
@@ -52,3 +52,10 @@
 - OpenAlex検索とPubMed検索は収載範囲・検索仕様が異なるため件数は一致しない。全体ランキングの重要・指針候補はタイトル語で近似する。年間被引用数順・重要度順等は取得済み範囲のみ。
 - APIキーを埋め込まない無料の基本検索。無料利用上限、通信失敗、API仕様変更があり得る。全体ランキング失敗時に通常検索へ黙って切り替えない。
 - 公式仕様: https://help.openalex.org/api/searching/ ・ https://help.openalex.org/api/filtering/ ・ https://help.openalex.org/api/sorting/ ・ https://help.openalex.org/api/authentication/
+
+## Ver 1.0.9
+- 文献・研究デザインフィルター（全件、ガイドライン、コンセンサス、SR、メタ解析、RCT、コホート、症例対照、横断、症例報告・集積、基礎・動物）。期間・テーマ・キーワード・候補タブとANDで組み合わせる。
+- PubMed/Europe PMCでは出版種別（利用可能な種別のみ）とタイトル語のORによる候補検索。全体ランキングはOpenAlexのタイトル語による近似検索で、候補タブ条件とAND。保存タブは対象外。
+- 各カードに文献・研究デザイン候補と判定根拠を併記。複数分類可。タイトル語だけの推定は明示し、レビュー・プロトコル内の他研究デザインの言及は一部除外。検索一致とカード分類が一致しない場合あり。研究の質は判定しない。
+- コホート等はタイトルに明記されない研究の取りこぼしがある。全文・抄録の研究方法を確認すること。既存の通信・保存・日本語翻訳・引用情報取得を維持。
+- PubMed検索仕様: https://pubmed.ncbi.nlm.nih.gov/help/
