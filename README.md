@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.2.4
+# Sei Implant Review Ver 1.3
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
@@ -242,3 +242,67 @@
 - ジルコニア系とメタルセラミックのインプラント支持単冠 (2018) https://pubmed.ncbi.nlm.nih.gov/30328190/
 - 下顎オーバーデンチャーのアタッチメントとインプラント本数 (2022) https://pubmed.ncbi.nlm.nih.gov/34588403/
 - 早期インプラント失敗の原因分類 (2026) https://pubmed.ncbi.nlm.nih.gov/42414757/
+
+
+## Ver 1.3 臨床疑問別エビデンス集
+- 初期10問。公式推奨、国際コンセンサス、リスク研究、結論が限定的な研究を区別。根拠から読み取れること・適用範囲・注意点・公式資料・関連論文・確認日を掲載。
+- 日本語・英語・PMID検索、分野・情報種別フィルター、検索解除。必読論文集への直接移動（該当PMIDで絞り込み）、PubMed新着検索リンク。通常のモード切替では既存検索条件を保持する。スマートフォンでは上部4ボタンを2列表示。
+- 既存100本・公式資料10件・論文検索コードを維持。新たなAPIや課金は不要。
+- 2026-12-07に公式資料の該当箇所、公開抄録または検索表示を確認。EFP R5.5/R5.6/R7.1/R8.9は該当原文を確認。抗菌薬の2024年・2026年レビューの異なる結論を併記。臨床疑問集の記述は学習用要約で、正式な診療指針・GRADE評価ではない。全100本の原文再評価、全論文の全文批判的吟味、訂正・撤回の網羅確認、専門家監修、公開ブラウザ実動作は未実施。
+- 各疑問の出典（原文へのリンク）：
+
+### インプラント埋入前に抗菌薬は必要か？
+- Cochrane公式レビュー: https://www.cochrane.org/evidence/CD004152_what-are-effects-antibiotics-dental-implant-placement-without-addition-bone-tissue-bone-augmentation
+- 2024年レビュー本文: https://doi.org/10.1186/s12903-024-04611-0
+- PMID 42677885 (2026年Cochraneレビュー): https://pubmed.ncbi.nlm.nih.gov/42677885/
+- PMID 39054434 (異なる結論の比較文献): https://pubmed.ncbi.nlm.nih.gov/39054434/
+
+### 埋入トルクは高いほどよいのか？
+- 2021年レビュー抄録: https://pubmed.ncbi.nlm.nih.gov/33764648/
+- PMID 33764648 (高トルクの比較レビュー): https://pubmed.ncbi.nlm.nih.gov/33764648/
+- PMID 29194944 (初期固定の測定指標を学ぶ関連レビュー): https://pubmed.ncbi.nlm.nih.gov/29194944/
+
+### CBCTは術前に何を確認するために使うのか？
+- ADA・AAOMR 2026共同推奨: https://doi.org/10.1016/j.adaj.2025.10.013
+- 推奨内容の要約（Guideline Central）: https://www.guidelinecentral.com/guideline/4985086/
+- ITI 計測精度のコンセンサス: https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/accuracy-of-linear-measurements-on-cbct-images-related-to-presurgical-implant-treatment-planning/1819
+- PMID 41500761 (共同臨床推奨そのもの): https://pubmed.ncbi.nlm.nih.gov/41500761/
+- PMID 30328204 (計測精度に関する関連レビュー): https://pubmed.ncbi.nlm.nih.gov/30328204/
+
+### 抜歯即時埋入・即時荷重はどのような症例に適するか？
+- ITI 2023 症例選択の公式資料: https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/selection-criteria-for-immediate-implant-placement-and-immediate-loading-for-single-tooth-replacement-in-the-maxillary-esthetic-zone/2305
+- Group 5コンセンサス原著: https://doi.org/10.1111/clr.14137
+- PMID 37750529 (ITI Group 5報告そのもの): https://pubmed.ncbi.nlm.nih.gov/37750529/
+- PMID 37750515 (コンセンサスの基礎レビュー): https://pubmed.ncbi.nlm.nih.gov/37750515/
+
+### インプラント周囲の角化粘膜は何mm必要か？
+- コンセンサス原著・公開抄録: https://pubmed.ncbi.nlm.nih.gov/35763021/
+- PMID 35763021 (コンセンサス報告そのもの): https://pubmed.ncbi.nlm.nih.gov/35763021/
+- PMID 23451989 (角化粘膜と周囲組織に関する関連レビュー): https://pubmed.ncbi.nlm.nih.gov/23451989/
+
+### 歯周病の既往がある患者はインプラント治療を受けられるか？
+- 2024年レビュー抄録: https://pubmed.ncbi.nlm.nih.gov/38720611/
+- 関連指針：EFP S3 2023: https://doi.org/10.1111/jcpe.13823
+- PMID 38720611 (リスク因子の比較レビュー): https://pubmed.ncbi.nlm.nih.gov/38720611/
+- PMID 36807599 (予防・リスク管理に関する関連レビュー): https://pubmed.ncbi.nlm.nih.gov/36807599/
+
+### 糖尿病患者では血糖管理がなぜ重要なのか？
+- EFP S3原文・R5.5: https://doi.org/10.1111/jcpe.13823
+- PMID 36807599 (R5.5の支持文献): https://pubmed.ncbi.nlm.nih.gov/36807599/
+- PMID 34978649 (糖尿病と治療成績の関連レビュー（引用関係未確認）): https://pubmed.ncbi.nlm.nih.gov/34978649/
+
+### インプラントのメインテナンスはなぜ必要か？
+- EFP S3原文・R5.6: https://doi.org/10.1111/jcpe.13823
+- PMID 36807599 (R5.6の支持文献): https://pubmed.ncbi.nlm.nih.gov/36807599/
+- PMID 37339881 (治療後の支持療法に関する関連レビュー（個別対応未確認）): https://pubmed.ncbi.nlm.nih.gov/37339881/
+
+### 周囲粘膜炎とインプラント周囲炎はどう区別するか？
+- 2018年国際分類の原著抄録: https://pubmed.ncbi.nlm.nih.gov/29926955/
+- 関連指針：EFP S3: https://doi.org/10.1111/jcpe.13823
+- PMID 29926955 (国際分類コンセンサスそのもの): https://pubmed.ncbi.nlm.nih.gov/29926955/
+- PMID 36802083 (粘膜炎治療の関連レビュー): https://pubmed.ncbi.nlm.nih.gov/36802083/
+
+### インプラント周囲炎は最初から外科治療すべきか？
+- EFP S3原文・R7.1／R8.9: https://doi.org/10.1111/jcpe.13823
+- PMID 37143407 (非外科治療の補助療法・関連レビュー（R7.9等）): https://pubmed.ncbi.nlm.nih.gov/37143407/
+- PMID 36635029 (骨再建の支持文献（R8.9等）): https://pubmed.ncbi.nlm.nih.gov/36635029/

@@ -2243,3 +2243,383 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dat
   get('essential-search').oninput=render;for(const id of ['essential-topic','essential-priority'])get(id).onchange=render;
   get('essential-clear').onclick=()=>{get('essential-search').value='';get('essential-topic').value='all';get('essential-priority').value='all';render();};
 })();
+
+
+// Ver 1.3: curated clinical questions; independent of live API state.
+(function initClinicalQuestions(){
+  const catalog=[
+  {
+    "id": "cq01",
+    "category": "周術期管理",
+    "question": "インプラント埋入前に抗菌薬は必要か？",
+    "status": "研究結果に相違あり",
+    "answer": "骨造成を伴わない埋入について、2026年Cochraneレビューは予防投与がインプラント失敗を減らす可能性が高いと報告。一方、2024年レビューは健康な患者で明確な早期失敗の減少を示せなかった。",
+    "why": "CochraneではRR 0.34（95% CI 0.22–0.53、10研究・1919人）、著者の確実性評価は中等度。2024年レビューではRR 0.66（95% CI 0.30–1.47）。研究の採用条件・検索時期・評価項目を比較する。",
+    "scope": "主に骨造成併用のない成人の埋入。2024年レビューは概ね健康な患者。",
+    "caution": "国内の指針・施設方針・感染リスク・アレルギー・耐性を確認する。感染治療や感染性心内膜炎予防は別の問題。薬剤・用量・投与期間の一律指示はしない。個別の診療推奨は未確認。",
+    "papers": [
+      {
+        "pmid": "42677885",
+        "title": "骨造成を伴わない埋入時の抗菌薬予防投与",
+        "year": 2026,
+        "role": "2026年Cochraneレビュー"
+      },
+      {
+        "pmid": "39054434",
+        "title": "ルーチンの抗菌薬予防投与と早期失敗",
+        "year": 2024,
+        "role": "異なる結論の比較文献"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Cochrane公式レビュー",
+        "url": "https://www.cochrane.org/evidence/CD004152_what-are-effects-antibiotics-dental-implant-placement-without-addition-bone-tissue-bone-augmentation"
+      },
+      {
+        "label": "2024年レビュー本文",
+        "url": "https://doi.org/10.1186/s12903-024-04611-0"
+      }
+    ],
+    "term": "antibiotic prophylaxis",
+    "keywords": "抗菌薬 抗生剤 抗生物質 予防投与 感染",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "cq02",
+    "category": "インプラント埋入",
+    "question": "埋入トルクは高いほどよいのか？",
+    "status": "研究上の結論は限定的",
+    "answer": "高トルクが通常のトルクより優れていると結論できる十分な証拠はない。",
+    "why": "2021年のSRでは50 Ncm以上と未満を比較し、失敗率・辺縁骨レベル・合併症に明確な差を示せなかった。RCTの失敗率の推定には大きな不確実性がある。",
+    "scope": "レビューで比較された埋入条件・観察期間の範囲。",
+    "caution": "50 Ncmは研究の分類であり推奨目標ではない。骨質、インプラント設計、荷重条件、メーカー指示を考慮。ISQとトルクは同じ指標ではない。個別の診療推奨は未確認。",
+    "papers": [
+      {
+        "pmid": "33764648",
+        "title": "高い埋入トルクと失敗・合併症",
+        "year": 2021,
+        "role": "高トルクの比較レビュー"
+      },
+      {
+        "pmid": "29194944",
+        "title": "埋入トルクと共振周波数分析の関係",
+        "year": 2018,
+        "role": "初期固定の測定指標を学ぶ関連レビュー"
+      }
+    ],
+    "sources": [
+      {
+        "label": "2021年レビュー抄録",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33764648/"
+      }
+    ],
+    "term": "insertion torque",
+    "keywords": "初期固定 ISQ RFA トルク",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "cq03",
+    "category": "診断・治療計画",
+    "question": "CBCTは術前に何を確認するために使うのか？",
+    "status": "学会の臨床推奨",
+    "answer": "ADA・AAOMRの2026年共同推奨では、インプラントの術前計画・埋入にCBCTを推奨している。",
+    "why": "三次元的な骨形態と重要な解剖構造の関係を評価する。計測精度のレビューでは体動・金属アーチファクト・撮影条件などが精度を低下させ得ると報告。",
+    "scope": "インプラントの術前画像診断。診察・既存画像・個別の必要性と合わせて判断。",
+    "caution": "米国の推奨であり日本の指針・放射線防護も確認。計測精度は安全性の保証ではない。撮影範囲・線量は必要性に応じて選ぶ。",
+    "papers": [
+      {
+        "pmid": "41500761",
+        "title": "ADA・AAOMRの歯科画像診断・CBCT推奨",
+        "year": 2026,
+        "role": "共同臨床推奨そのもの"
+      },
+      {
+        "pmid": "30328204",
+        "title": "術前CBCTの線形計測精度",
+        "year": 2018,
+        "role": "計測精度に関する関連レビュー"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ADA・AAOMR 2026共同推奨",
+        "url": "https://doi.org/10.1016/j.adaj.2025.10.013"
+      },
+      {
+        "label": "推奨内容の要約（Guideline Central）",
+        "url": "https://www.guidelinecentral.com/guideline/4985086/"
+      },
+      {
+        "label": "ITI 計測精度のコンセンサス",
+        "url": "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/accuracy-of-linear-measurements-on-cbct-images-related-to-presurgical-implant-treatment-planning/1819"
+      }
+    ],
+    "term": "CBCT implant planning",
+    "keywords": "CT 画像 下顎管 被曝 骨幅",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "cq04",
+    "category": "即時埋入・荷重",
+    "question": "抜歯即時埋入・即時荷重はどのような症例に適するか？",
+    "status": "国際コンセンサス",
+    "answer": "ITI 2023では、上顎審美領域の単独歯で好条件が揃う場合、即時埋入・即時修復／荷重（Type 1A）は選択肢となる。",
+    "why": "適切な症例選択下で高い生存率が報告されている。ただし外科・補綴双方の複雑な処置であり、経験を要する。",
+    "scope": "上顎審美領域の単独歯。術前・術中の評価、適切な埋入位置・初期固定が得られるかなどを検討。",
+    "caution": "すべての抜歯窩に一般化しない。骨欠損や初期固定不足などで予定の方法が困難になれば、代替法を検討する。初心者単独での実施を勧める内容ではない。",
+    "papers": [
+      {
+        "pmid": "37750529",
+        "title": "第7回ITI：埋入と荷重のプロトコル",
+        "year": 2023,
+        "role": "ITI Group 5報告そのもの"
+      },
+      {
+        "pmid": "37750515",
+        "title": "上顎審美領域単独歯の即時埋入・即時荷重の症例選択",
+        "year": 2023,
+        "role": "コンセンサスの基礎レビュー"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ITI 2023 症例選択の公式資料",
+        "url": "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/selection-criteria-for-immediate-implant-placement-and-immediate-loading-for-single-tooth-replacement-in-the-maxillary-esthetic-zone/2305"
+      },
+      {
+        "label": "Group 5コンセンサス原著",
+        "url": "https://doi.org/10.1111/clr.14137"
+      }
+    ],
+    "term": "immediate implant placement immediate loading",
+    "keywords": "抜歯即時 即時荷重 Type 1A 審美",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "cq05",
+    "category": "軟組織管理",
+    "question": "インプラント周囲の角化粘膜は何mm必要か？",
+    "status": "国際コンセンサス",
+    "answer": "2022年DGI/SEPA/Osteologyの報告は角化粘膜幅を日常的に評価し、病的変化を伴う不足例では増大処置を検討できるとしている。",
+    "why": "幅が小さいことはプラーク蓄積、炎症、不快感、退縮などと関連するが、周囲粘膜炎発生との一貫したデータはない。",
+    "scope": "インプラント支持補綴の患者。粘膜の状態・清掃性・患者の症状を併せて評価。",
+    "caution": "一律に2 mmなどを絶対的閾値としたり、全例に移植を勧めたりしない。関連性と因果関係は区別。",
+    "papers": [
+      {
+        "pmid": "35763021",
+        "title": "インプラント周囲角化粘膜の意義",
+        "year": 2022,
+        "role": "コンセンサス報告そのもの"
+      },
+      {
+        "pmid": "23451989",
+        "title": "角化粘膜とインプラント周囲の健康",
+        "year": 2013,
+        "role": "角化粘膜と周囲組織に関する関連レビュー"
+      }
+    ],
+    "sources": [
+      {
+        "label": "コンセンサス原著・公開抄録",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35763021/"
+      }
+    ],
+    "term": "keratinized mucosa",
+    "keywords": "角化歯肉 角化粘膜 軟組織 FGG 移植",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "cq06",
+    "category": "適応・禁忌",
+    "question": "歯周病の既往がある患者はインプラント治療を受けられるか？",
+    "status": "リスク評価の研究",
+    "answer": "歯周病既往は失敗や周囲炎のリスク因子と考えられるが、既往だけで一律の禁忌とは判断できない。",
+    "why": "2024年の前向きコホートを対象としたレビューは、既往と失敗・周囲炎・辺縁骨吸収との関連を報告した。",
+    "scope": "歯周病既往のある患者。活動性の歯周炎と治療後の既往を区別する。",
+    "caution": "観察研究であり交絡があり得る。著者による確実性評価は低い。個別の適応判断には歯周状態、清掃性、リスク管理・維持療法などが必要。引用関係は未確認。",
+    "papers": [
+      {
+        "pmid": "38720611",
+        "title": "歯周病既往とインプラント失敗・周囲炎",
+        "year": 2024,
+        "role": "リスク因子の比較レビュー"
+      },
+      {
+        "pmid": "36807599",
+        "title": "インプラント周囲疾患の一次予防",
+        "year": 2023,
+        "role": "予防・リスク管理に関する関連レビュー"
+      }
+    ],
+    "sources": [
+      {
+        "label": "2024年レビュー抄録",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38720611/"
+      },
+      {
+        "label": "関連指針：EFP S3 2023",
+        "url": "https://doi.org/10.1111/jcpe.13823"
+      }
+    ],
+    "term": "history of periodontitis implant failure",
+    "keywords": "歯周炎 歯周病 適応 禁忌 リスク",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "cq07",
+    "category": "適応・禁忌",
+    "question": "糖尿病患者では血糖管理がなぜ重要なのか？",
+    "status": "診療ガイドラインの推奨",
+    "answer": "EFP S3 2023 R5.5は、糖尿病がありインプラント周囲組織が健康な患者に、周囲組織の健康を保つため血糖管理を推奨している。",
+    "why": "Carraらの予防に関するレビューが支持文献。原文ではエビデンスの質は低いと記載されている。",
+    "scope": "すでにインプラントがあり、周囲組織が健康な糖尿病患者に対する予防の推奨。",
+    "caution": "この推奨を埋入可否のHbA1c閾値や休薬指示に読み替えない。糖尿病の病型、管理状態、合併症を確認し主治医と連携する。",
+    "papers": [
+      {
+        "pmid": "36807599",
+        "title": "インプラント周囲疾患の一次予防",
+        "year": 2023,
+        "role": "R5.5の支持文献"
+      },
+      {
+        "pmid": "34978649",
+        "title": "糖尿病とインプラントの治療成績：更新レビュー",
+        "year": 2022,
+        "role": "糖尿病と治療成績の関連レビュー（引用関係未確認）"
+      }
+    ],
+    "sources": [
+      {
+        "label": "EFP S3原文・R5.5",
+        "url": "https://doi.org/10.1111/jcpe.13823"
+      }
+    ],
+    "term": "diabetes glycemic control",
+    "keywords": "糖尿病 血糖 HbA1c",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "cq08",
+    "category": "メインテナンス",
+    "question": "インプラントのメインテナンスはなぜ必要か？",
+    "status": "診療ガイドラインの推奨",
+    "answer": "EFP S3 2023 R5.6は周囲組織が健康な患者に定期的な支持的インプラント周囲ケア（SPIC）を推奨している。",
+    "why": "Carraら2023のレビューが支持文献で、ガイドライン原文のエビデンスの質は中等度。自宅でのケアと継続受診を重視する。",
+    "scope": "インプラント周囲組織が健康な患者の一次予防。",
+    "caution": "固定した受診間隔をこの推奨だけから決めない。周囲炎治療後の再発予防は別の推奨を確認し、患者のリスクに応じて計画する。",
+    "papers": [
+      {
+        "pmid": "36807599",
+        "title": "インプラント周囲疾患の一次予防",
+        "year": 2023,
+        "role": "R5.6の支持文献"
+      },
+      {
+        "pmid": "37339881",
+        "title": "インプラント周囲炎治療後の再発・進行予防のための支持療法",
+        "year": 2023,
+        "role": "治療後の支持療法に関する関連レビュー（個別対応未確認）"
+      }
+    ],
+    "sources": [
+      {
+        "label": "EFP S3原文・R5.6",
+        "url": "https://doi.org/10.1111/jcpe.13823"
+      }
+    ],
+    "term": "supportive peri implant care",
+    "keywords": "メインテナンス メンテナンス SPIC 支持療法 清掃",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "cq09",
+    "category": "インプラント周囲炎",
+    "question": "周囲粘膜炎とインプラント周囲炎はどう区別するか？",
+    "status": "国際分類コンセンサス",
+    "answer": "2017 World Workshop（2018年刊行）では、粘膜炎は軟組織の炎症、周囲炎は炎症に加え進行する支持骨の喪失を伴う病態と整理されている。",
+    "why": "BOP、排膿、プロービング深さの変化、画像上の骨レベルを組み合わせて評価する。",
+    "scope": "日常診療の周囲疾患の診断分類。ベースラインの臨床・画像所見が得られる場合は比較する。",
+    "caution": "BOP単独で周囲炎と確定しない。初期骨リモデリングや既存の骨欠損を区別。基準資料がない場合の定義も原文で確認する。",
+    "papers": [
+      {
+        "pmid": "29926955",
+        "title": "インプラント周囲疾患の国際分類",
+        "year": 2018,
+        "role": "国際分類コンセンサスそのもの"
+      },
+      {
+        "pmid": "36802083",
+        "title": "周囲粘膜炎に対する非外科的な機械的・物理的治療",
+        "year": 2023,
+        "role": "粘膜炎治療の関連レビュー"
+      }
+    ],
+    "sources": [
+      {
+        "label": "2018年国際分類の原著抄録",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29926955/"
+      },
+      {
+        "label": "関連指針：EFP S3",
+        "url": "https://doi.org/10.1111/jcpe.13823"
+      }
+    ],
+    "term": "peri implant mucositis peri implantitis diagnosis",
+    "keywords": "粘膜炎 周囲炎 BOP 骨吸収 診断",
+    "checked": "2026-12-07"
+  },
+  {
+    "id": "cq10",
+    "category": "インプラント周囲炎",
+    "question": "インプラント周囲炎は最初から外科治療すべきか？",
+    "status": "診療ガイドラインの推奨",
+    "answer": "EFP S3 2023 R7.1は、保存可能で受容できるインプラント・補綴装置を対象に、非外科治療から開始して再評価し、必要に応じ外科治療または支持療法へ進むことを推奨している。",
+    "why": "段階的にバイオフィルム・炎症を管理する考え方。骨再建療法のレビューでは12か月の臨床指標についてアクセスフラップより明確な改善を示せなかった。",
+    "scope": "保存を目指せる周囲炎の症例。非外科治療後の反応を評価する。",
+    "caution": "すべてのインプラントを保存すべきという意味ではない。動揺、欠損形態、補綴の修正可能性、患者希望を評価。R7.1は専門家合意に基づく推奨で、骨再建のレビューはR8.9等の支持文献でありR7.1の直接根拠ではない。",
+    "papers": [
+      {
+        "pmid": "37143407",
+        "title": "周囲炎の非外科的治療における補助療法",
+        "year": 2023,
+        "role": "非外科治療の補助療法・関連レビュー（R7.9等）"
+      },
+      {
+        "pmid": "36635029",
+        "title": "周囲炎に対する骨再建療法",
+        "year": 2023,
+        "role": "骨再建の支持文献（R8.9等）"
+      }
+    ],
+    "sources": [
+      {
+        "label": "EFP S3原文・R7.1／R8.9",
+        "url": "https://doi.org/10.1111/jcpe.13823"
+      }
+    ],
+    "term": "peri implantitis non surgical surgical treatment",
+    "keywords": "周囲炎 外科 非外科 デブライドメント GBR 骨再建",
+    "checked": "2026-12-07"
+  }
+];
+  const get=id=>document.getElementById(id);
+  const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+  const norm=s=>String(s||'').normalize('NFKC').toLocaleLowerCase('ja-JP');
+  const cats=[...new Set(catalog.map(r=>r.category))];
+  const states=[...new Set(catalog.map(r=>r.status))];
+  for(const [id,values] of [['cq-topic',cats],['cq-kind',states]])for(const value of values){const o=make('option',value);o.value=value;get(id).append(o);}
+  function field(label,value,cls){const p=make('p',undefined,cls);p.append(make('strong',label+'：'),document.createTextNode(value));return p;}
+  function link(label,url){const a=make('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
+  function openEssential(pmid){get('essential-search').value=pmid;get('essential-topic').value='all';get('essential-priority').value='all';get('mode-essential').click();get('essential-view').scrollIntoView?.({block:'start'});}
+  function filter(){const tokens=norm(get('cq-search').value).trim().split(/\s+/).filter(Boolean),cat=get('cq-topic').value,kind=get('cq-kind').value;return catalog.filter(r=>(cat==='all'||cat===r.category)&&(kind==='all'||kind===r.status)&&tokens.every(t=>norm(JSON.stringify(r)).includes(t)));}
+  const expanded=new Set();
+  function render(){const root=get('cq-results'),rows=filter();root.replaceChildren();get('cq-status').textContent=`${rows.length}問表示 / 登録 ${catalog.length}問（手動選定）`;if(!rows.length){root.append(make('p','該当する疑問はありません。検索語や絞り込みを変更してください。','muted'));return;}
+    for(const r of rows){const a=make('article',undefined,'library-card cq-card');a.dataset.cqId=r.id;const top=make('div',undefined,'line');top.append(make('span',r.status,'tag'),make('small',r.category));a.append(top,make('h3',r.question),field('根拠から読み取れること',r.answer,'cq-answer'));const d=make('details');d.open=expanded.has(r.id);d.ontoggle=()=>{if(d.open)expanded.add(r.id);else expanded.delete(r.id);};d.append(make('summary','根拠・適用条件・注意点・原文を表示'),field('根拠と解釈',r.why),field('適用範囲',r.scope),field('注意点',r.caution,'lib-revision'));d.append(make('h4','公式資料・根拠の確認先'));const ls=make('div',undefined,'lib-links');for(const s of r.sources)ls.append(link(s.label,s.url));d.append(ls,make('h4','必読論文集との関連'));for(const p of r.papers){const item=make('div',undefined,'cq-paper');item.append(make('p',p.title+'（'+p.year+'年）'),make('p',p.role,'lib-meta'));const buttons=make('div',undefined,'line');const b=make('button','必読論文集で開く');b.type='button';b.onclick=()=>openEssential(p.pmid);buttons.append(b,link('PubMed','https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/'));item.append(buttons);d.append(item);}const q='(dental implant[Title/Abstract] OR dental implants[Title/Abstract] OR peri-implant[Title/Abstract]) AND ('+r.term+')';d.append(make('p','最新研究も調べる（結論の更新は自動ではありません）','muted'),link('PubMedで関連文献を検索（新着順）','https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q)+'&sort=date'),make('p','確認日：'+r.checked+' / 公開抄録・公式資料の該当箇所または検索表示を確認。全論文の全文吟味・正式なGRADE評価は未実施。','lib-meta'));a.append(d);root.append(a);}
+  }
+  const modes=['papers','library','essential'];
+  for(const m of modes){const b=get('mode-'+m),prev=b.onclick;b.onclick=function(e){get('cq-view').hidden=true;const c=get('mode-cq');c.classList.remove('active');c.setAttribute('aria-pressed','false');prev?.call(this,e);};}
+  get('mode-cq').onclick=()=>{for(const [m,v] of [['papers','paper-view'],['library','library-view'],['essential','essential-view'],['cq','cq-view']]){const active=m==='cq';get(v).hidden=!active;const b=get('mode-'+m);b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));}render();};
+  get('cq-search').oninput=render;for(const id of ['cq-topic','cq-kind'])get(id).onchange=render;
+  get('cq-clear').onclick=()=>{get('cq-search').value='';get('cq-topic').value='all';get('cq-kind').value='all';render();};
+})();
