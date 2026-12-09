@@ -3861,3 +3861,79 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dat
   get('cq-search').oninput=render;for(const id of ['cq-topic','cq-kind'])get(id).onchange=render;
   get('cq-clear').onclick=()=>{get('cq-search').value='';get('cq-topic').value='all';get('cq-kind').value='all';render();};
 })();
+
+// Ver 1.4: independent clinical case finder. No changes to existing catalogues.
+(function initCaseFinder(){
+ const choices=[
+ ['all','すべて',[]],['single','単独歯欠損',['single tooth','single implant','single-tooth']],['multiple','多数歯欠損',['partial edentulism','partially edentulous','multiple implants']],['edentulous','無歯顎・全顎補綴',['edentulous','full arch','full-arch','all-on-4','overdenture']],['esthetic','審美・上顎前歯部',['esthetic zone','aesthetic zone','anterior maxilla','anterior teeth']],['immediate','即時埋入・即時荷重',['immediate implant placement','immediate placement','immediate loading','immediate implant']],['gbr','骨造成・GBR',['guided bone regeneration','GBR','bone augmentation','bone graft','ridge augmentation','ridge preservation']],['sinus','サイナスリフト',['sinus lift','sinus floor elevation','sinus augmentation','sinus membrane']],['soft','軟組織移植',['connective tissue graft','free gingival graft','soft tissue augmentation','soft tissue graft','mucogingival']],['systemic','全身疾患・薬剤',['diabetes','osteoporosis','bisphosphonate','antiresorptive','denosumab','anticoagulant','radiotherapy','MRONJ']],['long','長期経過',['long-term follow-up','long term follow up','long-term outcome','5-year follow-up','10-year follow-up','20-year follow-up']],['complication','失敗・合併症',['complication','complications','implant failure','nerve injury','paresthesia','implant migration','implant displacement','infection','perforation','fracture']],['recovery','撤去・リカバリー',['implant removal','explantation','implant retrieval','reimplantation','implant replacement','retreatment']],['peri','インプラント周囲炎',['peri-implantitis','periimplantitis','peri-implant mucositis']]
+ ];
+ const extras={'上顎前歯部':['anterior maxilla','maxillary anterior'],'下顎臼歯部':['posterior mandible','mandibular posterior'],'上顎臼歯部':['posterior maxilla','maxillary posterior'],'臼歯部':['posterior','molar'],'単独歯欠損':['single tooth','single implant'],'無歯顎':['edentulous'],'全顎補綴':['full arch','full-arch'],'上顎洞迷入':['implant migration','implant displacement'],'迷入':['migration','displacement'],'撤去':['implant removal','explantation'],'再埋入':['reimplantation','implant replacement'],'リカバリー':['retreatment','implant replacement'],'知覚異常':['paresthesia','paraesthesia'],'症例報告':['case report','case reports'],'症例集積':['case series'],'症例':['case'],'長期経過':['long-term follow-up','long-term outcome'],'失敗':['failure'],'穿孔':['perforation'],'抜歯窩保存':['ridge preservation','socket preservation'],'膜露出':['membrane exposure'],'歯肉退縮':['gingival recession','soft tissue recession']};
+ // Extend only the case search dictionary, not the legacy search.
+ function caseKeywordPlan(input){
+  const s=input.normalize('NFKC').trim().replace(/["\\\n\r]/g,' ').trim();
+  if(!s)return {groups:[],unknown:[]};
+  if(!hasJP(s))return {groups:s.split(/\s+/).filter(Boolean).map(t=>[t]),unknown:[]};
+  const dict={...jaTerms,...extras}, keys=Object.keys(dict).sort((a,b)=>b.length-a.length),groups=[],unknown=[];
+  for(let i=0;i<s.length;){const rest=s.slice(i),word=keys.find(k=>rest.startsWith(k));if(word){groups.push(dict[word]);i+=word.length;continue;}const sep=rest.match(/^(?:[\s、。,，・／/＋+;；:：()（）]+|について|に対する|における|および|及び|と|の|に|を|で|が|は|へ)/u);if(sep){i+=sep[0].length;continue;}const ascii=rest.match(/^[A-Za-z0-9][A-Za-z0-9.%-]*/);if(ascii){groups.push([ascii[0]]);i+=ascii[0].length;continue;}const ch=Array.from(rest)[0];unknown.push(ch);i+=ch.length;}
+  return {groups:groups.filter((g,i,a)=>a.findIndex(h=>h.join('|')===g.join('|'))===i),unknown};
+ }
+ const quote=v=>'"'+String(v).replace(/["\\\r\n]/g,' ').trim()+'"';
+ const series=['case series','series of cases','case-series'], technique=['technical note','technical report','clinical technique','clinical report','technique report'];
+ const caseBase=base.replace(' AND SRC:MED','');
+ function makeQuery(form,plan){
+  const terms=(arr,field='TITLE_ABS')=>'('+arr.map(x=>field+':'+quote(x)).join(' OR ')+')';
+  const report='(PUB_TYPE:"case reports" OR '+terms(['case report','case reports','report of a case','report of two cases'],'TITLE')+')';
+  const s=terms(series,'TITLE'),t=terms(technique,'TITLE');
+  const q=[caseBase,form.kind==='report'?report:form.kind==='series'?s:form.kind==='technique'?t:'('+[report,s,t].join(' OR ')+')'];
+  const topic=choices.find(x=>x[0]===form.topic);if(topic?.[2].length)q.push(terms(topic[2]));
+  for(const group of plan.groups)if(group.length)q.push(terms(group));
+  if(form.days){const now=new Date(),d=new Date(now);d.setUTCDate(d.getUTCDate()-form.days);q.push(`FIRST_PDATE:[${d.toISOString().slice(0,10)} TO ${now.toISOString().slice(0,10)}]`);}
+  const core=q.join(' AND ');
+  let pub=pubmedQuery(core),ep=core+' AND SRC:MED';
+  if(form.lang!=='all'){pub+=' AND '+(form.lang==='ja'?'japanese':'english')+'[la]';ep+=' AND LANG:'+(form.lang==='ja'?'jpn':'eng');}
+  if(form.free){pub+=' AND free full text[sb]';ep+=' AND (IN_PMC:y OR OPEN_ACCESS:y)';}
+  return {pub,ep};
+ }
+ const state={generation:0,rows:[],provider:null,cursor:null,total:0,busy:false,query:null,form:null};
+ const modeMap=[['papers','paper-view'],['library','library-view'],['essential','essential-view'],['cq','cq-view'],['case','case-view']];
+ function setMode(){for(const [m,v] of modeMap){const active=m==='case';$(v).hidden=!active;$('mode-'+m).classList.toggle('active',active);$('mode-'+m).setAttribute('aria-pressed',String(active));}}
+ for(const [m] of modeMap.slice(0,4)){const b=$('mode-'+m),prev=b.onclick;b.onclick=function(e){$('case-view').hidden=true;$('mode-case').classList.remove('active');$('mode-case').setAttribute('aria-pressed','false');prev?.call(this,e);};}
+ $('mode-case').onclick=()=>{setMode();syncSavedButtons();};
+ for(const [id,label] of choices){const o=el('option',label);o.value=id;$('case-topic').append(o);}
+ const snapshot=()=>({text:$('case-search').value.trim(),topic:$('case-topic').value,kind:$('case-kind').value,days:Number($('case-period').value),lang:$('case-language').value,sort:$('case-sort').value,free:$('case-free').checked});
+ const current=g=>g===state.generation;
+ function caseStatus(message,error=false){$('case-status').textContent=message;$('case-status').classList.toggle('error',error);}
+ function setBusy(b){state.busy=b;$('case-submit').disabled=b;$('case-more').hidden=b||!state.cursor;$('case-more').disabled=b;}
+ function clear(){state.generation++;Object.assign(state,{rows:[],provider:null,cursor:null,total:0,query:null,form:null});$('case-results').replaceChildren();$('case-query').replaceChildren();$('case-query-box').hidden=true;$('case-query-box').open=false;setBusy(false);caseStatus('条件を選択して症例を検索してください。');}
+ function queryDetails(q){const root=$('case-query');root.replaceChildren(el('p','PubMed：'+q.pub),el('p','Europe PMC：'+q.ep),link('PubMedで直接検索','https://pubmed.ncbi.nlm.nih.gov/?'+new URLSearchParams({term:q.pub,sort:state.form.sort==='date'?'date':'relevance'})),document.createTextNode(' / '),link('Europe PMCで直接検索','https://europepmc.org/search?'+new URLSearchParams({query:q.ep})));$('case-query-box').hidden=false;}
+ // Share the legacy NCBI throttle, but keep independent request generations.
+ async function requestNCBI(name,params,kind,g){while(Date.now()-lastRequestTime<400){await new Promise(r=>setTimeout(r,Math.max(1,400-(Date.now()-lastRequestTime))));if(!current(g))throw Error('検索が切り替わりました');}if(!current(g))throw Error('検索が切り替わりました');lastRequestTime=Date.now();return fetchData(ncbi+name+'?'+new URLSearchParams({db:'pubmed',tool:'SeiImplantReview',...params}),kind);}
+ async function page(provider,mark,g){const q=state.query,form=state.form;if(provider==='pubmed'){
+  const offset=Number(mark)||0,res=await requestNCBI('esearch.fcgi',{term:q.pub,retmode:'json',retmax:'25',retstart:String(offset),sort:form.sort==='date'?'pub_date':'relevance'},'json',g),r=res.esearchresult;
+  if(!r||!Array.isArray(r.idlist)||!/^\d+$/.test(String(r.count))||r.ERROR||r.errorlist?.phrasesnotfound?.length)throw Error('PubMed検索応答が不正');
+  const count=Number(r.count);if(!r.idlist.length){if(count>offset)throw Error('PubMed検索結果の取得に失敗');return {rows:[],total:count,next:null};}
+  if(!r.idlist.every(id=>/^\d+$/.test(id)))throw Error('不正なPMID');
+  const xml=await requestNCBI('efetch.fcgi',{id:r.idlist.join(','),retmode:'xml'},'text',g),rows=parsePubmed(xml),byID=new Map(rows.map(p=>[p.pmid,p]));if(!r.idlist.every(id=>byID.has(id)))throw Error('PubMed書誌取得が不完全');
+  const next=offset+r.idlist.length;return {rows:r.idlist.map(id=>byID.get(id)),total:count,next:next<Math.min(count,9999)?String(next):null};
+ }const params=new URLSearchParams({query:q.ep+(form.sort==='date'?' sort_date:y':''),format:'json',resultType:'core',pageSize:'25',cursorMark:mark||'*'}),data=await fetchData(endpoint+'?'+params,'json');if(!Array.isArray(data?.resultList?.result)||!Number.isFinite(data.hitCount))throw Error('Europe PMC応答形式が不正');return {rows:data.resultList.result.filter(p=>/^\d+$/.test(String(p.pmid||p.id||''))).map(p=>({...p,source:'MED',pmid:String(p.pmid||p.id),id:String(p.pmid||p.id)})),total:data.hitCount,next:data.nextCursorMark&&data.nextCursorMark!==(mark||'*')&&data.resultList.result.length?data.nextCursorMark:null};}
+ function caseLabels(p){const raw=p.pubTypeList?.pubType??p.pubType??[],types=(Array.isArray(raw)?raw:[raw]).flatMap(x=>String(x).split(';')).map(normalizeDesignText),title=normalizeDesignText(p.plainText?p.title:strip(p.title)),d=detectDesign({...p,title}),labels=[];
+  if(types.includes('case reports'))labels.push('症例報告（出版種別）');else if(['case report','case reports','report of a case','report of two cases'].some(t=>hasDesignTerm(title,t)))labels.push('症例報告候補（タイトル語）');
+  if(series.some(t=>hasDesignTerm(title,t)))labels.push('症例集積候補（タイトル語）');if(technique.some(t=>hasDesignTerm(title,t)))labels.push('臨床技術報告候補（タイトル語）');
+  if(d.review||d.protocol)labels.push('レビュー・プロトコル等の可能性：原文確認');if(!labels.length)labels.push('検索条件に一致・種類未確定');return labels;
+ }
+ function syncSavedButtons(){for(const b of $('case-results').querySelectorAll('button[data-case-key]'))b.textContent=saved[b.dataset.caseKey]?'保存済み ×':'＋ 保存';}
+ function caseCard(p){const a=el('article',undefined,'case-card'),head=el('div',undefined,'line'),classification=classify(p),pmid=p.pmid||p.id,original=(p.plainText?p.title:strip(p.title))||'',k=key(p);a.dataset.casePmid=pmid;
+  if(classification.rank===0)head.append(el('span',classification.label,'tag warn'));for(const label of caseLabels(p))head.append(el('span',label,'tag'));head.append(el('small',date(p)||'掲載日不明'));if(p.isOpenAccess==='Y')head.append(el('span','OA（Europe PMC）','tag'));else if(state.form.free)head.append(el('span','無料全文検索条件に一致','tag'));
+  const ja=el('p',undefined,'ja-title');ja.hidden=true;translateTitle(original,ja);a.append(head,ja,el('h3',original||'タイトル未登録'),el('p',[p.journalTitle||p.journalInfo?.journal?.title,p.authorString].filter(Boolean).join(' / '),'muted'),el('p','PMID: '+pmid+' ｜ '+(state.provider==='pubmed'?'PubMed':'Europe PMC'),'muted case-evidence'));
+  const buttons=el('div',undefined,'line');buttons.append(link('PubMed',`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`));if(p.doi&&/^10\.\d{4,9}\//.test(p.doi))buttons.append(link('DOI・原文','https://doi.org/'+encodeURI(p.doi)));if(p.pmcid&&/^PMC\d+$/.test(p.pmcid))buttons.append(link('PMC全文',`https://pmc.ncbi.nlm.nih.gov/articles/${p.pmcid}/`));if(original&&!hasJP(original))buttons.append(link('日本語タイトル訳',externalTranslate(original,'en','ja')));const b=el('button',saved[k]?'保存済み ×':'＋ 保存');b.type='button';b.dataset.caseKey=k;b.onclick=()=>{if(saved[k])delete saved[k];else saved[k]={...p,abstractText:undefined};if(!write())caseStatus('端末に保存できませんでした（画面内のみ）',true);syncSavedButtons();render();};buttons.append(b);a.append(buttons);const d=p.abstractText?abstractDetails(p):null;if(d)a.append(d);else a.append(el('p','抄録未取得・掲載元で確認してください。','muted'));return a;}
+ function appendRows(rows){const seen=new Set(state.rows.map(p=>String(p.pmid||p.id)));for(const p of rows){const id=String(p.pmid||p.id);if(seen.has(id))continue;seen.add(id);state.rows.push(p);$('case-results').append(caseCard(p));}}
+ function showSuccess(){caseStatus(`${state.rows.length}件取得 / 検索該当 ${state.total}件（${state.provider==='pubmed'?'PubMed':'Europe PMC・代替検索'}）${state.provider==='pubmed'&&state.total>9999?' ｜ API上限9,999件':''}`);if(!state.rows.length)$('case-results').append(el('p','該当する症例候補はありません。条件やキーワードを変更してください。','muted'));}
+ async function search(){const form=snapshot();clear();const g=state.generation;state.form=form;setBusy(true);caseStatus('検索語を準備中…');try{let plan=caseKeywordPlan(form.text);if(plan.unknown.length||hasJP(form.text)&&!plan.groups.length)plan=await resolveKeywordPlan(form.text,msg=>{if(current(g))caseStatus(msg)});if(!current(g))return;state.query=makeQuery(form,plan);queryDetails(state.query);const errors=[];for(const provider of ['pubmed','europe']){if(!current(g))return;caseStatus((provider==='pubmed'?'PubMed':'Europe PMC（代替）')+'から症例候補を取得中…');try{const result=await page(provider,provider==='pubmed'?'0':'*',g);if(!current(g))return;state.provider=provider;state.cursor=result.next;state.total=result.total;appendRows(result.rows);showSuccess();return;}catch(e){errors.push((provider==='pubmed'?'PubMed':'Europe PMC')+': '+(e?.message||String(e)));}}throw Error(errors.join(' / '));}catch(e){if(!current(g))return;caseStatus('検索できませんでした：'+(e?.message||String(e))+'。条件を確認して再試行してください。',true);if(!state.query&&hasJP(form.text))$('case-status').append(document.createTextNode(' '),link('検索語を英訳する',externalTranslate(form.text,'ja','en')));else $('case-query-box').open=true;}finally{if(current(g))setBusy(false);}}
+ async function more(){if(state.busy||!state.cursor||!state.provider)return;const g=state.generation,mark=state.cursor;setBusy(true);caseStatus('追加の症例候補を取得中…');try{const r=await page(state.provider,mark,g);if(!current(g))return;state.cursor=r.next!==mark?r.next:null;state.total=r.total;appendRows(r.rows);showSuccess();}catch(e){if(current(g))caseStatus('追加取得に失敗：'+(e?.message||String(e))+'。同じページを再試行できます。',true);}finally{if(current(g))setBusy(false);}}
+ $('case-form').onsubmit=e=>{e.preventDefault();search();};$('case-more').onclick=more;
+ $('case-clear').onclick=()=>{$('case-form').reset();clear();};
+ // Changed filters invalidate previous results and paging rather than silently reusing them.
+ for(const id of ['case-search','case-topic','case-kind','case-period','case-language','case-sort','case-free'])$(id).addEventListener(id==='case-search'?'input':'change',clear);
+ for(const [id,label] of [['gbr','GBR'],['immediate','即時埋入'],['sinus','サイナスリフト'],['complication','失敗・合併症'],['recovery','リカバリー'],['peri','周囲炎']]){const b=el('button',label);b.type='button';b.onclick=()=>{$('case-topic').value=id;search();};$('case-quick').append(b);}
+ $('case-translate').onclick=async()=>{const b=$('case-translate'),status=$('case-translation-status');b.disabled=true;try{if(!titleTranslator)titleTranslator=await openTranslator('en','ja',s=>status.textContent=s);translationEnabled=true;status.textContent='機械翻訳・原題併記。';for(const a of $('case-results').querySelectorAll('article')){const p=state.rows.find(p=>String(p.pmid||p.id)===a.dataset.casePmid);if(p)translateTitle(p.plainText?p.title:strip(p.title),a.querySelector('.ja-title'));}render();}catch(e){status.textContent=(e?.message||String(e))+'。各論文の外部翻訳リンクをご利用ください。';}finally{b.disabled=false;}};
+})();
