@@ -2601,7 +2601,1245 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dat
     "term": "peri implantitis non surgical surgical treatment",
     "keywords": "周囲炎 外科 非外科 デブライドメント GBR 骨再建",
     "checked": "2026-12-07"
-  }
+  },
+{
+  "id": "cq11",
+  "category": "基礎・長期予後",
+  "question": "インプラントは10年後もどのくらい残っているのか？",
+  "status": "研究上の結論は限定的",
+  "answer": "長期生存率は高いが、インプラントが残っていることと、合併症がなく健康であることは同じではない。",
+  "why": "2019年のSRではインプラント単位の10年生存率は96.4%（95% CI 95.2–97.5%）。脱落を考慮した感度分析では93.2%。2021年のコホートでは10年生存率がインプラント単位96.8%、患者単位92.5%と異なった。",
+  "scope": "レビュー・コホートに含まれたインプラント治療患者の集団成績。",
+  "caution": "個人の予後を保証しない。脱落、複数埋入、補綴の再治療、周囲炎などを区別する。",
+  "papers": [
+    {
+      "pmid": "30904559",
+      "title": "インプラントの10年生存率",
+      "year": 2019,
+      "role": "主な根拠文献"
+    },
+    {
+      "pmid": "33768695",
+      "title": "約1万本のインプラントの最長22年追跡",
+      "year": 2021,
+      "role": "比較・補足文献（個別の指針引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2019年：インプラントの10年生存率（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30904559/"
+    },
+    {
+      "label": "2021年：約1万本のインプラントの最長22年追跡（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33768695/"
+    }
+  ],
+  "term": "long term implant survival",
+  "keywords": "生存率 成功率 10年 予後 CSR",
+  "checked": "2026-12-08",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq12",
+  "category": "適応・禁忌",
+  "question": "喫煙はインプラントの早期失敗に関係するか？",
+  "status": "リスク評価の研究",
+  "answer": "喫煙は早期インプラント失敗のリスク増加と関連する。",
+  "why": "2024年の観察研究のSRでは、21コホートのインプラント単位解析で喫煙者の早期失敗のオッズ比は2.59（95% CI 2.08–3.23）。",
+  "scope": "喫煙者と非喫煙者の比較。",
+  "caution": "ORは絶対リスクやリスク比ではない。交絡があり、禁煙期間の最適値はこの研究だけでは決められない。禁煙支援と患者別のリスク評価を行う。",
+  "papers": [
+    {
+      "pmid": "39393606",
+      "title": "喫煙と早期インプラント失敗",
+      "year": 2024,
+      "role": "主な根拠文献"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2024年：喫煙と早期インプラント失敗（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39393606/"
+    }
+  ],
+  "term": "smoking early implant failure",
+  "keywords": "喫煙 タバコ 禁煙 早期失敗",
+  "checked": "2026-12-08",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq13",
+  "category": "適応・禁忌",
+  "question": "高齢であることだけでインプラント治療の禁忌になるか？",
+  "status": "研究上の結論は限定的",
+  "answer": "年齢のみを理由に一律に適応から除外する根拠は乏しい。",
+  "why": "2017年のSRは65歳以上の治療成績を評価し、高齢者でも予測可能な長期治療の選択肢となると結論した。",
+  "scope": "研究対象となった65歳以上の患者。",
+  "caution": "選択された患者の成績であり、フレイル、認知機能、全身状態、清掃・通院能力、将来の介護を考慮する。",
+  "papers": [
+    {
+      "pmid": "27273468",
+      "title": "高齢者のインプラント治療成績",
+      "year": 2017,
+      "role": "主な根拠文献"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2017年：高齢者のインプラント治療成績（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27273468/"
+    }
+  ],
+  "term": "elderly dental implant survival",
+  "keywords": "高齢者 年齢 フレイル 介護",
+  "checked": "2026-12-08",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq14",
+  "category": "適応・禁忌",
+  "question": "骨吸収抑制薬を使用している患者はインプラント治療を受けられるか？",
+  "status": "国際コンセンサス",
+  "answer": "骨粗鬆症治療中の患者を対象とする2025年の国際タスクフォースは、埋入前の骨吸収抑制薬の中止は不要とする弱い推奨を示した。",
+  "why": "同報告の推奨根拠の質は非常に低い。骨粗鬆症患者のインプラント成績とMRONJを検討したものである。",
+  "scope": "骨粗鬆症に対する骨吸収抑制療法。悪性腫瘍の骨転移等への高用量治療とは区別する。",
+  "caution": "MRONJリスクがゼロという意味ではない。国内指針、薬剤・投与目的・期間、併存疾患を確認し、処方医と協議する。自己判断で中止・延期しない。",
+  "papers": [
+    {
+      "pmid": "40335186",
+      "title": "骨粗鬆症の骨吸収抑制薬とインプラント",
+      "year": 2025,
+      "role": "主な根拠文献"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2025年：骨粗鬆症の骨吸収抑制薬とインプラント（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40335186/"
+    }
+  ],
+  "term": "antiresorptive osteoporosis implant osteonecrosis",
+  "keywords": "骨粗鬆症 BP ビスホスホネート デノスマブ MRONJ 休薬",
+  "checked": "2026-12-08",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq15",
+  "category": "診断・治療計画",
+  "question": "サージカルガイドを使えば計画通りの位置に埋入できるか？",
+  "status": "国際コンセンサス",
+  "answer": "静的ガイド手術でも計画位置と実際の埋入位置には誤差が残る。",
+  "why": "2018年のSRでは平均誤差が入口部1.2 mm、先端部1.4 mm、角度3.5度。ITI公式コンセンサスでも位置・角度の偏差が示されている。",
+  "scope": "静的コンピューター支援インプラント手術の臨床研究。",
+  "caution": "平均値は最大誤差や安全域を意味しない。画像・登録・ガイド適合・術中確認が必要で、ガイドが神経損傷等を必ず防ぐわけではない。",
+  "papers": [
+    {
+      "pmid": "30328191",
+      "title": "静的ガイド手術の精度",
+      "year": 2018,
+      "role": "主な根拠文献"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2018年：静的ガイド手術の精度（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30328191/"
+    },
+    {
+      "label": "ITI公式コンセンサス：静的ガイド手術の精度",
+      "url": "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/accuracy-of-static-computer-aided-implant-surgery/1820"
+    }
+  ],
+  "term": "static computer assisted guided implant surgery accuracy",
+  "keywords": "サージカルガイド ガイド手術 埋入精度 デジタル sCAIS",
+  "checked": "2026-12-08",
+  "review": "PubMed公開抄録・ITI公式資料の検索表示（全文未確認）"
+},
+{
+  "id": "cq16",
+  "category": "骨造成・GBR",
+  "question": "垂直的骨造成は骨が多く増える術式ほどよいのか？",
+  "status": "研究上の結論は限定的",
+  "answer": "骨増大量だけで術式の優劣は決められない。増大量と合併症の両方を評価する必要がある。",
+  "why": "2019年のSRは複数術式で垂直的骨増大が可能だが合併症も生じると報告。2023年のネットワークメタ解析では増大量の大きい術式ほど治癒合併症の頻度が高い傾向が報告された。",
+  "scope": "垂直的歯槽堤欠損の造成術を比較した研究。",
+  "caution": "欠損形態・必要骨量・術者経験・患者負担・代替補綴を検討する。間接比較を含み、特定の術式が全例で最善とはいえない。",
+  "papers": [
+    {
+      "pmid": "30667522",
+      "title": "垂直的歯槽堤増大術の有効性",
+      "year": 2019,
+      "role": "主な根拠文献"
+    },
+    {
+      "pmid": "37495541",
+      "title": "垂直的骨欠損に対する術式比較",
+      "year": 2023,
+      "role": "比較・補足文献（個別の指針引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2019年：垂直的歯槽堤増大術の有効性（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30667522/"
+    },
+    {
+      "label": "2023年：垂直的骨欠損に対する術式比較（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37495541/"
+    }
+  ],
+  "term": "vertical ridge augmentation complications",
+  "keywords": "垂直的GBR 骨造成 骨増大 メンブレン 露出",
+  "checked": "2026-12-08",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq17",
+  "category": "サイナスリフト",
+  "question": "上顎臼歯部の骨高が不足すると必ずサイナスリフトが必要か？",
+  "status": "研究上の結論は限定的",
+  "answer": "限られた骨高の上顎臼歯部では、条件によりショートインプラントが代替となり得る。",
+  "why": "2024年の多施設RCTは残存骨高5–7 mmの症例で6 mmと洞底挙上併用11–15 mmを比較。10年時の患者単位生存率は96.0%対100%（p=0.24）で、著者は短いインプラントを代替として検討できるとした。",
+  "scope": "上顎臼歯部、単冠補綴、研究で選択された残存骨高・治療条件。",
+  "caution": "有意差なしは同等性の証明ではない。追跡脱落21%。残存骨高5 mm未満等への外挿、特定の長さの一律推奨はしない。",
+  "papers": [
+    {
+      "pmid": "38296249",
+      "title": "ショートインプラントと上顎洞底挙上併用の10年比較",
+      "year": 2024,
+      "role": "主な根拠文献"
+    },
+    {
+      "pmid": "35806845",
+      "title": "ショートインプラントと洞底挙上併用の5年比較",
+      "year": 2022,
+      "role": "比較・補足文献（個別の指針引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2024年：ショートインプラントと上顎洞底挙上併用の10年比較（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38296249/"
+    },
+    {
+      "label": "2022年：ショートインプラントと洞底挙上併用の5年比較（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35806845/"
+    }
+  ],
+  "term": "short implants sinus floor elevation",
+  "keywords": "上顎洞底挙上 サイナスリフト ショートインプラント 残存骨高",
+  "checked": "2026-12-08",
+  "review": "2024年RCTのPubMed抄録本文・2022年SRの検索表示（全文未確認）"
+},
+{
+  "id": "cq18",
+  "category": "インプラント補綴",
+  "question": "スクリュー固定式とセメント固定式はどちらがよいか？",
+  "status": "研究上の結論は限定的",
+  "answer": "固定方式には異なる利点・合併症があり、どちらかが一律に優れるとは言えない。",
+  "why": "2012年のSRでは両固定法が臨床結果に異なる影響を与え、明確な優劣は認められないと結論。ITIの関連コンセンサスも生物学的・技術的合併症を扱う。",
+  "scope": "単冠・複数歯のインプラント支持固定性補綴を含む研究。",
+  "caution": "セメント残留、アクセスホール位置、撤去・修理のしやすさ、補綴設計を評価する。古い研究であり、新しい材料や設計の研究も確認する。",
+  "papers": [
+    {
+      "pmid": "23062142",
+      "title": "セメント固定式とスクリュー固定式の比較",
+      "year": 2012,
+      "role": "主な根拠文献"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2012年：セメント固定式とスクリュー固定式の比較（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23062142/"
+    },
+    {
+      "label": "ITI公式コンセンサス：固定性補綴の固定方式",
+      "url": "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/clinical-performance-of-screw-versus-cement-retained-implant-supported-fixed-reconstructions/1306?recFrom=10801&recFromId=1316"
+    }
+  ],
+  "term": "cement screw retained implant prosthesis",
+  "keywords": "スクリュー固定 セメント固定 補綴 上部構造",
+  "checked": "2026-12-08",
+  "review": "PubMed公開抄録・ITI公式資料の検索表示（全文未確認）"
+},
+{
+  "id": "cq19",
+  "category": "周術期管理",
+  "question": "インプラント手術後の疼痛はどのように管理するか？",
+  "status": "研究上の結論は限定的",
+  "answer": "短期間の鎮痛薬使用は術後疼痛の軽減に役立つ可能性がある。",
+  "why": "2021年のRCTを対象としたSR・メタ解析では、インプラント手術後の疼痛に短期間の鎮痛薬が有効となり得ると結論した。",
+  "scope": "研究対象となったインプラント手術後の疼痛。",
+  "caution": "薬剤の選択・用量・期間は個別に判断し、腎・肝機能、消化管障害、抗血栓薬、アレルギー等を確認する。増悪する疼痛では感染等の原因を評価する。",
+  "papers": [
+    {
+      "pmid": "33839939",
+      "title": "インプラント手術後の疼痛管理",
+      "year": 2021,
+      "role": "主な根拠文献"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2021年：インプラント手術後の疼痛管理（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33839939/"
+    }
+  ],
+  "term": "postoperative pain analgesia dental implant surgery",
+  "keywords": "術後疼痛 鎮痛薬 NSAIDs アセトアミノフェン",
+  "checked": "2026-12-08",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq20",
+  "category": "周術期管理",
+  "question": "抗凝固薬・抗血小板薬を服用中の患者は一律に休薬すべきか？",
+  "status": "研究結果に相違あり",
+  "answer": "一律の休薬は適切でない。出血と血栓塞栓症の双方を考慮し、薬剤・手術侵襲に応じた管理が必要。",
+  "why": "2023年のSRは局所止血を用いた抗凝固療法継続時に出血増加を明確に示せなかった。一方、2025年のSRは抗血栓療法と術後出血増加の関連を報告した。",
+  "scope": "インプラント埋入を受ける抗血栓療法中の成人。薬剤や術式の異なる研究を含む。",
+  "caution": "観察研究や研究間差があり、薬剤別の休薬・継続基準を直接導くことはできない。国内の最新指針、腎機能、適応疾患、併用薬、手術侵襲、局所止血計画を確認し処方医と連携する。自己判断で休薬しない。",
+  "papers": [
+    {
+      "pmid": "35763663",
+      "title": "抗凝固薬・抗血小板薬と埋入手術時の出血",
+      "year": 2023,
+      "role": "主な根拠文献"
+    },
+    {
+      "pmid": "41503325",
+      "title": "抗血栓療法中のインプラント埋入後出血",
+      "year": 2025,
+      "role": "比較・補足文献（個別の指針引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2023年：抗凝固薬・抗血小板薬と埋入手術時の出血（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35763663/"
+    },
+    {
+      "label": "2025年：抗血栓療法中のインプラント埋入後出血（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41503325/"
+    },
+    {
+      "label": "2025年SR公開全文ページ",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12772935/"
+    }
+  ],
+  "term": "dental implant surgery antithrombotic bleeding",
+  "keywords": "抗血栓薬 抗凝固薬 抗血小板薬 DOAC ワルファリン 出血 休薬",
+  "checked": "2026-12-08",
+  "review": "PubMed公開抄録・公開全文ページの検索表示（全文吟味未実施）"
+},
+{
+  "id": "cq21",
+  "category": "骨造成・GBR",
+  "question": "水平的骨造成ではGBRとリッジスプリットのどちらを選ぶべきか？",
+  "status": "研究上の結論は限定的",
+  "answer": "必要な骨幅、残存骨形態、合併症や患者負担から選択する。骨増大量だけでは決まらない。",
+  "why": "2024年SRの各術式の統合推定骨増大量はGBR約4.04 mm、リッジスプリット約3.66 mm、osseodensification約2.15 mm。",
+  "scope": "水平的歯槽堤不足を対象とする臨床研究。",
+  "caution": "各術式の初期骨幅・症例選択が異なる。数値を直接比較試験の結果や個人の獲得骨量とみなさない。",
+  "papers": [
+    {
+      "pmid": "39161939",
+      "title": "水平的骨造成の術式比較",
+      "year": 2024,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2024年：水平的骨造成の術式比較（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39161939/"
+    }
+  ],
+  "term": "horizontal ridge augmentation guided bone regeneration ridge split",
+  "keywords": "水平的GBR リッジスプリット 骨幅 骨造成 OD",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文（全文未確認）"
+},
+{
+  "id": "cq22",
+  "category": "骨造成・GBR",
+  "question": "抜歯窩保存（ARP）は行う意味があるのか？",
+  "status": "研究上の結論は限定的",
+  "answer": "非臼歯部の抜歯後に歯槽堤と軟組織の形態を保つ目的で検討できる。",
+  "why": "2024年SRは早期埋入と比較し、短期の骨幅・高さや軟組織形態への利点を報告した。別のRCTの二次解析でも追加GBRの必要性が少なかった。",
+  "scope": "非臼歯の単独欠損部位。",
+  "caution": "骨吸収を完全に防ぐ処置ではない。臼歯や大きな骨欠損、長期生存率への外挿は避け、感染・骨壁・埋入予定を評価する。",
+  "papers": [
+    {
+      "pmid": "38850092",
+      "title": "抜歯窩保存と早期埋入の比較",
+      "year": 2024,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2024年：抜歯窩保存と早期埋入の比較（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38850092/"
+    },
+    {
+      "label": "関連RCT二次解析（PubMed・必読集未登録）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38105498/"
+    }
+  ],
+  "term": "alveolar ridge preservation early implant placement",
+  "keywords": "抜歯窩保存 ソケットプリザベーション ARP 骨吸収",
+  "checked": "2026-12-09",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq23",
+  "category": "軟組織管理",
+  "question": "結合組織移植などの軟組織増大は何のために行うのか？",
+  "status": "研究上の結論は限定的",
+  "answer": "粘膜の厚さや角化粘膜の幅など、改善したい対象に応じて検討する。",
+  "why": "2018年SRでは自家移植による角化粘膜幅の増大と炎症指標・骨レベルの改善、粘膜厚の増大と辺縁骨吸収の減少が報告された。",
+  "scope": "部分欠損・全部欠損患者のインプラント周囲軟組織増大。",
+  "caution": "角化粘膜幅と粘膜厚は別の評価項目。代理指標の改善を周囲炎予防や長期生存率の保証と混同しない。採取部位の負担も考慮。",
+  "papers": [
+    {
+      "pmid": "29498129",
+      "title": "軟組織増大処置とインプラント周囲の健康",
+      "year": 2018,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2018年：軟組織増大処置とインプラント周囲の健康（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29498129/"
+    }
+  ],
+  "term": "soft tissue augmentation connective tissue graft",
+  "keywords": "CTG FGG 結合組織移植 遊離歯肉移植 粘膜厚",
+  "checked": "2026-12-09",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq24",
+  "category": "インプラント埋入",
+  "question": "骨頂レベルと骨頂下埋入はどちらがよいのか？",
+  "status": "研究上の結論は限定的",
+  "answer": "埋入深度を一律に決めず、インプラント設計・軟組織・補綴計画を合わせて判断する。",
+  "why": "2022年SRは骨頂レベルと骨頂下埋入を辺縁骨吸収・生存率・軟組織指標で比較。2023年の分割口腔RCTでは特定の接合設計で骨頂下群の辺縁骨吸収が少なく、プロービング深さは大きかった。",
+  "scope": "骨頂・骨頂下埋入を比較した研究、補足RCTは臼歯部・特定の接合設計。",
+  "caution": "補足RCTは荷重後1年の評価であり、他のインプラント設計・部位へ外挿しない。埋入深度の一律のmm指定を導かない。",
+  "papers": [
+    {
+      "pmid": "33358610",
+      "title": "歯槽骨頂レベルと骨頂下埋入の比較",
+      "year": 2022,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2022年：歯槽骨頂レベルと骨頂下埋入の比較（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33358610/"
+    },
+    {
+      "label": "2023年分割口腔RCT（必読集未登録）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37259774/"
+    }
+  ],
+  "term": "crestal subcrestal implant placement depth",
+  "keywords": "埋入深度 骨頂 骨頂下 サブクレスタル",
+  "checked": "2026-12-09",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq25",
+  "category": "周術期管理",
+  "question": "下顎臼歯部の埋入で下歯槽神経損傷を避けるために何を確認するか？",
+  "status": "リスク評価の研究",
+  "answer": "下顎管などの解剖学的構造と計画埋入位置を三次元で評価し、計測・術中の誤差を考慮する。",
+  "why": "2025年SRは下顎管に近い埋入と知覚異常の関連を検討し、近接部位で高い発生率を報告した。",
+  "scope": "下顎インプラント埋入と神経症状に関する研究。",
+  "caution": "単一の距離を安全保証としない。オトガイ孔や前方ループ、画像精度、器具・ガイドの誤差を評価。術後に新規知覚異常があれば早期に指導医・専門医へ相談する。",
+  "papers": [
+    {
+      "pmid": "40192114",
+      "title": "インプラント埋入と下歯槽神経損傷",
+      "year": 2025,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    },
+    {
+      "pmid": "30328204",
+      "title": "術前CBCTの線形計測精度",
+      "year": 2018,
+      "role": "関連・補足文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2025年：インプラント埋入と下歯槽神経損傷（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40192114/"
+    },
+    {
+      "label": "2018年：術前CBCTの線形計測精度（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30328204/"
+    }
+  ],
+  "term": "inferior alveolar nerve injury implant mandibular canal",
+  "keywords": "下歯槽神経 下顎管 オトガイ孔 知覚異常 神経損傷 CBCT",
+  "checked": "2026-12-09",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq26",
+  "category": "サイナスリフト",
+  "question": "経歯槽頂法と側方アプローチはどう選び分けるのか？",
+  "status": "研究上の結論は限定的",
+  "answer": "残存骨高だけで決めず、必要な挙上量、洞の解剖、骨幅、初期固定、術者経験を考慮する。",
+  "why": "2023年SRの残存骨高6 mm以下での比較（7 RCT）では生存率・洞粘膜穿孔・辺縁骨吸収に有意差がなかった。経歯槽頂法の統合生存率は術後1年以上で96.5%。",
+  "scope": "残存骨高6 mm以下の研究で選択された症例。",
+  "caution": "個別研究のバイアスリスクは高い。差が有意でないことは同等性の証明ではない。極端に少ない残存骨などへ一律適用しない。",
+  "papers": [
+    {
+      "pmid": "37548090",
+      "title": "経歯槽頂法と側方アプローチの比較",
+      "year": 2023,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2023年：経歯槽頂法と側方アプローチの比較（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37548090/"
+    }
+  ],
+  "term": "transcrestal lateral sinus floor augmentation",
+  "keywords": "サイナスリフト ソケットリフト 経歯槽頂 側方 ラテラルウィンドウ",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文（全文未確認）"
+},
+{
+  "id": "cq27",
+  "category": "インプラント埋入",
+  "question": "プラットフォームスイッチングにはどんな意味があるのか？",
+  "status": "研究上の結論は限定的",
+  "answer": "インプラントより狭いアバットメントを接続する設計で、辺縁骨の維持に寄与する可能性がある。",
+  "why": "3年以上追跡したRCTの2021年メタ解析は、プラットフォームマッチングに比べ辺縁骨吸収が少ないと報告した。",
+  "scope": "プラットフォームスイッチングとマッチングの比較研究。",
+  "caution": "接合設計、埋入深度、粘膜厚などが影響する。骨レベルの差を失敗率低下や周囲炎予防の確証としない。",
+  "papers": [
+    {
+      "pmid": "34698714",
+      "title": "プラットフォームスイッチングの3年以上の成績",
+      "year": 2021,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2021年：プラットフォームスイッチングの3年以上の成績（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34698714/"
+    }
+  ],
+  "term": "platform switching marginal bone loss implant",
+  "keywords": "プラットフォームスイッチング PS アバットメント 辺縁骨",
+  "checked": "2026-12-09",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq28",
+  "category": "インプラント補綴",
+  "question": "単独インプラントの補綴物が残っていれば成功と言えるか？",
+  "status": "研究上の結論は限定的",
+  "answer": "残存だけでは不十分。生物学的・技術的・審美的合併症と患者の満足度も評価する。",
+  "why": "2012年SRは5年の累積軟組織合併症率7.1%（95% CI 4.4–11.3%）、2 mmを超える骨喪失5.2%（95% CI 3.1–8.6%）と推定した。",
+  "scope": "単冠を支持するインプラントと上部構造の長期研究。",
+  "caution": "古い材料・接合設計を含む集団の推定値。合併症は重複し得るため単純加算しない。現在の材料や個人の予後にそのまま適用しない。",
+  "papers": [
+    {
+      "pmid": "23062124",
+      "title": "インプラント支持単冠の生存率と合併症",
+      "year": 2012,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2012年：インプラント支持単冠の生存率と合併症（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23062124/"
+    }
+  ],
+  "term": "implant supported single crown survival complications",
+  "keywords": "単冠 単独歯 補綴 成功率 生存率 合併症",
+  "checked": "2026-12-09",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq29",
+  "category": "メインテナンス",
+  "question": "インプラント周囲炎の治療後も支持療法は必要か？",
+  "status": "診療ガイドラインの推奨",
+  "answer": "EFP S3 2023 R5.11は、周囲炎の再発・インプラント喪失を減らすため支持療法を推奨している。",
+  "why": "原文の推奨はGrade A、エビデンスの質は低（間接的）。Stieschらの2023年SRでは治療後の組織安定性に大きなばらつきがあった。",
+  "scope": "インプラント周囲炎治療後の再発予防。",
+  "caution": "治療後にも再発し得る。間隔はR5.12と患者・補綴・インプラントのリスクを踏まえて決め、一次予防のCQ08とは区別する。",
+  "papers": [
+    {
+      "pmid": "37339881",
+      "title": "インプラント周囲炎治療後の再発・進行予防のための支持療法",
+      "year": 2023,
+      "role": "EFP S3 R5.11の支持文献（原文で確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2023年：インプラント周囲炎治療後の再発・進行予防のための支持療法（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37339881/"
+    },
+    {
+      "label": "EFP S3原文 R5.11–5.12",
+      "url": "https://doi.org/10.1111/jcpe.13823"
+    }
+  ],
+  "term": "supportive peri implant care recurrence peri implantitis",
+  "keywords": "周囲炎 再発 支持療法 SPIC メインテナンス",
+  "checked": "2026-12-09",
+  "review": "EFP S3原文R5.11・R5.12該当箇所とPubMed公開抄録の検索表示（全文吟味未実施）"
+},
+{
+  "id": "cq30",
+  "category": "即時埋入・荷重",
+  "question": "感染のある抜歯窩にも即時埋入してよいのか？",
+  "status": "研究上の結論は限定的",
+  "answer": "感染がある場合は無条件に即時埋入できるとは言えない。感染の状態、骨壁、初期固定、症例選択を評価する。",
+  "why": "2019年SRは感染部位の即時埋入で失敗リスク増加（RR 2.99、95% CI 1.04–8.56）を報告。2026年スコーピングレビューは感染定義・処置の異質性などから統一した方法を推奨できないとした。",
+  "scope": "感染・非感染抜歯窩への即時埋入を検討した研究。",
+  "caution": "感染の種類や程度、比較群、症例選択が異なる。急性感染や感染制御が困難な症例へ外挿せず、待時埋入を含めて指導医と判断する。",
+  "papers": [
+    {
+      "pmid": "31232386",
+      "title": "感染部位と非感染部位への即時埋入",
+      "year": 2019,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2019年：感染部位と非感染部位への即時埋入（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31232386/"
+    },
+    {
+      "label": "2026年スコーピングレビュー（必読集未登録）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42367104/"
+    }
+  ],
+  "term": "immediate implant placement infected extraction sockets",
+  "keywords": "感染 抜歯窩 根尖病変 即時埋入",
+  "checked": "2026-12-09",
+  "review": "PubMed公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq31",
+  "category": "インプラント周囲炎",
+  "question": "インプラント埋入後の辺縁骨吸収はどこまで正常なのか？",
+  "status": "国際分類コンセンサス",
+  "answer": "初期治癒に伴う骨改造と、その後の炎症に伴う進行性骨喪失を区別する。単一のmm値だけで正常とは判断しない。",
+  "why": "2018年AAP/EFP国際分類では、初期治癒後の追加骨喪失、炎症所見、ベースラインからのプロービング深さの増加を周囲炎の診断で重視する。",
+  "scope": "インプラント周囲組織の健康・疾患の診断。",
+  "caution": "補綴装着後の基準となる画像・プロービング記録と比較する。初期骨改造にも個体差があり、炎症・進行を見逃さない。CQ09も参照。",
+  "papers": [
+    {
+      "pmid": "29926955",
+      "title": "インプラント周囲疾患の国際分類",
+      "year": 2018,
+      "role": "AAP/EFP 2017 World Workshop国際分類報告そのもの"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2018年：インプラント周囲疾患の国際分類（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29926955/"
+    },
+    {
+      "label": "2018年診断定義の詳細（必読集未登録）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29926496/"
+    }
+  ],
+  "term": "peri implant marginal bone loss initial healing diagnosis",
+  "keywords": "辺縁骨吸収 骨改造 リモデリング BOP ベースライン",
+  "checked": "2026-12-09",
+  "review": "公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq32",
+  "category": "サイナスリフト",
+  "question": "上顎洞粘膜が穿孔するとインプラントの治療成績に影響するか？",
+  "status": "研究上の結論は限定的",
+  "answer": "穿孔は重要な合併症だが、修復後の生存率が必ず低下するとは限らない。穿孔の状態と修復可能性を評価する。",
+  "why": "2022年SR（74研究、4411件の洞底挙上）は側方法で穿孔・上顎洞炎が多いと報告。2024年メタ解析では修復された穿孔群と非穿孔群のインプラント生存率に有意差がなかった。",
+  "scope": "上顎洞底挙上術。2024年の比較は側方法で穿孔を修復した症例。",
+  "caution": "修復可能な症例での結果を未修復・大きな穿孔や感染症例に外挿しない。有意差なしは同等性の証明ではない。術中は指導医に相談し、手術延期も含め判断。",
+  "papers": [
+    {
+      "pmid": "35737681",
+      "title": "上顎洞底挙上の合併症と管理",
+      "year": 2022,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2022年：上顎洞底挙上の合併症と管理（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35737681/"
+    },
+    {
+      "label": "2024年穿孔修復後の生存率メタ解析（必読集未登録）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38999315/"
+    }
+  ],
+  "term": "Schneiderian membrane perforation repair sinus floor elevation survival",
+  "keywords": "シュナイダー膜 洞粘膜穿孔 上顎洞炎 合併症",
+  "checked": "2026-12-09",
+  "review": "2022年PubMed抄録本文・2024年公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq33",
+  "category": "インプラント周囲炎",
+  "question": "インプラント周囲炎に対する骨再建療法は有効なのか？",
+  "status": "診療ガイドラインの推奨",
+  "answer": "EFP S3 2023では骨内欠損の形態に応じた再建療法を検討する。すべての周囲炎症例でアクセスフラップより優れるわけではない。",
+  "why": "Donosら2023年SRは12か月時点でアクセスフラップに対する再建療法の臨床指標の明確な優越性を示せなかった。EFP R8.8は深さ3 mm以上の骨内欠損を優先して検討（Grade B、質：低）、R8.9は移植材±遮断膜を選択肢とする（Grade O、質：低）。",
+  "scope": "外科治療が適応となったインプラント周囲炎の骨内欠損。",
+  "caution": "骨欠損形態、清掃性、インプラント位置、患者負担を評価する。画像上の骨充填を再オッセオインテグレーションや疾患治癒と同一視しない。",
+  "papers": [
+    {
+      "pmid": "36635029",
+      "title": "周囲炎に対する骨再建療法",
+      "year": 2023,
+      "role": "EFP S3 R8.8・R8.9の支持文献（原文で確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2023年：周囲炎に対する骨再建療法（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36635029/"
+    },
+    {
+      "label": "EFP S3原文 R8.8–R8.9",
+      "url": "https://doi.org/10.1111/jcpe.13823"
+    }
+  ],
+  "term": "peri implantitis reconstructive surgery bone defects access flap",
+  "keywords": "骨再建療法 骨再生 周囲炎 骨内欠損 GBR",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文・EFP S3原文R8.8–R8.9（全文吟味未実施）"
+},
+{
+  "id": "cq34",
+  "category": "インプラント補綴",
+  "question": "ジルコニアとメタルセラミックのインプラント単冠はどちらがよいか？",
+  "status": "国際コンセンサス",
+  "answer": "材料だけで優劣を決めず、審美性、咬合、補綴設計、技術的合併症を考慮する。",
+  "why": "2018年SRの推定5年生存率はメタルセラミック98.3%（95% CI 96.8–99.1）、ジルコニア系97.6%（95% CI 94.3–99.0）。ITI 2018コンセンサスも両者の5年生存率は類似とした。",
+  "scope": "インプラント支持単冠。2018年の材料・製作法を含む。",
+  "caution": "この推定値は個々の材料・患者に対する直接比較の保証ではない。前装型ジルコニアと現在のモノリシックジルコニアを混同しない。",
+  "papers": [
+    {
+      "pmid": "30328190",
+      "title": "ジルコニア系とメタルセラミックのインプラント支持単冠",
+      "year": 2018,
+      "role": "ITI 2018コンセンサスと関連するSR（個別引用箇所は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2018年：ジルコニア系とメタルセラミックのインプラント支持単冠（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30328190/"
+    },
+    {
+      "label": "ITI 2018公式コンセンサス",
+      "url": "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/survival-and-complication-rates-of-zirconia-ceramic-and-metal-ceramic-single-implant-supported-crowns/1804?recFrom=10801&recFromId=1803"
+    }
+  ],
+  "term": "zirconia metal ceramic implant supported single crowns survival complications",
+  "keywords": "ジルコニア メタルセラミック 単冠 チッピング 補綴材料",
+  "checked": "2026-12-09",
+  "review": "PubMed公開抄録・ITI公式コンセンサスの検索表示（全文未確認）"
+},
+{
+  "id": "cq35",
+  "category": "適応・禁忌",
+  "question": "天然歯の保存と抜歯後のインプラント治療はどう選択するか？",
+  "status": "研究上の結論は限定的",
+  "answer": "長期的に保存が見込める天然歯は保存を検討し、予後不良の歯では欠損補綴を含め選択肢を比較する。",
+  "why": "2026年アンブレラレビューは歯内療法による保存とインプラント補綴の成績を比較した。両者の患者報告アウトカムは良好だったが、一貫した優越性は確認されず、レビューの方法論的質にも問題があった。",
+  "scope": "歯内療法で保存するかインプラント支持補綴で置換するかを検討する歯。",
+  "caution": "間接比較の生存率を直接比較とみなさない。修復可能性、残存歯質、歯周支持、破折、患者希望・費用等を評価する。抜歯ありきの治療計画にしない。",
+  "papers": [
+    {
+      "pmid": "43002373",
+      "title": "天然歯の歯内療法による保存とインプラント補綴の比較",
+      "year": 2026,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2026年：天然歯の歯内療法による保存とインプラント補綴の比較（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43002373/"
+    }
+  ],
+  "term": "natural tooth retention endodontic treatment implant supported prostheses",
+  "keywords": "天然歯保存 根管治療 歯内療法 抜歯 治療計画",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文（全文未確認）"
+},
+{
+  "id": "cq36",
+  "category": "サイナスリフト",
+  "question": "上顎洞底挙上では必ず骨補填材を使用する必要があるか？",
+  "status": "研究上の結論は限定的",
+  "answer": "骨補填材を使わない方法も症例によって選択肢となる。残存骨による初期固定などが重要。",
+  "why": "2025年のRCTのレビューは残存骨高が十分な固定を得られる場合、骨補填材を用いないオステオトーム法を選択肢とした。2024年のRCTメタ解析では両群の生存率は高く、骨補填材使用群で洞内骨増大量が多かった。",
+  "scope": "上顎洞底挙上とインプラント埋入を比較した選択症例。",
+  "caution": "洞内骨増大量と長期生存率は別の指標。残存骨量、洞の形態、手術法、追跡期間の違いを考慮し、一律に骨補填なしを適用しない。",
+  "papers": [
+    {
+      "pmid": "39859086",
+      "title": "上顎洞底挙上における骨補填の有無",
+      "year": 2025,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2025年：上顎洞底挙上における骨補填の有無（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39859086/"
+    },
+    {
+      "label": "2024年RCTメタ解析（必読集未登録）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38757030/"
+    }
+  ],
+  "term": "sinus floor elevation graftless bone graft randomized",
+  "keywords": "骨補填材 骨移植なし グラフトレス オステオトーム",
+  "checked": "2026-12-09",
+  "review": "公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq37",
+  "category": "インプラント補綴",
+  "question": "無歯顎では固定性全顎補綴とオーバーデンチャーのどちらがよいか？",
+  "status": "研究上の結論は限定的",
+  "answer": "両方式とも患者報告アウトカムを改善し得る。固定性、清掃性、費用、維持管理と患者の希望を比較する。",
+  "why": "2023年SR（28研究、1457人）では両方式の患者報告アウトカムの改善に有意な群間差がなく、安定性の評価では固定性全顎補綴が有利だった。",
+  "scope": "無歯顎患者のインプラント支持固定性全顎補綴とインプラントオーバーデンチャー。",
+  "caution": "群間差なしは同等性の証明ではない。骨量・顎間関係・清掃能力、手術侵襲、修理や介護時の管理も評価する。",
+  "papers": [
+    {
+      "pmid": "37750530",
+      "title": "固定性全顎補綴とオーバーデンチャーの患者報告アウトカム",
+      "year": 2023,
+      "role": "第7回ITIの関連SR（既存必読集の関連情報。今回個別引用箇所は未再確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2023年：固定性全顎補綴とオーバーデンチャーの患者報告アウトカム（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37750530/"
+    }
+  ],
+  "term": "edentulous implant fixed complete denture overdenture patient reported outcomes",
+  "keywords": "無歯顎 固定性全顎補綴 オーバーデンチャー IOD PROMs",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文（全文未確認）"
+},
+{
+  "id": "cq38",
+  "category": "周術期管理",
+  "question": "頭頸部放射線治療歴がある患者にインプラント治療は可能か？",
+  "status": "リスク評価の研究",
+  "answer": "選択症例で可能な場合があるが、インプラント失敗と放射線性顎骨壊死（ORN）のリスクを専門施設で評価する。",
+  "why": "2021年SRは非照射患者の生存率97%（平均追跡37.7か月）、照射患者91.9%（39.8か月）と報告し、照射患者ではORNも生じた。",
+  "scope": "頭頸部がん治療後のインプラントを検討する患者。",
+  "caution": "照射線量・部位、骨移植、がんの予後、既存の顎骨壊死などが異なる。集団の生存率を個人の安全性に適用しない。放射線治療医・口腔外科専門施設と連携する。",
+  "papers": [
+    {
+      "pmid": "34401944",
+      "title": "頭頸部放射線治療後のインプラントと顎骨壊死",
+      "year": 2021,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2021年：頭頸部放射線治療後のインプラントと顎骨壊死（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34401944/"
+    }
+  ],
+  "term": "dental implants irradiated head neck cancer osteoradionecrosis survival",
+  "keywords": "放射線治療 頭頸部がん ORN 放射線性顎骨壊死",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文（全文未確認）"
+},
+{
+  "id": "cq39",
+  "category": "インプラント補綴",
+  "question": "上部構造のエマージェンスプロファイルは周囲炎と関係するか？",
+  "status": "リスク評価の研究",
+  "answer": "過豊隆などによって清掃性が損なわれないように補綴形態を検討する。角度だけで疾患を診断しない。",
+  "why": "2023年SRでは一部の研究でエマージェンスアングル30度超、凸型プロファイル等と周囲炎の関連が報告されたが、著者は補綴因子の影響を判断する根拠が不十分と結論した。",
+  "scope": "単独インプラント補綴の形態と周囲炎との関連。",
+  "caution": "30度は研究上の分類であり絶対的な安全域や治療基準ではない。埋入位置、粘膜形態、清掃性、歯周病既往などの交絡を考慮する。",
+  "papers": [
+    {
+      "pmid": "37642348",
+      "title": "単独インプラントの補綴因子と周囲炎",
+      "year": 2023,
+      "role": "主な根拠文献（指針との個別引用関係は未確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2023年：単独インプラントの補綴因子と周囲炎（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37642348/"
+    }
+  ],
+  "term": "implant emergence angle profile prosthetic factors peri implantitis",
+  "keywords": "エマージェンスプロファイル アングル 過豊隆 清掃性",
+  "checked": "2026-12-09",
+  "review": "公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq40",
+  "category": "インプラント周囲炎",
+  "question": "周囲炎外科治療時の化学的表面除染は標準的処置より有効か？",
+  "status": "診療ガイドラインの推奨",
+  "answer": "EFP S3 2023 R8.12は外科治療時の表面除染にクロルヘキシジンや光線力学療法を追加しないことを提案している。",
+  "why": "2023年SR（6 RCT）は標準的なデブライドメントを上回る利益を確立できず、全評価項目の確実性は非常に低かった。R8.12の推奨はGrade B（反対方向）、質：非常に低い。",
+  "scope": "インプラント周囲炎の外科的治療における補助的表面除染。",
+  "caution": "非外科的処置、全身抗菌薬、通常の感染管理の適応とは区別する。特定の除染法を全状況で禁止する意味ではない。薬剤の安全性・適応・国内の承認状況も確認する。",
+  "papers": [
+    {
+      "pmid": "36792071",
+      "title": "周囲炎外科治療時の化学的表面除染",
+      "year": 2023,
+      "role": "EFP S3 R8.12の支持文献（原文で確認）"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2023年：周囲炎外科治療時の化学的表面除染（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36792071/"
+    },
+    {
+      "label": "EFP S3原文 R8.12",
+      "url": "https://doi.org/10.1111/jcpe.13823"
+    }
+  ],
+  "term": "peri implantitis surgical treatment chemical surface decontamination chlorhexidine photodynamic",
+  "keywords": "表面除染 デブライドメント CHX PDT クロルヘキシジン 光線力学療法",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文・EFP S3原文R8.12（全文吟味未実施）"
+},
+{
+  "id": "cq41",
+  "category": "インプラント埋入",
+  "question": "インプラントが早期に脱落する原因は何か？",
+  "status": "リスク評価の研究",
+  "answer": "早期失敗は単一の原因では説明できない。初期固定、治癒中の微小動揺、創傷治癒、感染などを総合的に評価する。",
+  "why": "2026年のスコーピングレビューは報告された早期失敗の要因を整理し、初期固定・微小動揺・創閉鎖・感染管理の重要性を指摘した。",
+  "scope": "埋入後早期の失敗。失敗の定義は研究により異なる。",
+  "caution": "要因の整理は個々の原因の確定や因果関係の証明ではない。動揺がある場合は上部構造の緩みかインプラント体の動揺かを鑑別し、指導医と評価する。",
+  "papers": [
+    {
+      "pmid": "42414757",
+      "title": "早期インプラント失敗の原因分類",
+      "year": 2026,
+      "role": "早期失敗の原因を整理したスコーピングレビュー"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2026年：早期インプラント失敗の原因分類（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42414757/"
+    }
+  ],
+  "term": "early implant failure OR early implant loss OR osseointegration failure",
+  "keywords": "初期固定 骨結合 オッセオインテグレーション 脱落 微小動揺 感染",
+  "checked": "2026-12-09",
+  "review": "公開抄録の検索表示（全文未確認）"
+},
+{
+  "id": "cq42",
+  "category": "骨造成・GBR",
+  "question": "GBR後のメンブレン露出や膿瘍は骨造成の成績に影響するか？",
+  "status": "リスク評価の研究",
+  "answer": "垂直的GBRでは、メンブレン露出や膿瘍形成が生じた場合に骨増大量が少なくなる傾向が報告されている。",
+  "why": "2022年SR・メタ解析（31報）では、合併症のない治癒に対する骨増大量の平均値比は、排膿を伴わない膜露出で0.65（95% CI 0.47–0.91）、膜露出のない膿瘍形成で0.62（0.45–0.85）だった。",
+  "scope": "垂直的骨欠損に対するGBR。比較対象は合併症のない治癒。",
+  "caution": "平均値比であり失敗率ではない。膜の種類、感染の程度、時期を考慮する。露出や感染を認めた場合は術者と速やかに評価し、一律に膜除去・抗菌薬投与を決めない。",
+  "papers": [
+    {
+      "pmid": "35048503",
+      "title": "垂直的GBRの治癒合併症と骨増大量",
+      "year": 2022,
+      "role": "創傷治癒合併症と骨増大量のSR・メタ解析"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2022年：垂直的GBRの治癒合併症と骨増大量（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35048503/"
+    }
+  ],
+  "term": "guided bone regeneration AND (membrane exposure OR abscess OR wound healing)",
+  "keywords": "メンブレン 露出 創離開 感染 膿瘍 骨造成 垂直的GBR",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文（全文未吟味）"
+},
+{
+  "id": "cq43",
+  "category": "軟組織管理",
+  "question": "埋入部の粘膜の厚さは辺縁骨吸収に関係するか？",
+  "status": "研究上の結論は限定的",
+  "answer": "埋入時の軟組織厚は初期の辺縁骨レベル変化と関連する可能性がある。",
+  "why": "2023年SR・メタ解析は6研究・354本、追跡10–14か月で、軟組織厚2mm以上と2mm未満の群間に初期骨吸収の有意差を報告した。研究間の異質性は大きかった。",
+  "scope": "ヒトのRCT・比較臨床試験における埋入時の軟組織厚と短期骨改造。",
+  "caution": "粘膜厚と角化粘膜幅は別の指標。2mmは研究の分類値であり、全症例で移植を要する閾値ではない。長期生存や周囲炎予防への効果は別途検討する。",
+  "papers": [
+    {
+      "pmid": "36737243",
+      "title": "軟組織厚と辺縁骨レベル",
+      "year": 2023,
+      "role": "軟組織厚と初期骨吸収のSR・メタ解析"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2023年：軟組織厚と辺縁骨レベル（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36737243/"
+    }
+  ],
+  "term": "soft tissue thickness AND (marginal bone loss OR bone remodeling)",
+  "keywords": "粘膜厚 軟組織厚 フェノタイプ 辺縁骨吸収 2mm",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文（全文未吟味）"
+},
+{
+  "id": "cq44",
+  "category": "インプラント補綴",
+  "question": "アバットメントはチタンとジルコニアのどちらがよいか？",
+  "status": "研究上の結論は限定的",
+  "answer": "生物学的成績ではチタンとジルコニアの明確な優劣は確認されていない。強度・審美性・設計も考慮して選択する。",
+  "why": "2023年SRはRCTの12報を採用。辺縁骨レベルとプロービング深さについて1年・5年時点で明確な群間差を示せなかった。セラミック群のアバットメント破折や前装材のチッピングが技術的な問題として報告された。",
+  "scope": "少なくとも1年以上追跡した比較研究の経粘膜アバットメント。",
+  "caution": "上部構造の材料とは区別する。有意差がないことは同等性の証明ではなく、全製品・全設計に外挿できない。",
+  "papers": [
+    {
+      "pmid": "37750527",
+      "title": "アバットメント材料とインプラント周囲組織",
+      "year": 2023,
+      "role": "アバットメント材料のRCTを対象にしたSR"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2023年：アバットメント材料とインプラント周囲組織（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37750527/"
+    }
+  ],
+  "term": "abutment material AND (titanium OR zirconia)",
+  "keywords": "アバットメント チタン ジルコニア 破折 審美",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文（全文未吟味）"
+},
+{
+  "id": "cq45",
+  "category": "インプラント補綴",
+  "question": "下顎オーバーデンチャーのインプラント本数とアタッチメントはどう選ぶか？",
+  "status": "研究上の結論は限定的",
+  "answer": "周囲組織の健康だけで本数・アタッチメントの一律の優劣は決められない。患者の機能、清掃性、維持管理、費用などを考える。",
+  "why": "2022年ネットワークメタ解析（28研究・1166人）は、一部の組合せで辺縁骨吸収などの差を認めたが、多くの比較で明確な優劣は示されなかった。",
+  "scope": "下顎無歯顎のインプラント支持オーバーデンチャー。",
+  "caution": "ネットワークメタ解析には間接比較も含まれる。上顎や固定性補綴へ外挿せず、修理や着脱能力、骨量なども検討する。",
+  "papers": [
+    {
+      "pmid": "34588403",
+      "title": "下顎オーバーデンチャーのアタッチメントとインプラント本数",
+      "year": 2022,
+      "role": "アタッチメントと本数のネットワークメタ解析"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2022年：下顎オーバーデンチャーのアタッチメントとインプラント本数（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34588403/"
+    }
+  ],
+  "term": "mandibular overdenture AND (attachment OR implant number)",
+  "keywords": "オーバーデンチャー IOD ロケーター バー 磁性アタッチメント 下顎 無歯顎",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文（全文未吟味）"
+},
+{
+  "id": "cq46",
+  "category": "メインテナンス",
+  "question": "インプラントのセルフケアと専門的清掃は何を評価するか？",
+  "status": "研究上の結論は限定的",
+  "answer": "ブラッシングや歯間清掃の実行可能性を確認し、専門的ケアと組み合わせる。出血、プラーク、プロービング深さの推移を評価する。",
+  "why": "2024年SRはセルフケアと専門的清掃を通常の処置と比較したRCTを整理した。複数の方法が炎症指標を改善しうるが、単一の器具が全症例で最適とは断定できない。",
+  "scope": "機能しているインプラントの支持療法。",
+  "caution": "器具の選択は補綴形態・患者の手指機能・アクセス性・材料適合性に応じる。消毒薬の一律の長期使用を推奨するものではない。周囲炎の治療は別に評価する。",
+  "papers": [
+    {
+      "pmid": "39476119",
+      "title": "インプラント長期管理のセルフケアと専門的ケア",
+      "year": 2024,
+      "role": "セルフケアと専門的ケアのSR"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2024年：インプラント長期管理のセルフケアと専門的ケア（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39476119/"
+    },
+    {
+      "label": "EFP S3ガイドライン（関連資料）",
+      "url": "https://doi.org/10.1111/jcpe.13823"
+    }
+  ],
+  "term": "implant maintenance AND (home care OR professional care OR oral hygiene)",
+  "keywords": "セルフケア 歯間ブラシ フロス 清掃 ブラッシング プラーク BOP",
+  "checked": "2026-12-09",
+  "review": "公開抄録の検索表示（全文未確認）・PMC抄録の検索表示"
+},
+{
+  "id": "cq47",
+  "category": "メインテナンス",
+  "question": "固定性全顎インプラント補綴は定期的に取り外す必要があるか？",
+  "status": "研究結果に相違あり",
+  "answer": "一律に定期取り外しを行う根拠は確立していない。清掃不能、病変の評価、機械的合併症など、必要性に応じて検討する。",
+  "why": "2024年SRは年1回以上の取り外しを考慮するよう提案したが、採用11研究に低バイアスリスクの研究はなかった。一方、ACPの2023年声明は、装着したままで十分な清掃ができない場合などを除き、定期的な取り外しに否定的である。",
+  "scope": "固定性全顎インプラント補綴の支持療法。ACP声明は特にスクリュー固定性補綴を扱う。",
+  "caution": "SRの著者提案は確立された診療ガイドラインではない。着脱による機械的リスクと清掃・診断上の利益を比較する。可撤性補綴とは区別する。",
+  "papers": [
+    {
+      "pmid": "38501398",
+      "title": "全顎固定性補綴の取り外しと支持療法",
+      "year": 2024,
+      "role": "定期取り外しと支持療法に関するSR"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2024年：全顎固定性補綴の取り外しと支持療法（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38501398/"
+    },
+    {
+      "label": "ACP 2023公式声明",
+      "url": "https://www.prosthodontics.org/about-acp/position-statement-maintenance-of-full-arch-implant-restorations/"
+    }
+  ],
+  "term": "full arch implant prosthesis AND (removal OR maintenance)",
+  "keywords": "全顎固定性補綴 上部構造 取り外し オールオン4 メインテナンス ACP",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文（全文未吟味）・ACP公式声明の該当箇所"
+},
+{
+  "id": "cq48",
+  "category": "インプラント周囲炎",
+  "question": "周囲炎外科治療後の再発リスクは何を見て判断するか？",
+  "status": "リスク評価の研究",
+  "answer": "残存する深いポケットや低下した辺縁骨レベルは再発・進行リスクの指標になりうる。",
+  "why": "2020年前向き研究は73人・130本を術後1年と5年で評価し、57本（44%）に再発・進行を認めた。術後1年の残存PD 6mm以上は再発・進行と関連した（OR 7.4、95% CI 2.8–19.3）。",
+  "scope": "周囲炎外科治療後の患者。再発・進行は追加骨喪失、再手術、撤去・喪失を含む複合評価。",
+  "caution": "単一の観察研究であり一般のインプラント患者の再発率ではない。ORはリスク比ではない。PDだけで撤去を決定せず、炎症・骨レベル・清掃性などの推移を確認する。",
+  "papers": [
+    {
+      "pmid": "32870513",
+      "title": "周囲炎外科治療後の再発・進行リスク",
+      "year": 2020,
+      "role": "外科治療後の再発・進行を追跡した前向き研究"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2020年：周囲炎外科治療後の再発・進行リスク（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32870513/"
+    }
+  ],
+  "term": "peri implantitis AND (recurrence OR progression) AND surgery",
+  "keywords": "再発 残存ポケット PD プロービング 外科治療 骨吸収",
+  "checked": "2026-12-09",
+  "review": "PubMed抄録本文（全文未吟味）"
+},
+{
+  "id": "cq49",
+  "category": "インプラント周囲炎",
+  "question": "アクセスフラップと骨切除を伴う外科治療はどちらがよいか？",
+  "status": "研究上の結論は限定的",
+  "answer": "いずれも周囲炎の外科的治療選択肢となるが、骨切除の追加による明確な優越性は確立していない。",
+  "why": "2025年AAP/AOのSR・メタ解析では、12か月の平均PD減少量はアクセスフラップ1.27mm、骨切除群1.88mmで、群間差は有意でなかった（p=0.119）。両群の研究間異質性は大きかった。",
+  "scope": "非再建的外科治療を行う周囲炎患者。",
+  "caution": "PD減少量のみで成功や長期予後を判断しない。欠損形態、粘膜退縮、審美性、補綴と清掃性を含めて適応を判断する。",
+  "papers": [
+    {
+      "pmid": "40476897",
+      "title": "周囲炎の非再建外科治療：アクセスフラップと骨切除",
+      "year": 2025,
+      "role": "アクセスフラップと骨切除術のSR・メタ解析"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2025年：周囲炎の非再建外科治療：アクセスフラップと骨切除（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40476897/"
+    },
+    {
+      "label": "AO/AAP 2025コンセンサス",
+      "url": "https://doi.org/10.1002/JPER.25-0270"
+    }
+  ],
+  "term": "peri implantitis AND (access flap OR resective surgery OR osseous surgery)",
+  "keywords": "アクセスフラップ 骨切除 切除療法 非再建 外科治療",
+  "checked": "2026-12-09",
+  "review": "公開抄録の検索表示（全文未確認）・AO/AAPコンセンサス関連箇所"
+},
+{
+  "id": "cq50",
+  "category": "インプラント周囲炎",
+  "question": "インプラント周囲炎で撤去を検討するのはどのような場合か？",
+  "status": "国際コンセンサス",
+  "answer": "広範な骨喪失と不利な骨形態、再発する周囲炎、インプラント体の動揺などでは撤去も選択肢として検討する。",
+  "why": "2025年AO/AAPコンセンサスのFocused Question 5の臨床推奨では、これらの所見がある場合の撤去検討が述べられている。",
+  "scope": "主に外科的治療を検討する周囲炎患者。",
+  "caution": "これは撤去の一律の数値基準ではない。上部構造やスクリューの緩みと体の動揺を鑑別し、保存可能性、再建可能性、患者の希望、全身状態を専門家と評価する。",
+  "papers": [
+    {
+      "pmid": "40501397",
+      "title": "AO/AAP インプラント周囲疾患の予防と管理",
+      "year": 2025,
+      "role": "AO/AAPコンセンサス報告そのもの"
+    }
+  ],
+  "sources": [
+    {
+      "label": "2025年：AO/AAP インプラント周囲疾患の予防と管理（PubMed）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40501397/"
+    },
+    {
+      "label": "AO/AAP 2025 Focused Question 5",
+      "url": "https://doi.org/10.1002/JPER.25-0270"
+    }
+  ],
+  "term": "peri implantitis AND (implant removal OR explantation OR implant mobility)",
+  "keywords": "撤去 摘出 動揺 インプラント喪失 リカバリー 保存 再発",
+  "checked": "2026-12-09",
+  "review": "AO/AAP 2025公式コンセンサス本文の該当箇所（全文吟味未実施）"
+}
 ];
   const get=id=>document.getElementById(id);
   const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -2615,7 +3853,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dat
   function filter(){const tokens=norm(get('cq-search').value).trim().split(/\s+/).filter(Boolean),cat=get('cq-topic').value,kind=get('cq-kind').value;return catalog.filter(r=>(cat==='all'||cat===r.category)&&(kind==='all'||kind===r.status)&&tokens.every(t=>norm(JSON.stringify(r)).includes(t)));}
   const expanded=new Set();
   function render(){const root=get('cq-results'),rows=filter();root.replaceChildren();get('cq-status').textContent=`${rows.length}問表示 / 登録 ${catalog.length}問（手動選定）`;if(!rows.length){root.append(make('p','該当する疑問はありません。検索語や絞り込みを変更してください。','muted'));return;}
-    for(const r of rows){const a=make('article',undefined,'library-card cq-card');a.dataset.cqId=r.id;const top=make('div',undefined,'line');top.append(make('span',r.status,'tag'),make('small',r.category));a.append(top,make('h3',r.question),field('根拠から読み取れること',r.answer,'cq-answer'));const d=make('details');d.open=expanded.has(r.id);d.ontoggle=()=>{if(d.open)expanded.add(r.id);else expanded.delete(r.id);};d.append(make('summary','根拠・適用条件・注意点・原文を表示'),field('根拠と解釈',r.why),field('適用範囲',r.scope),field('注意点',r.caution,'lib-revision'));d.append(make('h4','公式資料・根拠の確認先'));const ls=make('div',undefined,'lib-links');for(const s of r.sources)ls.append(link(s.label,s.url));d.append(ls,make('h4','必読論文集との関連'));for(const p of r.papers){const item=make('div',undefined,'cq-paper');item.append(make('p',p.title+'（'+p.year+'年）'),make('p',p.role,'lib-meta'));const buttons=make('div',undefined,'line');const b=make('button','必読論文集で開く');b.type='button';b.onclick=()=>openEssential(p.pmid);buttons.append(b,link('PubMed','https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/'));item.append(buttons);d.append(item);}const q='(dental implant[Title/Abstract] OR dental implants[Title/Abstract] OR peri-implant[Title/Abstract]) AND ('+r.term+')';d.append(make('p','最新研究も調べる（結論の更新は自動ではありません）','muted'),link('PubMedで関連文献を検索（新着順）','https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q)+'&sort=date'),make('p','確認日：'+r.checked+' / 公開抄録・公式資料の該当箇所または検索表示を確認。全論文の全文吟味・正式なGRADE評価は未実施。','lib-meta'));a.append(d);root.append(a);}
+    for(const r of rows){const a=make('article',undefined,'library-card cq-card');a.dataset.cqId=r.id;const top=make('div',undefined,'line');top.append(make('span',r.status,'tag'),make('small',r.category));a.append(top,make('h3',r.question),field('根拠から読み取れること',r.answer,'cq-answer'));const d=make('details');d.open=expanded.has(r.id);d.ontoggle=()=>{if(d.open)expanded.add(r.id);else expanded.delete(r.id);};d.append(make('summary','根拠・適用条件・注意点・原文を表示'),field('根拠と解釈',r.why),field('適用範囲',r.scope),field('注意点',r.caution,'lib-revision'));d.append(make('h4','公式資料・根拠の確認先'));const ls=make('div',undefined,'lib-links');for(const s of r.sources)ls.append(link(s.label,s.url));d.append(ls,make('h4','必読論文集との関連'));for(const p of r.papers){const item=make('div',undefined,'cq-paper');item.append(make('p',p.title+'（'+p.year+'年）'),make('p',p.role,'lib-meta'));const buttons=make('div',undefined,'line');const b=make('button','必読論文集で開く');b.type='button';b.onclick=()=>openEssential(p.pmid);buttons.append(b,link('PubMed','https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/'));item.append(buttons);d.append(item);}const q='(dental implant[Title/Abstract] OR dental implants[Title/Abstract] OR peri-implant[Title/Abstract]) AND ('+r.term+')';d.append(make('p','最新研究も調べる（結論の更新は自動ではありません）','muted'),link('PubMedで関連文献を検索（新着順）','https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q)+'&sort=date'),make('p','確認日：'+r.checked+' / '+(r.review||'公開抄録・公式資料の該当箇所または検索表示を確認')+'。全論文の全文吟味・独自の正式なGRADE評価は未実施。','lib-meta'));a.append(d);root.append(a);}
   }
   const modes=['papers','library','essential'];
   for(const m of modes){const b=get('mode-'+m),prev=b.onclick;b.onclick=function(e){get('cq-view').hidden=true;const c=get('mode-cq');c.classList.remove('active');c.setAttribute('aria-pressed','false');prev?.call(this,e);};}

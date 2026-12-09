@@ -1,4 +1,5 @@
-# Sei Implant Review Ver 1.3
+# Sei Implant Review Ver 1.3.4
+
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
 ## GitHub Pages
@@ -306,3 +307,203 @@
 - EFP S3原文・R7.1／R8.9: https://doi.org/10.1111/jcpe.13823
 - PMID 37143407 (非外科治療の補助療法・関連レビュー（R7.9等）): https://pubmed.ncbi.nlm.nih.gov/37143407/
 - PMID 36635029 (骨再建の支持文献（R8.9等）): https://pubmed.ncbi.nlm.nih.gov/36635029/
+
+## Ver 1.3.1 臨床疑問20問（2026-12-08）
+- 既存10問・必読論文100本・公式資料10件を維持し、CQ11–20を追加。新規API・課金なし。
+- 新規カードは確認範囲を個別表示。主に公開抄録の検索表示を確認し、CQ17の2024年RCTは抄録本文を確認。全論文の全文吟味・撤回の網羅確認・国内指針の再評価・専門家監修は未実施。CQ14の推奨は原著著者の評価で、独自GRADEではない。
+- 薬剤関連は一律の休薬指示を行わない。研究結果と推奨を区別。
+
+### CQ11 インプラントは10年後もどのくらい残っているのか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2019年：インプラントの10年生存率（PubMed）: https://pubmed.ncbi.nlm.nih.gov/30904559/
+- 2021年：約1万本のインプラントの最長22年追跡（PubMed）: https://pubmed.ncbi.nlm.nih.gov/33768695/
+
+### CQ12 喫煙はインプラントの早期失敗に関係するか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2024年：喫煙と早期インプラント失敗（PubMed）: https://pubmed.ncbi.nlm.nih.gov/39393606/
+
+### CQ13 高齢であることだけでインプラント治療の禁忌になるか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2017年：高齢者のインプラント治療成績（PubMed）: https://pubmed.ncbi.nlm.nih.gov/27273468/
+
+### CQ14 骨吸収抑制薬を使用している患者はインプラント治療を受けられるか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2025年：骨粗鬆症の骨吸収抑制薬とインプラント（PubMed）: https://pubmed.ncbi.nlm.nih.gov/40335186/
+
+### CQ15 サージカルガイドを使えば計画通りの位置に埋入できるか？
+- 確認範囲：PubMed公開抄録・ITI公式資料の検索表示（全文未確認）
+- 2018年：静的ガイド手術の精度（PubMed）: https://pubmed.ncbi.nlm.nih.gov/30328191/
+- ITI公式コンセンサス：静的ガイド手術の精度: https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/accuracy-of-static-computer-aided-implant-surgery/1820
+
+### CQ16 垂直的骨造成は骨が多く増える術式ほどよいのか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2019年：垂直的歯槽堤増大術の有効性（PubMed）: https://pubmed.ncbi.nlm.nih.gov/30667522/
+- 2023年：垂直的骨欠損に対する術式比較（PubMed）: https://pubmed.ncbi.nlm.nih.gov/37495541/
+
+### CQ17 上顎臼歯部の骨高が不足すると必ずサイナスリフトが必要か？
+- 確認範囲：2024年RCTのPubMed抄録本文・2022年SRの検索表示（全文未確認）
+- 2024年：ショートインプラントと上顎洞底挙上併用の10年比較（PubMed）: https://pubmed.ncbi.nlm.nih.gov/38296249/
+- 2022年：ショートインプラントと洞底挙上併用の5年比較（PubMed）: https://pubmed.ncbi.nlm.nih.gov/35806845/
+
+### CQ18 スクリュー固定式とセメント固定式はどちらがよいか？
+- 確認範囲：PubMed公開抄録・ITI公式資料の検索表示（全文未確認）
+- 2012年：セメント固定式とスクリュー固定式の比較（PubMed）: https://pubmed.ncbi.nlm.nih.gov/23062142/
+- ITI公式コンセンサス：固定性補綴の固定方式: https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/clinical-performance-of-screw-versus-cement-retained-implant-supported-fixed-reconstructions/1306?recFrom=10801&recFromId=1316
+
+### CQ19 インプラント手術後の疼痛はどのように管理するか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2021年：インプラント手術後の疼痛管理（PubMed）: https://pubmed.ncbi.nlm.nih.gov/33839939/
+
+### CQ20 抗凝固薬・抗血小板薬を服用中の患者は一律に休薬すべきか？
+- 確認範囲：PubMed公開抄録・公開全文ページの検索表示（全文吟味未実施）
+- 2023年：抗凝固薬・抗血小板薬と埋入手術時の出血（PubMed）: https://pubmed.ncbi.nlm.nih.gov/35763663/
+- 2025年：抗血栓療法中のインプラント埋入後出血（PubMed）: https://pubmed.ncbi.nlm.nih.gov/41503325/
+- 2025年SR公開全文ページ: https://pmc.ncbi.nlm.nih.gov/articles/PMC12772935/
+
+## Ver 1.3.2 臨床疑問30問（2026-12-09）
+
+既存20問・必読論文100本・公式資料10件を維持。CQ21–30を追加。新規API・課金なし。既存100本から11本を紐づけ、補足3文献は外部リンクのみ。個別の指針引用関係は確認できたものに限って明記。抄録本文を確認したのはCQ21・26、CQ29はEFP推奨の該当箇所を確認。それ以外は公開抄録の検索表示を使用。全文吟味・網羅的な最新文献探索・撤回確認・専門家監修は未実施。
+
+### CQ21 水平的骨造成ではGBRとリッジスプリットのどちらを選ぶべきか？
+- 確認範囲：PubMed抄録本文（全文未確認）
+- 2024年：水平的骨造成の術式比較（PubMed）: https://pubmed.ncbi.nlm.nih.gov/39161939/
+
+### CQ22 抜歯窩保存（ARP）は行う意味があるのか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2024年：抜歯窩保存と早期埋入の比較（PubMed）: https://pubmed.ncbi.nlm.nih.gov/38850092/
+- 関連RCT二次解析（PubMed・必読集未登録）: https://pubmed.ncbi.nlm.nih.gov/38105498/
+
+### CQ23 結合組織移植などの軟組織増大は何のために行うのか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2018年：軟組織増大処置とインプラント周囲の健康（PubMed）: https://pubmed.ncbi.nlm.nih.gov/29498129/
+
+### CQ24 骨頂レベルと骨頂下埋入はどちらがよいのか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2022年：歯槽骨頂レベルと骨頂下埋入の比較（PubMed）: https://pubmed.ncbi.nlm.nih.gov/33358610/
+- 2023年分割口腔RCT（必読集未登録）: https://pubmed.ncbi.nlm.nih.gov/37259774/
+
+### CQ25 下顎臼歯部の埋入で下歯槽神経損傷を避けるために何を確認するか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2025年：インプラント埋入と下歯槽神経損傷（PubMed）: https://pubmed.ncbi.nlm.nih.gov/40192114/
+- 2018年：術前CBCTの線形計測精度（PubMed）: https://pubmed.ncbi.nlm.nih.gov/30328204/
+
+### CQ26 経歯槽頂法と側方アプローチはどう選び分けるのか？
+- 確認範囲：PubMed抄録本文（全文未確認）
+- 2023年：経歯槽頂法と側方アプローチの比較（PubMed）: https://pubmed.ncbi.nlm.nih.gov/37548090/
+
+### CQ27 プラットフォームスイッチングにはどんな意味があるのか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2021年：プラットフォームスイッチングの3年以上の成績（PubMed）: https://pubmed.ncbi.nlm.nih.gov/34698714/
+
+### CQ28 単独インプラントの補綴物が残っていれば成功と言えるか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2012年：インプラント支持単冠の生存率と合併症（PubMed）: https://pubmed.ncbi.nlm.nih.gov/23062124/
+
+### CQ29 インプラント周囲炎の治療後も支持療法は必要か？
+- 確認範囲：EFP S3原文R5.11・R5.12該当箇所とPubMed公開抄録の検索表示（全文吟味未実施）
+- 2023年：インプラント周囲炎治療後の再発・進行予防のための支持療法（PubMed）: https://pubmed.ncbi.nlm.nih.gov/37339881/
+- EFP S3原文 R5.11–5.12: https://doi.org/10.1111/jcpe.13823
+
+### CQ30 感染のある抜歯窩にも即時埋入してよいのか？
+- 確認範囲：PubMed公開抄録の検索表示（全文未確認）
+- 2019年：感染部位と非感染部位への即時埋入（PubMed）: https://pubmed.ncbi.nlm.nih.gov/31232386/
+- 2026年スコーピングレビュー（必読集未登録）: https://pubmed.ncbi.nlm.nih.gov/42367104/
+
+## Ver 1.3.3 臨床疑問40問（2026-12-09）
+
+既存30問・必読論文100本・公式資料10件を維持。CQ31–40追加。既存100本から10本を紐づけ、補足文献3本を外部リンクで追加。新規API・課金なし。CQ32・33・35・37・38・40は主文献のPubMed抄録本文を確認し、CQ33・40はEFP S3原文の該当推奨も確認。他は公開抄録等の検索表示を確認。全論文の全文吟味、網羅的な最新文献探索・撤回確認・専門家監修は未実施。
+
+### CQ31 インプラント埋入後の辺縁骨吸収はどこまで正常なのか？
+- 確認範囲：公開抄録の検索表示（全文未確認）
+- 2018年：インプラント周囲疾患の国際分類（PubMed）: https://pubmed.ncbi.nlm.nih.gov/29926955/
+- 2018年診断定義の詳細（必読集未登録）: https://pubmed.ncbi.nlm.nih.gov/29926496/
+
+### CQ32 上顎洞粘膜が穿孔するとインプラントの治療成績に影響するか？
+- 確認範囲：2022年PubMed抄録本文・2024年公開抄録の検索表示（全文未確認）
+- 2022年：上顎洞底挙上の合併症と管理（PubMed）: https://pubmed.ncbi.nlm.nih.gov/35737681/
+- 2024年穿孔修復後の生存率メタ解析（必読集未登録）: https://pubmed.ncbi.nlm.nih.gov/38999315/
+
+### CQ33 インプラント周囲炎に対する骨再建療法は有効なのか？
+- 確認範囲：PubMed抄録本文・EFP S3原文R8.8–R8.9（全文吟味未実施）
+- 2023年：周囲炎に対する骨再建療法（PubMed）: https://pubmed.ncbi.nlm.nih.gov/36635029/
+- EFP S3原文 R8.8–R8.9: https://doi.org/10.1111/jcpe.13823
+
+### CQ34 ジルコニアとメタルセラミックのインプラント単冠はどちらがよいか？
+- 確認範囲：PubMed公開抄録・ITI公式コンセンサスの検索表示（全文未確認）
+- 2018年：ジルコニア系とメタルセラミックのインプラント支持単冠（PubMed）: https://pubmed.ncbi.nlm.nih.gov/30328190/
+- ITI 2018公式コンセンサス: https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/survival-and-complication-rates-of-zirconia-ceramic-and-metal-ceramic-single-implant-supported-crowns/1804?recFrom=10801&recFromId=1803
+
+### CQ35 天然歯の保存と抜歯後のインプラント治療はどう選択するか？
+- 確認範囲：PubMed抄録本文（全文未確認）
+- 2026年：天然歯の歯内療法による保存とインプラント補綴の比較（PubMed）: https://pubmed.ncbi.nlm.nih.gov/43002373/
+
+### CQ36 上顎洞底挙上では必ず骨補填材を使用する必要があるか？
+- 確認範囲：公開抄録の検索表示（全文未確認）
+- 2025年：上顎洞底挙上における骨補填の有無（PubMed）: https://pubmed.ncbi.nlm.nih.gov/39859086/
+- 2024年RCTメタ解析（必読集未登録）: https://pubmed.ncbi.nlm.nih.gov/38757030/
+
+### CQ37 無歯顎では固定性全顎補綴とオーバーデンチャーのどちらがよいか？
+- 確認範囲：PubMed抄録本文（全文未確認）
+- 2023年：固定性全顎補綴とオーバーデンチャーの患者報告アウトカム（PubMed）: https://pubmed.ncbi.nlm.nih.gov/37750530/
+
+### CQ38 頭頸部放射線治療歴がある患者にインプラント治療は可能か？
+- 確認範囲：PubMed抄録本文（全文未確認）
+- 2021年：頭頸部放射線治療後のインプラントと顎骨壊死（PubMed）: https://pubmed.ncbi.nlm.nih.gov/34401944/
+
+### CQ39 上部構造のエマージェンスプロファイルは周囲炎と関係するか？
+- 確認範囲：公開抄録の検索表示（全文未確認）
+- 2023年：単独インプラントの補綴因子と周囲炎（PubMed）: https://pubmed.ncbi.nlm.nih.gov/37642348/
+
+### CQ40 周囲炎外科治療時の化学的表面除染は標準的処置より有効か？
+- 確認範囲：PubMed抄録本文・EFP S3原文R8.12（全文吟味未実施）
+- 2023年：周囲炎外科治療時の化学的表面除染（PubMed）: https://pubmed.ncbi.nlm.nih.gov/36792071/
+- EFP S3原文 R8.12: https://doi.org/10.1111/jcpe.13823
+
+
+## Ver 1.3.4 臨床疑問50問（2026-12-09）
+
+CQ41–50追加。旧40問・必読論文100本・公式資料10件を変更せず維持。新規API・課金なし。CQ42–45・47–48はPubMed抄録本文、CQ47はACP公式声明、CQ50はAO/AAP公式コンセンサスの該当箇所を確認。他は公開抄録等の検索表示を中心に確認。既存40問はID・必須項目・PMID参照整合性を点検（全原文の再照合、全文吟味、撤回確認、専門家監修ではない）。症例検索モードは未実装。
+
+### CQ41 インプラントが早期に脱落する原因は何か？
+- 確認範囲：公開抄録の検索表示（全文未確認）
+- 2026年：早期インプラント失敗の原因分類（PubMed）: https://pubmed.ncbi.nlm.nih.gov/42414757/
+
+### CQ42 GBR後のメンブレン露出や膿瘍は骨造成の成績に影響するか？
+- 確認範囲：PubMed抄録本文（全文未吟味）
+- 2022年：垂直的GBRの治癒合併症と骨増大量（PubMed）: https://pubmed.ncbi.nlm.nih.gov/35048503/
+
+### CQ43 埋入部の粘膜の厚さは辺縁骨吸収に関係するか？
+- 確認範囲：PubMed抄録本文（全文未吟味）
+- 2023年：軟組織厚と辺縁骨レベル（PubMed）: https://pubmed.ncbi.nlm.nih.gov/36737243/
+
+### CQ44 アバットメントはチタンとジルコニアのどちらがよいか？
+- 確認範囲：PubMed抄録本文（全文未吟味）
+- 2023年：アバットメント材料とインプラント周囲組織（PubMed）: https://pubmed.ncbi.nlm.nih.gov/37750527/
+
+### CQ45 下顎オーバーデンチャーのインプラント本数とアタッチメントはどう選ぶか？
+- 確認範囲：PubMed抄録本文（全文未吟味）
+- 2022年：下顎オーバーデンチャーのアタッチメントとインプラント本数（PubMed）: https://pubmed.ncbi.nlm.nih.gov/34588403/
+
+### CQ46 インプラントのセルフケアと専門的清掃は何を評価するか？
+- 確認範囲：公開抄録の検索表示（全文未確認）・PMC抄録の検索表示
+- 2024年：インプラント長期管理のセルフケアと専門的ケア（PubMed）: https://pubmed.ncbi.nlm.nih.gov/39476119/
+- EFP S3ガイドライン（関連資料）: https://doi.org/10.1111/jcpe.13823
+
+### CQ47 固定性全顎インプラント補綴は定期的に取り外す必要があるか？
+- 確認範囲：PubMed抄録本文（全文未吟味）・ACP公式声明の該当箇所
+- 2024年：全顎固定性補綴の取り外しと支持療法（PubMed）: https://pubmed.ncbi.nlm.nih.gov/38501398/
+- ACP 2023公式声明: https://www.prosthodontics.org/about-acp/position-statement-maintenance-of-full-arch-implant-restorations/
+
+### CQ48 周囲炎外科治療後の再発リスクは何を見て判断するか？
+- 確認範囲：PubMed抄録本文（全文未吟味）
+- 2020年：周囲炎外科治療後の再発・進行リスク（PubMed）: https://pubmed.ncbi.nlm.nih.gov/32870513/
+
+### CQ49 アクセスフラップと骨切除を伴う外科治療はどちらがよいか？
+- 確認範囲：公開抄録の検索表示（全文未確認）・AO/AAPコンセンサス関連箇所
+- 2025年：周囲炎の非再建外科治療：アクセスフラップと骨切除（PubMed）: https://pubmed.ncbi.nlm.nih.gov/40476897/
+- AO/AAP 2025コンセンサス: https://doi.org/10.1002/JPER.25-0270
+
+### CQ50 インプラント周囲炎で撤去を検討するのはどのような場合か？
+- 確認範囲：AO/AAP 2025公式コンセンサス本文の該当箇所（全文吟味未実施）
+- 2025年：AO/AAP インプラント周囲疾患の予防と管理（PubMed）: https://pubmed.ncbi.nlm.nih.gov/40501397/
+- AO/AAP 2025 Focused Question 5: https://doi.org/10.1002/JPER.25-0270
