@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.4.2.1
+# Sei Implant Review Ver 1.4.3
 
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
@@ -546,3 +546,31 @@ CQ41–50追加。旧40問・必読論文100本・公式資料10件を変更せ�
 - 公式APIの利用条件: https://www.jstage.jst.go.jp/static/pages/JstageServices/TAB3/-char/ja
 - ライブ通信、実機Safari、公式サイトで複合式を受け取った後の検索実行は未検証。公式画面への遷移と検索式生成を模擬環境で確認する。
 - 海外症例検索、全文・図表機能、必読論文100本、臨床疑問50問、ガイドライン10件は変更しない。
+
+
+## Ver 1.4.3 初心者向け厳選症例集（2026-12-11）
+- 症例検索内の第3タブとして手動選定20文献を追加。8分野、基本／応用、確認範囲、PMCID・日英検索。
+- PMC本文の一部を直接取得・確認できた6文献と、本文・図関連記述の検索表示を確認した14文献を区別。画像そのものの目視確認・全文精読・撤回の網羅確認は未実施。画像・全文・図説明の転載はしない。
+- 学習ポイントは原著を読むための問いであり、症例記載が全項目確認済みという意味ではない。優先度は学習順のみ。特殊術式を推奨しない。
+- 既存のJ-STAGE公式検索優先修正、海外検索、既存資料・必読論文・CQを維持。新規API通信・依存ライブラリなし。
+- 文献の出典（PMC公開全文ページ、書誌の確認は原著で）：
+  - PMC11707788: Dental implant in esthetic zone: A case report — https://pmc.ncbi.nlm.nih.gov/articles/PMC11707788/ (本文一部直接確認)
+  - PMC3654637: Early Loading of Single-Piece Implant for Partially Edentulous Posterior Arch: A Prospective One-Year Case Report — https://pmc.ncbi.nlm.nih.gov/articles/PMC3654637/ (検索表示の抜粋)
+  - PMC11702415: Management of Single Tooth Replacement in the Esthetic Region Using Immediate Implant Placement: A Case Report — https://pmc.ncbi.nlm.nih.gov/articles/PMC11702415/ (検索表示の抜粋)
+  - PMC12610018: Immediate Implant Placement and Provisionalization Without Guided Bone Regeneration or Connective Tissue Grafting: A Case Report — https://pmc.ncbi.nlm.nih.gov/articles/PMC12610018/ (検索表示の抜粋)
+  - PMC4672858: Immediate Implant Placement in Anterior Aesthetic Region and Assessment using Cone-Beam Computed Tomography Scan Technology — https://pmc.ncbi.nlm.nih.gov/articles/PMC4672858/ (検索表示の抜粋)
+  - PMC13118153: Digitally milled multifunctional guide for immediate anterior implant placement and provisionalization — https://pmc.ncbi.nlm.nih.gov/articles/PMC13118153/ (本文一部直接確認)
+  - PMC12522830: Immediate implant placement for single failed maxillary anterior teeth after trauma: a case-series study — https://pmc.ncbi.nlm.nih.gov/articles/PMC12522830/ (本文一部直接確認)
+  - PMC10973403: Dental implant placement with simultaneous localized ridge augmentation using L-shaped titanium mesh in the esthetic zone: a case report — https://pmc.ncbi.nlm.nih.gov/articles/PMC10973403/ (検索表示の抜粋)
+  - PMC6031760: Guided bone regeneration using K-incision technique — https://pmc.ncbi.nlm.nih.gov/articles/PMC6031760/ (検索表示の抜粋)
+  - PMC13547594: Posterior Maxillary Implant Rehabilitation Using Staged Ridge Preservation and Soft‐Tissue Augmentation: A 2‐Year Case Report — https://pmc.ncbi.nlm.nih.gov/articles/PMC13547594/ (検索表示の抜粋)
+  - PMC13291792: Tooth Implantation Following Socket Preservation Using Diode Laser Treatment Combined With “Hood” Closure Technique: A Case Report — https://pmc.ncbi.nlm.nih.gov/articles/PMC13291792/ (検索表示の抜粋)
+  - PMC5748318: Sinus Floor Elevation with Modified Crestal Approach and Single Loaded Short Implants: A Case Report with 4 Years of Follow-Up — https://pmc.ncbi.nlm.nih.gov/articles/PMC5748318/ (検索表示の抜粋)
+  - PMC13354355: A two-stage lateral sinus lift with Alb-PRF gel: enhancing bone regeneration – a case report — https://pmc.ncbi.nlm.nih.gov/articles/PMC13354355/ (検索表示の抜粋)
+  - PMC12736698: An inverted partially epithelialized connective tissue graft around dental implants: A report of three cases — https://pmc.ncbi.nlm.nih.gov/articles/PMC12736698/ (検索表示の抜粋)
+  - PMC11364582: A novel implant placement technique using a three‐dimensionally printed duplicate denture for implant‐supported overdenture in patients with severe residual ridge resorption: A case report — https://pmc.ncbi.nlm.nih.gov/articles/PMC11364582/ (本文一部直接確認)
+  - PMC5159894: Full digital workflow for implant-prosthetic rehabilitations: a case report — https://pmc.ncbi.nlm.nih.gov/articles/PMC5159894/ (本文一部直接確認)
+  - PMC8998896: An Integrated Fully Digital Prosthetic Workflow for the Immediate Full-Arch Restoration of Edentulous Patients—A Case Report — https://pmc.ncbi.nlm.nih.gov/articles/PMC8998896/ (検索表示の抜粋)
+  - PMC12721729: Full‐Arch Implant Rehabilitation Integrating Mandibular Movement Records Using Complete Digital Workflows: A Case Report — https://pmc.ncbi.nlm.nih.gov/articles/PMC12721729/ (本文一部直接確認)
+  - PMC9233610: Full Digital Workflow in the Esthetic Dental Restoration — https://pmc.ncbi.nlm.nih.gov/articles/PMC9233610/ (検索表示の抜粋)
+  - PMC12049668: Dental Implant Treatment With Guided Bone Regeneration in a Patient With Active Crohn’s Disease Under Long-Term Immunosuppressive and Anti-inflammatory Therapy — https://pmc.ncbi.nlm.nih.gov/articles/PMC12049668/ (検索表示の抜粋)

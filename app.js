@@ -4014,3 +4014,281 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dat
  $('jp-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('jp-query').textContent);$('jp-copy-status').textContent='コピーしました。';}catch{$('jp-copy-status').textContent='コピーできない場合は検索式を長押しして選択・コピーしてください。';}};
  preview();buttons();
 })();
+
+
+// Ver 1.4.3: curated cases, static metadata; no additional API or image copying.
+(()=>{
+ const cases=[
+  {
+    "id": "PMC11707788",
+    "ja": "治癒した上顎中切歯欠損への単独インプラント",
+    "title": "Dental implant in esthetic zone: A case report",
+    "category": "単独歯欠損・審美",
+    "level": "基本",
+    "type": "症例報告",
+    "direct": true,
+    "observed": "外傷後に欠損した上顎中切歯をインプラント単冠で補綴。3か月時の臨床・X線評価が記載されている。",
+    "figure": "図3・4：最終補綴、口腔内写真、デンタルX線。",
+    "learn": "欠損部の骨・粘膜の状態をどう評価し、補綴形態と清掃性をどう確認したか。",
+    "limit": "3か月の経過は長期予後を示さない。"
+  },
+  {
+    "id": "PMC3654637",
+    "ja": "臼歯部の治癒骨への埋入と早期荷重",
+    "title": "Early Loading of Single-Piece Implant for Partially Edentulous Posterior Arch: A Prospective One-Year Case Report",
+    "category": "単独歯欠損・審美",
+    "level": "基本",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "治癒骨に埋入した一体型インプラントの早期荷重を扱う。",
+    "figure": "図6：埋入時の初期固定評価に関する記載。",
+    "learn": "埋入時期と荷重時期を分け、初期固定や咬合の評価、1年時の経過を確認する。",
+    "limit": "一体型の古い報告であり現行システムに一般化しない。"
+  },
+  {
+    "id": "PMC11702415",
+    "ja": "上顎前歯の即時埋入と結合組織移植",
+    "title": "Management of Single Tooth Replacement in the Esthetic Region Using Immediate Implant Placement: A Case Report",
+    "category": "即時埋入・荷重",
+    "level": "基本",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "前歯部即時埋入後、二次手術時に口蓋由来の結合組織を移植している。",
+    "figure": "図4：二次手術時の結合組織移植。",
+    "learn": "抜歯前評価、埋入位置、軟組織移植の目的、最終補綴の経過を確認する。",
+    "limit": "移植の必要性を全症例で証明するものではない。"
+  },
+  {
+    "id": "PMC12610018",
+    "ja": "GBR・CTGを併用しない前歯部即時埋入",
+    "title": "Immediate Implant Placement and Provisionalization Without Guided Bone Regeneration or Connective Tissue Grafting: A Case Report",
+    "category": "即時埋入・荷重",
+    "level": "基本",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "歯根破折の上顎中切歯を抜歯し、即時埋入と暫間補綴を行った報告。",
+    "figure": "図4：術前のCBCT計画・ガイド設計。",
+    "learn": "骨壁、初期固定、粘膜形態を確認し、なぜ追加造成を行わなかったのかを原著で読む。",
+    "limit": "GBR・CTG不要という一般的結論は出せない。"
+  },
+  {
+    "id": "PMC4672858",
+    "ja": "前歯部即時埋入のCBCT評価",
+    "title": "Immediate Implant Placement in Anterior Aesthetic Region and Assessment using Cone-Beam Computed Tomography Scan Technology",
+    "category": "診断・治療計画",
+    "level": "基本",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "上顎前歯破折例の即時埋入にCBCTを活用した報告。",
+    "figure": "図1：初診時の歯の状態に関する記載。",
+    "learn": "唇側骨壁や歯根の位置、埋入方向の評価を確認する。",
+    "limit": "画像診断の精度や適応を単一症例で決めない。"
+  },
+  {
+    "id": "PMC13118153",
+    "ja": "即時埋入・暫間補綴の多機能ガイド",
+    "title": "Digitally milled multifunctional guide for immediate anterior implant placement and provisionalization",
+    "category": "診断・治療計画",
+    "level": "応用",
+    "type": "症例報告",
+    "direct": true,
+    "observed": "CBCTと口腔内スキャンを統合し、補綴主導の埋入計画と一体型ガイドを作製した。",
+    "figure": "図1–3：CBCT、データ統合、ガイド設計・作製。",
+    "learn": "ガイドの適合、骨壁の評価、暫間補綴との位置関係、実際の経過を読む。",
+    "limit": "新しい技術の実例であり従来法との比較研究ではない。"
+  },
+  {
+    "id": "PMC12522830",
+    "ja": "外傷後の単独前歯即時埋入の症例集積",
+    "title": "Immediate implant placement for single failed maxillary anterior teeth after trauma: a case-series study",
+    "category": "即時埋入・荷重",
+    "level": "応用",
+    "type": "症例集積",
+    "direct": true,
+    "observed": "外傷後の32人を後ろ向きに評価。最終補綴1年後の骨レベル・審美評価を報告。",
+    "figure": "図1：術前・術後CBCT、埋入時、暫間冠、1年後の代表症例。",
+    "learn": "選択基準、PES/WES、患者満足度と生存率の違いを確認する。",
+    "limit": "対照群のない後ろ向き研究。選択された外傷症例の結果。"
+  },
+  {
+    "id": "PMC10973403",
+    "ja": "L型チタンメッシュによる同時GBR",
+    "title": "Dental implant placement with simultaneous localized ridge augmentation using L-shaped titanium mesh in the esthetic zone: a case report",
+    "category": "骨造成・GBR",
+    "level": "応用",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "審美領域で埋入と局所骨造成を同時に行い、L型チタンメッシュを使用した報告。",
+    "figure": "図1以降：原著で骨欠損・メッシュの図を確認。",
+    "learn": "欠損形態、スペース保持、創閉鎖、術後評価を読む。",
+    "limit": "特定のメッシュの優越性は示さない。"
+  },
+  {
+    "id": "PMC6031760",
+    "ja": "K-incisionとスクリューを用いたGBR",
+    "title": "Guided bone regeneration using K-incision technique",
+    "category": "骨造成・GBR",
+    "level": "応用",
+    "type": "症例報告・技術報告",
+    "direct": false,
+    "observed": "骨造成時の切開法とスクリューによるスペース保持を扱う。",
+    "figure": "図4：垂直的骨欠損、骨造成計画、後日の埋入に関する記載。",
+    "learn": "軟組織の閉鎖、造成と埋入を分ける理由、創傷治癒の評価を読む。",
+    "limit": "特殊切開法を標準術式とみなさない。"
+  },
+  {
+    "id": "PMC13547594",
+    "ja": "上顎臼歯部の抜歯窩保存・軟組織増大・2年経過",
+    "title": "Posterior Maxillary Implant Rehabilitation Using Staged Ridge Preservation and Soft‐Tissue Augmentation: A 2‐Year Case Report",
+    "category": "骨造成・GBR",
+    "level": "応用",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "抜歯窩保存、経歯槽頂洞底挙上を伴う埋入、段階的軟組織増大を扱う。",
+    "figure": "図11：口蓋からのCTG採取、移植部、粘膜形態。",
+    "learn": "治療を段階化した理由と2年時の硬・軟組織評価を読む。",
+    "limit": "複数の介入があるため個々の治療効果は分離できない。"
+  },
+  {
+    "id": "PMC13291792",
+    "ja": "抜歯窩保存を経た下顎臼歯インプラント",
+    "title": "Tooth Implantation Following Socket Preservation Using Diode Laser Treatment Combined With “Hood” Closure Technique: A Case Report",
+    "category": "骨造成・GBR",
+    "level": "応用",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "歯周組織の破壊を伴う下顎臼歯に抜歯窩保存を行い、歯周状態の安定後に埋入した報告。",
+    "figure": "図4：埋入に関する記載。原著で術前・術後CBCTを確認。",
+    "learn": "歯周治療と抜歯窩保存の順序、埋入時の骨量、12か月時の評価を読む。",
+    "limit": "レーザーや閉鎖法の独立した効果は示さない。"
+  },
+  {
+    "id": "PMC5748318",
+    "ja": "経歯槽頂法とショートインプラントの4年経過",
+    "title": "Sinus Floor Elevation with Modified Crestal Approach and Single Loaded Short Implants: A Case Report with 4 Years of Follow-Up",
+    "category": "サイナスリフト",
+    "level": "基本",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "経歯槽頂法で上顎洞底を挙上し、部位によって埋入時期を分けた症例。",
+    "figure": "図6：補綴前後と年次のX線経過に関する記載。",
+    "learn": "残存骨高、同時・段階埋入の選択理由、4年追跡を確認する。",
+    "limit": "残存骨高や術式の適応を一症例で決めない。"
+  },
+  {
+    "id": "PMC13354355",
+    "ja": "側方アプローチによる二段階サイナスリフト",
+    "title": "A two-stage lateral sinus lift with Alb-PRF gel: enhancing bone regeneration – a case report",
+    "category": "サイナスリフト",
+    "level": "応用",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "初期固定を得にくいと判断された部位で側方洞底挙上後に埋入を行った報告。",
+    "figure": "術中と6か月後のCBCT・埋入の図に関する記載。",
+    "learn": "残存骨高、段階埋入の理由、骨増生評価、合併症を確認する。",
+    "limit": "Alb-PRFの優越性や長期予後を示さない。"
+  },
+  {
+    "id": "PMC12736698",
+    "ja": "角化粘膜と粘膜厚を扱う結合組織移植3例",
+    "title": "An inverted partially epithelialized connective tissue graft around dental implants: A report of three cases",
+    "category": "軟組織移植",
+    "level": "応用",
+    "type": "症例集積",
+    "direct": false,
+    "observed": "角化粘膜や粘膜量が不足した部位に部分的に上皮を残した結合組織移植を行った報告。",
+    "figure": "図2：粘膜不足と移植に関する記載。",
+    "learn": "角化粘膜幅と粘膜厚を区別し、術前評価と術後の変化を読む。",
+    "limit": "3例から移植方法の優劣や適応閾値は決められない。"
+  },
+  {
+    "id": "PMC11364582",
+    "ja": "下顎無歯顎に複製義歯を用いたオーバーデンチャー",
+    "title": "A novel implant placement technique using a three‐dimensionally printed duplicate denture for implant‐supported overdenture in patients with severe residual ridge resorption: A case report",
+    "category": "無歯顎・補綴",
+    "level": "基本",
+    "type": "症例報告",
+    "direct": true,
+    "observed": "高度顎堤吸収を伴う下顎無歯顎で3Dプリント複製義歯を利用。埋入3か月後にアタッチメントを装着。",
+    "figure": "図5：アタッチメントとオーバーデンチャー。",
+    "learn": "義歯の設計、埋入位置、維持・安定、清掃と修理の考え方を確認する。",
+    "limit": "高度吸収例の個別報告。長期比較や本数の最適化を示さない。"
+  },
+  {
+    "id": "PMC5159894",
+    "ja": "下顎部分欠損に対するデジタル補綴",
+    "title": "Full digital workflow for implant-prosthetic rehabilitations: a case report",
+    "category": "無歯顎・補綴",
+    "level": "基本",
+    "type": "症例報告",
+    "direct": true,
+    "observed": "下顎両側部分欠損にデジタル印象・CAD/CAMを組み合わせた補綴を行った。",
+    "figure": "図7–9：口内法X線、最終補綴、ワークフロー。",
+    "learn": "埋入計画から印象、咬合確認、最終補綴までの順序を読む。",
+    "limit": "概念実証の症例でありデジタル法の優越性を示さない。"
+  },
+  {
+    "id": "PMC8998896",
+    "ja": "無歯顎の即時固定性全顎補綴",
+    "title": "An Integrated Fully Digital Prosthetic Workflow for the Immediate Full-Arch Restoration of Edentulous Patients—A Case Report",
+    "category": "無歯顎・補綴",
+    "level": "応用",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "無歯顎に対し外科・補綴デジタル工程を連携させ、即時固定性補綴を行った報告。",
+    "figure": "図2・4：補綴計画、術中スキャンとスキャンボディ。",
+    "learn": "術前義歯、埋入計画、暫間補綴、咬合・清掃性を読む。",
+    "limit": "全顎即時荷重は高度な症例選択を要する。"
+  },
+  {
+    "id": "PMC12721729",
+    "ja": "顎運動記録を組み込んだ全顎固定性補綴",
+    "title": "Full‐Arch Implant Rehabilitation Integrating Mandibular Movement Records Using Complete Digital Workflows: A Case Report",
+    "category": "無歯顎・補綴",
+    "level": "応用",
+    "type": "症例報告",
+    "direct": true,
+    "observed": "上下顎の全顎インプラント補綴に顎運動記録を組み込んだ報告。",
+    "figure": "図10：顎運動データ、咬合解析、最終補綴と咬合接触。",
+    "learn": "静的咬合と動的咬合の違い、暫間補綴での評価を読む。",
+    "limit": "単一の複雑症例。必要機器や長期成績の比較はない。"
+  },
+  {
+    "id": "PMC9233610",
+    "ja": "前歯部インプラントと審美補綴のデジタル計画",
+    "title": "Full Digital Workflow in the Esthetic Dental Restoration",
+    "category": "単独歯欠損・審美",
+    "level": "応用",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "保存困難な前歯の治療選択を検討し、ガイドを用いた即時埋入と審美補綴を行った報告。",
+    "figure": "図5：埋入直後のデンタルX線。",
+    "learn": "欠損の補い方の選択、ワックスアップ、周囲歯との審美性を読む。",
+    "limit": "天然歯保存との比較試験ではない。"
+  },
+  {
+    "id": "PMC12049668",
+    "ja": "免疫抑制治療中のCrohn病患者のインプラント治療",
+    "title": "Dental Implant Treatment With Guided Bone Regeneration in a Patient With Active Crohn’s Disease Under Long-Term Immunosuppressive and Anti-inflammatory Therapy",
+    "category": "全身疾患・薬剤",
+    "level": "応用",
+    "type": "症例報告",
+    "direct": false,
+    "observed": "活動性Crohn病で免疫抑制・抗炎症治療中の患者に治療計画を変更しGBRを行った症例。",
+    "figure": "図3：骨造成に関する記載。",
+    "learn": "全身疾患・薬剤・創傷治癒を踏まえた判断と医科連携、経過を原著で読む。",
+    "limit": "免疫抑制患者への一般的適応や薬剤変更を支持するものではない。"
+  }
+];
+ const tabs=[['case-db-intl','case-intl-panel'],['case-db-jp','case-jp-panel'],['case-db-curated','case-curated-panel']];
+ function activate(id){for(const [button,panel] of tabs){const on=button===id;$(panel).hidden=!on;$(button).classList.toggle('active',on);$(button).setAttribute('aria-pressed',String(on));}}
+ // Preserve the existing two handlers; run after them to sync the added panel.
+ for(const [id] of tabs)$(id).addEventListener('click',()=>activate(id));
+ for(const category of [...new Set(cases.map(c=>c.category))]){const o=el('option',category);o.value=category;$('curated-topic').append(o);}
+ const norm=s=>String(s).normalize('NFKC').toLowerCase().trim();
+ function matches(c){const q=norm($('curated-search').value).split(/\s+/).filter(Boolean),text=norm(Object.values(c).join(' ')),t=$('curated-topic').value,l=$('curated-level').value,v=$('curated-verified').value;return (t==='all'||c.category===t)&&(l==='all'||c.level===l)&&(v==='all'||(v==='direct')===c.direct)&&q.every(x=>text.includes(x));}
+ function card(c){const a=el('article',undefined,'curated-card'),top=el('div',undefined,'line');top.append(el('span',c.level+'｜'+c.category,'tag'),el('small',c.type));a.append(top,el('h3',c.ja),el('p',c.title,'muted'),el('p',c.id+'｜PMC公開全文へのリンク','muted'));const d=el('details'),summary=el('summary','症例概要・図表・学習ポイント');d.append(summary);for(const [h,t] of [['症例概要（確認した記述）',c.observed],['図表を読む入口',c.figure],['学習ポイント（読むときの問い）',c.learn],['注意点',c.limit],['確認範囲',c.direct?'PMC本文の一部と図関連記述を直接確認。全文精読・画像の目視確認は未実施。':'PMC本文・図関連記述の検索表示を確認。直接閲覧・全文精読・画像の目視確認は未実施。']])d.append(el('h4',h),el('p',t));a.append(d);const links=el('div',undefined,'line');links.append(link('PMCで全文・図表を読む','https://pmc.ncbi.nlm.nih.gov/articles/'+c.id+'/'),link('PubMedで書誌を確認','https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(c.id)));a.append(links);return a;}
+ function render(){const list=cases.filter(matches);$('curated-results').replaceChildren(...list.map(card));$('curated-status').textContent=list.length+' / '+cases.length+'文献'+(list.length?'':'｜該当する症例がありません。条件を変更してください。');}
+ for(const id of ['curated-search','curated-topic','curated-level','curated-verified'])$(id).addEventListener(id==='curated-search'?'input':'change',render);
+ $('curated-clear').onclick=()=>{$('curated-search').value='';for(const id of ['curated-topic','curated-level','curated-verified'])$(id).value='all';render();};render();
+})();
