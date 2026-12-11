@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.4.2
+# Sei Implant Review Ver 1.4.2.1
 
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
@@ -536,3 +536,13 @@ CQ41–50追加。旧40問・必読論文100本・公式資料10件を変更せ�
 - 国内J-STAGE検索・既存データ・通常論文検索は変更しない。国内誌の画像／全文自動判定は未対応。追加サーバー・APIキー不要。検索語に個人を特定できる患者情報を入力しない。
 - 仕様： https://dev.europepmc.org/RestfulWebService 、https://europepmc.org/searchsyntax 、https://pmc.ncbi.nlm.nih.gov/articles/PMC4359544/ （FIG検索）、https://pmc.ncbi.nlm.nih.gov/about/copyright/ （再利用条件）。
 - 検証：Node.js構文チェック、Chromium 390pxで模擬APIと模擬localStorageによる操作テスト（6新モード・通常PubMed検索、検索式、PMID照合、OAと非OA、図数・分類、0件・XML不正・通信失敗、追加取得・重複除去、リセット、国内/海外・5画面切替、既存10/100/50件表示、横スクロールなし）。実APIは環境のDNS制限で通信不可。ライブAPI・実際の画像付き症例の検索精度、公開環境、iPhone Safariは未確認。
+
+## Ver 1.4.2.1 国内症例検索の通信回避修正（2026-12-11）
+- 実機で国内誌検索の `Load failed` が報告された。CORS等が疑われるが原因は未確定。
+- 標準操作は公式詳細検索へのGET遷移（freeTextに検索式を指定）。公式画面で検索を実行する。反映されない場合は検索式のコピー・貼り付けで続行できる。APIや外部プロキシは不要。
+- タイトル語の初期値を「例」から「症例」に変更。1文字検索に関する公式ヘルプの注意に対応。
+- 従来のアプリ内API検索は明示的な試験機能に移動。利用規約への同意が必要。通信失敗時は公式検索に案内。
+- 公式ヘルプ: https://www.jstage.jst.go.jp/static/pages/ToolsOfSearchArticlesPage/-char/ja
+- 公式APIの利用条件: https://www.jstage.jst.go.jp/static/pages/JstageServices/TAB3/-char/ja
+- ライブ通信、実機Safari、公式サイトで複合式を受け取った後の検索実行は未検証。公式画面への遷移と検索式生成を模擬環境で確認する。
+- 海外症例検索、全文・図表機能、必読論文100本、臨床疑問50問、ガイドライン10件は変更しない。
