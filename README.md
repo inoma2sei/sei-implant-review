@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.4.1
+# Sei Implant Review Ver 1.4.2
 
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
@@ -528,3 +528,11 @@ CQ41–50追加。旧40問・必読論文100本・公式資料10件を変更せ�
 - 公式仕様：https://www.jstage.jst.go.jp/static/pages/JstageServices/TAB3/-char/ja 、https://www.jstage.jst.go.jp/static/files/ja/manual_api.pdf 、https://www.jstage.jst.go.jp/static/pages/ToolsOfSearchArticlesPage/-char/ja 、https://www.jstage.jst.go.jp/static/pages/TermsAndPolicies/ForIndividuals/-char/ja
 - 国内症例の例（書誌・タイトル確認、全文評価未実施）：https://doi.org/10.11237/jsoi.39.149 、https://doi.org/10.11237/jsoi.37.186 、https://doi.org/10.11237/jsoi.24.603
 - 検証：Node.js構文チェック、Chromium 390pxでHTML/JSを読み込み模擬fetch・localStorageによる操作（25+1件のページング、条件反映、DOIリンク、0件、APIエラー、通信失敗、公式検索への案内、リセット、5画面・国内/海外の切替、国内結果維持、横スクロールなし、未捕捉JS例外なし）。前版app.jsバイト列を完全維持し末尾追加。外部通信制限により実API/CORS、公式検索式の実動作、公開環境、iPhone Safariは未検証。
+
+
+## Ver 1.4.2 無料全文・臨床画像候補検索（2026-12-11）
+- 症例検索（海外）に通常検索、PMC無料全文、OA全文、臨床画像全種類、X線・CT、口腔内・臨床写真、術中・術式画像の7モードを追加。従来の通常検索と無料全文チェックは維持。新しい6モードはEurope PMC専用で、PMC収載（IN_PMC:y）、OA（OPEN_ACCESS:y、PMC無料全文モードを除く）、画像候補は図説明文（FIG:）の関連語をANDで追加する。通常の無料全文チェックより新モードを優先し、通信失敗時にPubMedへ条件を緩めず、同じ検索式の公式直接検索を案内する。
+- 海外症例カードに全文・図表の閲覧欄を追加。PMCID、OA、PDFの書誌情報を区別し、Europe PMC・PMC・出版社への入口を表示する。PubMed結果の詳細確認時はEurope PMCのMED/PMIDを照合する。PMCIDとOAフラグが確認できる場合のみ、ボタン操作でEurope PMCのOA全文XMLを取得。図要素数と図説明文の関連語から推定した3種類の候補数を表示する。図の分類は重複あり。表・補足資料は対象外。本文・図説明文・画像の転載、画像本体のダウンロード・保存はしない。0件・取得失敗・OA未確認は画像がないという意味ではない。OAでも個別ライセンス、患者写真の利用条件は原文で確認。
+- 国内J-STAGE検索・既存データ・通常論文検索は変更しない。国内誌の画像／全文自動判定は未対応。追加サーバー・APIキー不要。検索語に個人を特定できる患者情報を入力しない。
+- 仕様： https://dev.europepmc.org/RestfulWebService 、https://europepmc.org/searchsyntax 、https://pmc.ncbi.nlm.nih.gov/articles/PMC4359544/ （FIG検索）、https://pmc.ncbi.nlm.nih.gov/about/copyright/ （再利用条件）。
+- 検証：Node.js構文チェック、Chromium 390pxで模擬APIと模擬localStorageによる操作テスト（6新モード・通常PubMed検索、検索式、PMID照合、OAと非OA、図数・分類、0件・XML不正・通信失敗、追加取得・重複除去、リセット、国内/海外・5画面切替、既存10/100/50件表示、横スクロールなし）。実APIは環境のDNS制限で通信不可。ライブAPI・実際の画像付き症例の検索精度、公開環境、iPhone Safariは未確認。
