@@ -1,4 +1,4 @@
-# Sei Implant Review Ver 1.4
+# Sei Implant Review Ver 1.4.1
 
 無料の静的Webアプリ。PubMed公式APIとEurope PMC REST APIでインプラント関連論文を検索します。APIキー不要。
 
@@ -518,3 +518,13 @@ CQ41–50追加。旧40問・必読論文100本・公式資料10件を変更せ�
 - 原文リンク・PMID・抄録・既存翻訳機能・共通の端末保存に対応。無料APIを使用（サービス側利用制限あり）。患者の個人情報は入力しない。症例報告は有効性・安全性の一般化の根拠にはならない。
 - API仕様： https://pubmed.ncbi.nlm.nih.gov/help/ 、https://www.ncbi.nlm.nih.gov/books/NBK25499/ 、https://europepmc.org/RestfulWebService 。
 - テスト：Node.js構文検査、ChromiumにローカルHTML/JSを読み込み模擬API応答・模擬localStorageで実操作（条件の検索式への反映、PubMed結果順・ページング、Europe PMCへの切替とページング、0件・エラー・直接検索、翻訳非対応時、共通保存、5画面の切替、既存10/100/50件の表示、幅390px）。旧app.jsの内容を完全維持した末尾追加であることを確認。環境の外部通信制限によりライブAPI、公開GitHub Pages、iPhone Safari、実際の端末内翻訳は未検証。
+
+## Ver 1.4.1 国内誌・J-STAGE症例検索（2026-12-11）
+- 症例検索に「PubMed・Europe PMC」と「国内誌・J-STAGE」の独立した切替を追加。旧検索条件・結果、公式資料10件、必読論文100本、臨床疑問50問のデータ・JSを維持。
+- J-STAGE WebAPI service=3（2026-03-26 Ver.2.0仕様）を利用し、関連度順・25件ずつの取得。掲載誌（日本口腔インプラント学会誌 jsoi、日本顎顔面インプラント学会誌 jamfi、全誌）、タイトル語、発行暦年、全文検索語で絞り込み。14個の検索語候補を用意。全誌の場合は「インプラント」を全文検索条件に追加。日本語優先の書誌表示だが本文言語・症例分類・査読・無料全文は保証しない。
+- Atom/XMLの名前空間を考慮し、結果ステータス・総件数・ページを検証。日本語/英語タイトル、著者、掲載誌、発行年、巻号頁、DOIを表示し、DOIまたは記事識別情報で重複を除去。DOIがない場合は公式詳細検索を案内。全文・抄録・図表は取得しない。国内結果の端末保存は未実装。
+- API通信/CORS/タイムアウト等の失敗時は、条件に対応する公式詳細検索用の検索式を表示し、コピーしてJ-STAGEで検索可能（外部の実動作は未検証。APIとWeb画面の検索仕様は同一とは限らない）。公式誌トップへのリンクと書誌確認済みの国内症例3本のDOIリンクも設置。外部プロキシ・APIキー・課金サーバーなし。
+- 規約確認：画面にJST/J-STAGEのクレジットと公式サイトリンクを表示し、API利用時に規約への同意を求める。J-STAGEのリンクポリシーは事前連絡を求めているため、公開前に開発者からJ-STAGEセンター（contact@jstage.jst.go.jp）へ連絡してください。商用利用の場合は有償・無償を問わず申請が必要。大量取得、本文・画像転載は行わない。
+- 公式仕様：https://www.jstage.jst.go.jp/static/pages/JstageServices/TAB3/-char/ja 、https://www.jstage.jst.go.jp/static/files/ja/manual_api.pdf 、https://www.jstage.jst.go.jp/static/pages/ToolsOfSearchArticlesPage/-char/ja 、https://www.jstage.jst.go.jp/static/pages/TermsAndPolicies/ForIndividuals/-char/ja
+- 国内症例の例（書誌・タイトル確認、全文評価未実施）：https://doi.org/10.11237/jsoi.39.149 、https://doi.org/10.11237/jsoi.37.186 、https://doi.org/10.11237/jsoi.24.603
+- 検証：Node.js構文チェック、Chromium 390pxでHTML/JSを読み込み模擬fetch・localStorageによる操作（25+1件のページング、条件反映、DOIリンク、0件、APIエラー、通信失敗、公式検索への案内、リセット、5画面・国内/海外の切替、国内結果維持、横スクロールなし、未捕捉JS例外なし）。前版app.jsバイト列を完全維持し末尾追加。外部通信制限により実API/CORS、公式検索式の実動作、公開環境、iPhone Safariは未検証。
